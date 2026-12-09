@@ -131,7 +131,7 @@ header h1{font-size:clamp(2rem,5vw,3.4rem)}
   row-gap:.25em;
   text-shadow:0 0 .5em oklch(14% .03 270/.9);
 }
-#verse button{
+#verse button[data-i]{
   all:unset;
   cursor:pointer;
   border-radius:.4em;
@@ -140,20 +140,20 @@ header h1{font-size:clamp(2rem,5vw,3.4rem)}
   animation:drop 1.4s cubic-bezier(.2,.8,.2,1) both;
   animation-delay:calc(var(--i)*.08s);
 }
-#verse button:is(:hover,:focus-visible,.on){
+#verse button[data-i]:is(:hover,:focus-visible,.on){
   color:var(--gold);
   transform:scale(1.08);
   text-shadow:0 0 .7em oklch(.85 .14 85/.85);
 }
-#verse span.ayah-num{
-  font-size:.8em;
-  color:var(--teal);
-  opacity:.9;
-  user-select:none;
+#verse .btn-audio-ring{
+  animation:drop 1.4s cubic-bezier(.2,.8,.2,1) both;
+  animation-delay:calc(16 * .08s);
+  margin-inline-start:.15em;
 }
+.note-row{flex:0 0 100%;width:100%;display:flex;justify-content:center;margin:.35rem 0 .6rem}
 @keyframes drop{from{opacity:0;translate:0 -2em;filter:blur(12px)}}
 .en{opacity:.8;font-size:clamp(1.05rem,.95rem + .3vw,1.35rem);line-height:1.8;max-width:54ch}
-.note{view-transition-name:note;width:min(580px,100%);display:grid;gap:.4rem;padding:1.3rem 1.8rem;border-radius:1.5rem;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(16px)}
+.note{view-transition-name:note;width:min(580px,100%);display:grid;gap:.4rem;padding:1.3rem 1.8rem;border-radius:1.5rem;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(16px);font:1.1rem/1.7 system-ui,sans-serif;direction:ltr;text-shadow:none;letter-spacing:normal}
 .note b{font:2.4rem/1.8 'Amiri Quran',serif;color:var(--gold);direction:rtl}
 .note strong{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
 ::view-transition-new(note){animation:vt .7s cubic-bezier(.2,.8,.2,1)}
@@ -270,7 +270,7 @@ footer a:hover{border-color:var(--gold)}
   <h1>The <em>Best</em> Speech</h1>
   <p class="ar" id="verse" lang="ar" aria-label="Surah Az-Zumar 39:23"></p>
   <p class="en">Allah has sent down the best speech: a Book perfectly consistent, its lessons in pairs, returning again and again. The skin of those in awe of their Lord shivers from it — then their skins and hearts soften toward the remembrance of Allah. That is Allah's guidance; He guides with it whom He wills. And whoever Allah leaves astray has no guide.</p>
-  <div class="note" id="note"><strong>Tap any word ✦</strong><span>Every word here carries something. Open it.</span></div>
+  <div class="note-row" id="note-row"><div class="note" id="note"><strong>Tap any word ✦</strong><span>Every word here carries something. Open it.</span></div></div>
 </header>
 
 <section class="ctx">
@@ -330,39 +330,68 @@ footer a:hover{border-color:var(--gold)}
     <a href="#top" style="color:oklch(.93 .02 260)">↺ Read the verse again</a>
   </div>
 
-  <div class="footer-version-tag" style="margin-top:.6rem;font-family:monospace;letter-spacing:.08em;color:var(--gold);font-size:.72rem">v1.0.87 (updated 2026-12-09 16:53)</div>
+  <div class="footer-version-tag" style="margin-top:.6rem;font-family:monospace;letter-spacing:.08em;color:var(--gold);font-size:.72rem">v1.0.88 (updated 2026-12-09 16:59)</div>
 </footer>
 
 <script>
 const $=s=>document.querySelector(s),dpr=Math.min(devicePixelRatio,2),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* Circular Audio Player */
-const audioBtn = $('#btn-audio-play');
-const ring = $('#audio-ring-fill');
+const audioRingHTML = `
+  <button type="button" class="btn-audio-ring" aria-label="Play recitation of 39:23" aria-pressed="false" title="Recitation · Sheikh Nasser Al-Qatami">
+    <svg class="audio-ring-svg" viewBox="0 0 46 46" aria-hidden="true">
+      <circle class="audio-ring-bg" cx="23" cy="23" r="18" />
+      <circle class="audio-ring-fill" cx="23" cy="23" r="18" />
+    </svg>
+    <span class="audio-ring-icon" aria-hidden="true">
+      <svg class="icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+        <polygon points="7 4 21 12 7 20 7 4" />
+      </svg>
+      <svg class="icon-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+        <rect x="5" y="4" width="4" height="16" rx="1" />
+        <rect x="15" y="4" width="4" height="16" rx="1" />
+      </svg>
+    </span>
+  </button>`;
 const CIRCUMFERENCE = 113.097; // 2 * Math.PI * 18
 const audio = new Audio('https://everyayah.com/data/Nasser_Alqatami_128kbps/039023.mp3');
 
+function getAudioControls() {
+  return {
+    btns: [...document.querySelectorAll('.btn-audio-ring')],
+    rings: [...document.querySelectorAll('.audio-ring-fill')]
+  };
+}
+
 function updateButtonUI() {
   const isPlaying = !audio.paused && !audio.ended;
-  audioBtn.classList.toggle('is-playing', isPlaying);
-  audioBtn.setAttribute('aria-pressed', String(isPlaying));
-  audioBtn.setAttribute('aria-label', isPlaying ? 'Pause recitation' : 'Play recitation of 39:23');
+  const { btns, rings } = getAudioControls();
+  btns.forEach(btn => {
+    btn.classList.toggle('is-playing', isPlaying);
+    btn.setAttribute('aria-pressed', String(isPlaying));
+    btn.setAttribute('aria-label', isPlaying ? 'Pause recitation' : 'Play recitation of 39:23');
+  });
 
   if (!isPlaying && (audio.ended || audio.currentTime === 0)) {
-    ring.style.strokeDashoffset = CIRCUMFERENCE;
+    rings.forEach(r => { r.style.strokeDashoffset = CIRCUMFERENCE; });
   }
 }
 
 function setAudioError(msg) {
-  audioBtn.classList.add('is-error');
-  audioBtn.setAttribute('title', msg || 'Audio unavailable');
+  const { btns } = getAudioControls();
+  btns.forEach(btn => {
+    btn.classList.add('is-error');
+    btn.setAttribute('title', msg || 'Audio unavailable');
+  });
   setTimeout(() => {
-    audioBtn.classList.remove('is-error');
-    audioBtn.setAttribute('title', 'Recitation · Sheikh Nasser Al-Qatami');
+    btns.forEach(btn => {
+      btn.classList.remove('is-error');
+      btn.setAttribute('title', 'Recitation · Sheikh Nasser Al-Qatami');
+    });
   }, 3000);
 }
 
-audioBtn.addEventListener('click', () => {
+function toggleAudio() {
   if (audio.paused) {
     audio.play().catch(err => {
       console.warn('Playback error:', err);
@@ -371,18 +400,21 @@ audioBtn.addEventListener('click', () => {
   } else {
     audio.pause();
   }
-});
+}
+
+$('#btn-audio-play')?.addEventListener('click', toggleAudio);
 
 audio.addEventListener('play', updateButtonUI);
 audio.addEventListener('pause', updateButtonUI);
 audio.addEventListener('timeupdate', () => {
   if (audio.duration) {
     const pct = audio.currentTime / audio.duration;
-    ring.style.strokeDashoffset = CIRCUMFERENCE - (pct * CIRCUMFERENCE);
+    const offset = CIRCUMFERENCE - (pct * CIRCUMFERENCE);
+    getAudioControls().rings.forEach(r => { r.style.strokeDashoffset = offset; });
   }
 });
 audio.addEventListener('ended', () => {
-  ring.style.strokeDashoffset = CIRCUMFERENCE;
+  getAudioControls().rings.forEach(r => { r.style.strokeDashoffset = CIRCUMFERENCE; });
   updateButtonUI();
 });
 audio.addEventListener('error', e => {
@@ -409,20 +441,41 @@ const W=[
 ['يَهْدِي بِهِۦ مَن يَشَآءُ ۚ','He guides with it whom He wills','The same words reach everyone. Allah opens hearts with them as He wills — and He knows who is truly searching.'],
 ['وَمَن يُضْلِلِ ٱللَّهُ فَمَا لَهُۥ مِنْ هَادٍ','whoever Allah leaves astray has no guide','One verse earlier: woe to hearts that harden against His remembrance. Turn from the only true Guide, and who is left?']];
 
-const V=$('#verse'),N=$('#note');
-V.innerHTML=W.map((w,i)=>`<button style="--i:${i}" data-i="${i}" aria-label="${w[0]} (${w[1]})">${w[0]}</button>`).join(' ')+' <span class="ayah-num">٢٣</span>';
+const V=$('#verse'),N=$('#note'),NR=$('#note-row');
+V.innerHTML=W.map((w,i)=>`<button style="--i:${i}" data-i="${i}" aria-label="${w[0]} (${w[1]})">${w[0]}</button>`).join(' ')+' '+audioRingHTML;
+V.querySelector('.btn-audio-ring')?.addEventListener('click',toggleAudio);
+
+function placeNoteAfterRow(btn){
+  const btnMid=btn.offsetTop+btn.offsetHeight/2;
+  const items=[...V.children].filter(el=>el!==NR);
+  let lastInRow=btn;
+  for(const el of items){
+    const elMid=el.offsetTop+el.offsetHeight/2;
+    if(Math.abs(elMid-btnMid)<Math.max(btn.offsetHeight,el.offsetHeight)*0.6){
+      lastInRow=el;
+    }
+  }
+  lastInRow.after(NR);
+}
+
 V.onclick=e=>{
-  const btn=e.target.closest('button');
+  const btn=e.target.closest('button[data-i]');
   if(!btn)return;
   const i=btn.dataset.i;
   if(i==null)return;
   const go=()=>{
     const[a,b,c]=W[i];
     N.innerHTML=`<b>${a}</b><strong>${b}</strong><span>${c}</span>`;
-    V.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.i==i));
+    V.querySelectorAll('button[data-i]').forEach(x=>x.classList.toggle('on',x.dataset.i==i));
+    placeNoteAfterRow(btn);
   };
   document.startViewTransition?document.startViewTransition(go):go();
 };
+
+addEventListener('resize',()=>{
+  const active=V.querySelector('button[data-i].on');
+  if(active&&NR.parentElement===V)placeNoteAfterRow(active);
+});
 
 /* Consistent: star ripple */
 const G=$('#grid');G.innerHTML='<i></i>'.repeat(60);const tiles=[...G.children];let lt=0;
