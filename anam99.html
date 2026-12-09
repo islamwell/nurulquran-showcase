@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Water — Surah 6:99</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,200..600;1,9..144,200..600&family=Manrope:wght@300..700&display=swap" rel="stylesheet">
+<style>
+@property --accent{syntax:'<color>';inherits:true;initial-value:#7fd3ff}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root{--ink:#e9f2ee;--mute:#91a8a2;--line:#ffffff17}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#04090c;color-scheme:dark;scroll-behavior:smooth}
+body{--accent:#7fd3ff;transition:--accent 1.2s;font:400 1.05rem/1.75 Manrope,Amiri,system-ui,sans-serif;color:var(--ink);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60vw 55vh at 90% 0,color-mix(in oklch,var(--accent) 17%,transparent),transparent 70%),radial-gradient(55vw 55vh at 0 100%,color-mix(in oklch,var(--accent) 11%,transparent),transparent 70%)}
+body::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.06;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ar{font-family:Amiri,serif;direction:rtl}
+em{font-family:Fraunces,serif;font-style:italic;color:var(--accent)}
+h2,h3,.lead{font-family:Fraunces,Amiri,serif;font-weight:300;letter-spacing:-.02em}
+section{position:relative}
+/* chrome */
+.bar{position:fixed;inset:0 0 auto;height:3px;z-index:60;transform-origin:0 50%;scale:var(--p,0) 1;background:linear-gradient(90deg,#7fd3ff,#8ee07a,#f2c46d,#e9893a,#a879ff,#ff5d7a,#ffd88a)}
+@supports(animation-timeline:scroll()){.bar{animation:bar linear both;animation-timeline:scroll()}}
+@keyframes bar{from{scale:0 1}to{scale:1 1}}
+.glow{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px;border-radius:50%;pointer-events:none;z-index:3;background:radial-gradient(closest-side,color-mix(in oklch,var(--accent) 20%,transparent),transparent);mix-blend-mode:screen;translate:-999px -999px}
+@media(hover:none){.glow{display:none}}
+/* hero */
+#hero{position:relative;height:100svh;min-height:600px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 78% 16%,#fffbe8 0 1.6vmin,#fff3 1.9vmin,#9fd6ff14 10vmin,transparent 26vmin),radial-gradient(90% 60% at 50% 0,#163a50,transparent 70%),linear-gradient(#071420,#0a1c26 55%,#0b1c16)}
+#hero.flash{animation:flash .6s}
+@keyframes flash{15%{filter:brightness(1.7) saturate(1.2)}}
+#rain{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cloud{position:absolute;top:-16vh;left:5vw;width:70vw;height:42vh;border-radius:50%;background:radial-gradient(closest-side,#9db9cb40,transparent);filter:blur(24px);animation:drift 32s ease-in-out infinite alternate;pointer-events:none}
+.cloud:nth-of-type(2){left:48vw;top:-12vh;animation-duration:44s;animation-direction:alternate-reverse}
+.cloud:nth-of-type(3){left:-25vw;top:-8vh;width:60vw;animation-duration:58s}
+@keyframes drift{to{translate:14vw 3vh}}
+.hin{position:relative;z-index:2;text-align:center;padding:0 6vw;margin-top:-10vh;pointer-events:none}
+.kick{font:600 .7rem Manrope;letter-spacing:.42em;text-transform:uppercase;color:#a9d6e8;animation:up 1.2s .2s both}
+.kick .ar{display:block;font-size:1.5rem;letter-spacing:0;color:#ffe3a6;margin-bottom:.3rem}
+h1{font:700 clamp(2.5rem,7.6vw,6.4rem)/1.65 Amiri,serif;direction:rtl;filter:drop-shadow(0 0 30px #7fd3ff50);margin:.15em 0 .1em}
+.w{display:inline-block;padding:0 .08em;background:linear-gradient(100deg,#dff4ff 30%,#ffe3a0 45%,#fff 50%,#a8f0c6 55%,#dff4ff 70%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;animation:wIn 1.6s cubic-bezier(.2,.7,.2,1) forwards,shine 7s linear infinite;animation-delay:calc(var(--i)*.22s + .4s),calc(var(--i)*-.3s)}
+@keyframes wIn{from{opacity:0;filter:blur(14px);translate:0 .35em}to{opacity:1;filter:blur(0);translate:0}}
+@keyframes shine{to{background-position:150% 0}}
+#hero .lead{font-size:clamp(1.3rem,2.6vw,2.1rem);font-style:italic;animation:up 1.2s 1.7s both}
+.hint{margin-top:2rem;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:#a9c7d2aa;animation:up 1s 2.4s both,pulse 3s 3.4s infinite}
+@keyframes up{from{opacity:0;translate:0 16px}}
+@keyframes pulse{50%{opacity:.4}}
+.cue{position:absolute;bottom:4vh;left:50%;width:1px;height:64px;background:linear-gradient(#fff5,transparent);z-index:2}
+.cue::after{content:"";position:absolute;left:-3.5px;top:0;width:8px;height:11px;border-radius:50%/60% 60% 40% 40%;background:#7fd3ff;box-shadow:0 0 12px #7fd3ff;animation:cue 2.2s ease-in infinite}
+@keyframes cue{from{translate:0 -10px;opacity:0}30%{opacity:1}to{translate:0 60px;opacity:0}}
+/* sections */
+.wrap{max-width:1180px;margin:auto;padding:22vh 6vw 8vh}
+h2{font-size:clamp(2.2rem,5.6vw,4.5rem);line-height:1.04;margin:.4em 0 .5em;text-wrap:balance;max-width:16ch;transform-origin:0 50%}
+@supports(animation-timeline:view()){h2{animation:par linear both;animation-timeline:view();animation-range:entry 0% cover 45%}}
+@keyframes par{from{scale:.9}}
+.sub{color:var(--mute);max-width:52ch;margin-bottom:2.6rem}
+.eye{display:flex;align-items:center;gap:.9em;font:700 .7rem Manrope;letter-spacing:.38em;text-transform:uppercase;color:var(--accent)}
+.eye::before{content:"";width:2.4em;height:1px;background:currentColor}
+.rv{opacity:0;translate:0 50px;filter:blur(10px);transition:opacity 1.1s,translate 1.1s cubic-bezier(.2,.7,.2,1),filter 1.1s}
+.rv.in{opacity:1;translate:0 0;filter:none}
+/* verse */
+.ayah{font:400 clamp(1.5rem,3.1vw,2.4rem)/2.4 Amiri,serif;direction:rtl;text-align:center;padding:clamp(1.4rem,4vw,3.2rem);border-radius:32px;background:linear-gradient(160deg,#ffffff10,#ffffff03);border:1px solid var(--line);backdrop-filter:blur(16px);box-shadow:0 40px 90px -40px #000,inset 0 1px #ffffff1c}
+.ayah span{cursor:pointer;padding:.05em .18em;border-radius:.4em;background:linear-gradient(var(--c) 0 0) 100% 86%/0 2px no-repeat;transition:color .5s,text-shadow .5s,background-size .7s cubic-bezier(.2,.7,.2,1)}
+.ayah span:hover,.ayah span.on{color:var(--c);background-size:100% 2px;text-shadow:0 0 24px color-mix(in oklch,var(--c) 70%,transparent)}
+.vn{position:relative;display:inline-grid;place-items:center;width:1.5em;height:1.5em;margin:0 .3em;font-size:.72em;font-style:normal;color:var(--accent);border:1px solid;border-radius:6px;vertical-align:middle;line-height:1}
+.vn::before{content:"";position:absolute;inset:-1px;border:1px solid;border-radius:6px;rotate:45deg}
+.mean{display:grid;grid-template-columns:auto 1fr;gap:1.6rem;align-items:center;margin-top:1.6rem;padding:1.5rem 2rem;border-radius:24px;border:1px solid var(--line);background:#0a1418b0}
+.mean b{font:200 clamp(3rem,7vw,5.2rem)/1 Fraunces;color:var(--accent)}
+.mean small{font:700 .68rem Manrope;letter-spacing:.32em;text-transform:uppercase;color:var(--accent)}
+.mean p{font:300 clamp(1.2rem,2.4vw,1.85rem)/1.35 Fraunces}
+/* journey */
+#journey{display:grid;grid-template-columns:1.05fr 1fr;gap:5vw;max-width:1280px;margin:auto;padding:0 5vw 6vh}
+.stage{position:sticky;top:9vh;height:82vh;border-radius:36px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(120% 80% at 50% 10%,color-mix(in oklch,var(--accent) 28%,#08161c),#050b0e 75%);box-shadow:0 50px 120px -50px color-mix(in oklch,var(--accent) 70%,transparent),inset 0 1px #ffffff22}
+.stage::after{content:"";position:absolute;inset:0;background:radial-gradient(transparent 55%,#0009);pointer-events:none}
+.stage svg{width:100%;height:100%;display:block}
+.cap{position:absolute;left:1.4rem;top:1.2rem;z-index:2;font:600 .68rem Manrope;letter-spacing:.3em;text-transform:uppercase;color:#fffa}
+.cap b{display:block;font:200 2.6rem/1 Fraunces;letter-spacing:0;color:var(--accent)}
+#steps{padding:8vh 0 20vh}
+.step{min-height:88vh;display:flex;flex-direction:column;justify-content:center;opacity:.16;filter:blur(2px);transition:opacity .8s,filter .8s}
+.step.on{opacity:1;filter:none}
+.no{font:300 .9rem Fraunces;color:var(--mute)}
+.step .ar{font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.8;color:var(--c);text-shadow:0 0 30px color-mix(in oklch,var(--c) 50%,transparent)}
+.step h3{font-size:clamp(1.8rem,3.4vw,2.7rem);line-height:1.1;margin:.25em 0 .5em}
+.step>p{color:#c9d8d3;max-width:46ch}
+.do{margin-top:1.4rem;padding:1rem 1.2rem;border-left:2px solid var(--c);background:linear-gradient(90deg,color-mix(in oklch,var(--c) 15%,transparent),transparent);border-radius:0 14px 14px 0;color:var(--ink)!important}
+.do b{display:block;font:700 .66rem Manrope;letter-spacing:.3em;text-transform:uppercase;color:var(--c)}
+.tip{font-size:.72rem!important;letter-spacing:.25em;text-transform:uppercase;color:var(--c)!important;margin-top:1rem;animation:pulse 2.4s infinite}
+.ripe{display:block;margin-top:1.3rem;font:600 .82rem Manrope;color:var(--c)}
+.ripe span{color:var(--ink);font-weight:400}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:10px;margin:.9rem 0 0;border-radius:9px;background:linear-gradient(90deg,#7fae3e,#e0b040,#e0643a,#c2183e);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px #ffffff22,0 0 24px var(--c);cursor:grab}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 6px #ffffff22,0 0 24px var(--c)}
+/* svg motion */
+.sc{opacity:0;transition:opacity .9s}
+.sc.on{opacity:1}
+.sc:not(.on){pointer-events:none}
+.sc:not(.on) *{animation-play-state:paused!important}
+.grow,.pop,.rip,.sway{transform-box:fill-box}
+.on .fall{animation:fall 1.5s linear infinite}
+.on .rip{transform-origin:center;animation:rip 1.8s ease-out infinite}
+.on .draw{stroke-dasharray:1;animation:draw 1.6s var(--d,0s) ease-out both}
+.on .grow{transform-origin:50% 100%;animation:grow 1.6s var(--d,0s) cubic-bezier(.3,1.4,.5,1) both}
+.on .pop{transform-origin:center;animation:grow .7s var(--d,0s) cubic-bezier(.3,1.7,.5,1) both}
+.sway{transform-origin:50% 100%;animation:sway var(--sd,4s) ease-in-out infinite alternate}
+.on .grow.sway{animation:grow 1.6s var(--d,0s) cubic-bezier(.3,1.4,.5,1) both,sway var(--sd,4s) ease-in-out infinite alternate}
+.fd{animation:sway var(--sd,5s) ease-in-out infinite alternate}
+.swing{animation:swing var(--sd,4s) ease-in-out infinite alternate;cursor:pointer;transition:translate .6s}
+.swing:hover{translate:0 12px}
+.bob{animation:bob 3.5s var(--d,0s) ease-in-out infinite alternate;cursor:pointer}
+.spin{animation:spin var(--sd,20s) linear infinite}
+.tw{animation:tw 2.6s ease-in-out infinite alternate}
+.ray{animation:ray 5s ease-in-out infinite alternate}
+.flow{animation:flow 1.2s linear infinite}
+@keyframes fall{0%{translate:0 0;opacity:0}12%,85%{opacity:1}100%{translate:0 270px;opacity:0}}
+@keyframes rip{from{scale:.1;opacity:1}to{scale:1.4;opacity:0}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes grow{from{scale:0}}
+@keyframes sway{from{rotate:-2.5deg}to{rotate:2.5deg}}
+@keyframes swing{from{rotate:-5deg}to{rotate:5deg}}
+@keyframes bob{to{translate:0 -8px}}
+@keyframes spin{to{rotate:360deg}}
+@keyframes tw{from{opacity:.15}}
+@keyframes ray{from{opacity:.02}to{opacity:.09}}
+@keyframes flow{to{stroke-dashoffset:-32}}
+.lbl{font:italic 300 15px Fraunces,serif;fill:#ffffffb8}
+.lba{font:700 19px Amiri,serif;fill:var(--accent)}
+.sig{font:700 68px Amiri,serif;fill:url(#gGold)}
+/* gems */
+.gems{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:1.3rem}
+.gem{all:unset;display:block;cursor:pointer;perspective:1100px;-webkit-tap-highlight-color:transparent}
+.gi{display:grid;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1);transform:rotateX(var(--rx,0deg)) rotateY(calc(var(--ry,0deg) + var(--fl,0deg)))}
+.gem.f{--fl:180deg}
+.gi>div{grid-area:1/1;display:flex;flex-direction:column;gap:.4rem;min-height:310px;padding:1.7rem;border-radius:26px;border:1px solid transparent;background:linear-gradient(165deg,#0d191e,#060d10) padding-box,conic-gradient(from var(--ang),#ffffff10,var(--c),#ffffff10 30%,#ffffff10 70%,var(--c),#ffffff10) border-box;animation:ang 7s linear infinite;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 30px 60px -30px #000}
+.gi .bk{transform:rotateY(180deg)}
+@keyframes ang{to{--ang:360deg}}
+.gi small{font:700 .64rem Manrope;letter-spacing:.28em;text-transform:uppercase;color:var(--mute)}
+.fr{text-align:center;justify-content:space-between}
+.fr .ar{font-size:clamp(2rem,3.6vw,2.7rem);line-height:1.7;color:var(--c);text-shadow:0 0 34px color-mix(in oklch,var(--c) 60%,transparent)}
+.gi b{font:400 1.4rem/1.2 Fraunces,serif}
+.bk p{font-size:.93rem;color:#cfdcd7}
+.bk .tk{margin-top:auto;color:var(--c);font-weight:600}
+/* lenses */
+.lens{display:grid;grid-template-columns:minmax(280px,430px) 1fr;gap:6vw;align-items:center}
+.orb{position:relative;aspect-ratio:1;container-type:inline-size;margin:2rem 0}
+.orb::before,.orb::after{content:"";position:absolute;border-radius:50%;inset:8%;border:1px dashed #ffffff2a;animation:spin 60s linear infinite}
+.orb::after{inset:24%;border:1px solid #ffffff12;animation-direction:reverse}
+.core{position:absolute;inset:31%;border-radius:50%;display:grid;place-items:center;font:700 22cqi/1 Amiri,serif;color:#fff;text-shadow:0 2px 20px #0006;background:radial-gradient(circle at 35% 30%,color-mix(in oklch,var(--c) 55%,#fff),var(--c) 45%,color-mix(in oklch,var(--c) 40%,#000));box-shadow:0 0 90px color-mix(in oklch,var(--c) 65%,transparent),inset 0 -12px 30px #0005;view-transition-name:core}
+.orb button{all:unset;position:absolute;left:50%;top:50%;width:15cqi;height:15cqi;margin:-7.5cqi;border-radius:50%;display:grid;place-items:center;cursor:pointer;font:700 7cqi Amiri,serif;color:var(--c);background:#0b161b;border:1px solid color-mix(in oklch,var(--c) 55%,transparent);transform:rotate(calc(var(--i)*60deg - 90deg)) translate(42cqi) rotate(calc(90deg - var(--i)*60deg));transition:background .4s,color .4s,box-shadow .4s,scale .4s}
+.orb button::after{content:attr(data-n);position:absolute;top:108%;left:50%;translate:-50% 0;font:700 .58rem Manrope;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.orb button:hover,.orb button.on{background:var(--c);color:#06110d;box-shadow:0 0 40px var(--c);scale:1.12}
+#lt{view-transition-name:lt}
+#lt h3{font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.12;margin:.5em 0 .6em}
+#lt>p{color:#cfdcd7}
+::view-transition-old(lt){animation:vo .3s ease both}
+::view-transition-new(lt){animation:vi .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes vo{to{opacity:0;filter:blur(8px);translate:-24px 0}}
+@keyframes vi{from{opacity:0;filter:blur(8px);translate:30px 0}}
+/* garden */
+.gbox{border-radius:32px;border:1px solid var(--line);background:radial-gradient(80% 90% at 50% 0,color-mix(in oklch,var(--accent) 18%,#0a1a1d),#060e10);overflow:hidden;box-shadow:inset 0 1px #ffffff1a}
+#gs{width:100%;display:block}
+.pl{transform-box:fill-box;transform-origin:50% 100%;scale:0;transition:scale 1.2s cubic-bezier(.3,1.5,.5,1)}
+.pl.on{scale:1}
+.fz{transform-box:fill-box;transform-origin:center;scale:0;transition:scale .8s .7s cubic-bezier(.3,1.8,.5,1)}
+.pl.on .fz{scale:1}
+.hab{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:1rem;margin-top:1.4rem}
+.hab button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:1rem;width:100%;height:100%;padding:1.1rem 1.2rem;border-radius:20px;border:1px solid var(--line);background:#0a1418aa;transition:border-color .4s,translate .4s,background .4s}
+.hab button:hover{border-color:var(--c);translate:0 -3px}
+.hab button.on{background:color-mix(in oklch,var(--c) 10%,#0a1418)}
+.hab i{flex:none;width:26px;height:26px;margin-top:.2rem;border-radius:50%;border:2px solid var(--c);display:grid;place-items:center;transition:box-shadow .4s}
+.hab i::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--c);scale:0;transition:scale .4s cubic-bezier(.3,1.8,.5,1)}
+.hab .on i{box-shadow:0 0 20px var(--c)}
+.hab .on i::after{scale:1}
+.hab span{font-size:.88rem;color:var(--mute)}
+.hab b{display:block;font:500 1.05rem Fraunces;color:var(--ink)}
+.gcount{margin-top:1.6rem;text-align:center;font:300 italic 1.3rem Fraunces;color:var(--accent)}
+/* end */
+#end{min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:12vh 0}
+#fly{position:absolute;inset:0;width:100%;height:100%}
+.ein{position:relative;max-width:1000px;padding:0 6vw}
+.big{font:700 clamp(2rem,5.6vw,4.4rem)/1.9 Amiri,serif;margin:.4em 0 .2em;background:linear-gradient(100deg,#ffe7ad 30%,#fff 45%,#ffd27a 55%,#ffe7ad 70%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite;filter:drop-shadow(0 0 34px #ffd27a55)}
+.ein .lead{font-size:clamp(1.3rem,2.6vw,2rem);font-style:italic}
+.btn{display:inline-block;margin-top:2.4rem;padding:.95rem 2rem;border-radius:99px;background:var(--accent);color:#081008;font-weight:700;text-decoration:none;box-shadow:0 14px 50px -12px var(--accent);transition:translate .3s,box-shadow .3s}
+.btn:hover{translate:0 -4px;box-shadow:0 24px 70px -12px var(--accent)}
+footer{padding:2.5rem 6vw;text-align:center;font-size:.78rem;color:var(--mute);border-top:1px solid var(--line)}
+.ver{display:block;margin-top:.45rem;letter-spacing:.1em;opacity:.7;font-variant-numeric:tabular-nums}
+@media(max-width:860px){#journey{grid-template-columns:1fr;padding:0}.stage{top:0;height:52vh;border-radius:0 0 30px 30px;z-index:5}#steps{padding:0 6vw 20vh}.step{min-height:78vh}.lens{grid-template-columns:1fr}.orb{max-width:360px;width:100%;margin:2rem auto 3rem}.mean{grid-template-columns:1fr;gap:.4rem}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar"></div><div class="glow"></div>
+
+<header id="hero" data-a="#7fd3ff">
+  <canvas id="rain"></canvas><i class="cloud"></i><i class="cloud"></i><i class="cloud"></i>
+  <div class="hin">
+    <p class="kick"><span class="ar" lang="ar">سورة الأنعام · الآية ٩٩</span>Surah 6 · Verse 99 · The Cattle</p>
+    <h1 lang="ar"></h1>
+    <p class="lead">One water. <em>A thousand colours of life.</em></p>
+    <p class="hint">Move to steer the rain · Tap to make it pour</p>
+  </div>
+  <div class="cue"></div>
+</header>
+
+<section class="wrap" id="verse" data-a="#7fd3ff">
+  <p class="eye rv">The Verse</p>
+  <h2 class="rv">Tap a phrase. <em>Watch it bloom.</em></h2>
+  <div class="ayah rv" id="ayah" lang="ar"></div>
+  <div class="mean rv" id="mean"></div>
+</section>
+
+<section class="wrap" style="padding-bottom:4vh" data-a="#8ee07a">
+  <p class="eye rv">The Journey</p>
+  <h2 class="rv">From a single drop to a <em>sign.</em></h2>
+  <p class="sub rv">Scroll slowly. Eight scenes, one verse, each with a lesson to live by.</p>
+</section>
+<section id="journey">
+  <div class="stage"><svg id="scene" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"></svg><div class="cap"><b id="cn">01</b><span id="ct">Water</span></div></div>
+  <div id="steps"></div>
+</section>
+
+<section class="wrap" id="grammar" data-a="#f2c46d">
+  <p class="eye rv">Arabic Gems</p>
+  <h2 class="rv">Small details. <em>Huge</em> meaning.</h2>
+  <p class="sub rv">Nine grammar secrets inside this verse. Tap a card to flip it.</p>
+  <div class="gems rv" id="gems"></div>
+</section>
+
+<section class="wrap" id="lenses" data-a="#a879ff">
+  <p class="eye rv">Six Lenses</p>
+  <h2 class="rv">One verse, seen through <em>six scholarly eyes.</em></h2>
+  <p class="sub rv">Insights drawn from classical and contemporary teachers. Tap a light.</p>
+  <div class="lens rv"><div class="orb" id="orb"></div><article id="lt"></article></div>
+</section>
+
+<section class="wrap" id="garden" data-a="#8ee07a">
+  <p class="eye rv">Live It</p>
+  <h2 class="rv">Plant this verse <em>in your week.</em></h2>
+  <p class="sub rv">Tick a habit and watch your garden grow. It remembers you all week.</p>
+  <div class="gbox rv"><svg id="gs" viewBox="0 0 700 250"></svg></div>
+  <ul class="hab" id="hab"></ul>
+  <p class="gcount" id="gc"></p>
+</section>
+
+<section id="end" data-a="#ffd88a">
+  <canvas id="fly"></canvas>
+  <div class="ein">
+    <p class="eye rv" style="justify-content:center">The Last Word</p>
+    <p class="ar big" lang="ar">إِنَّ فِي ذَٰلِكُمْ لَآيَاتٍ لِقَوْمٍ يُؤْمِنُونَ</p>
+    <p class="lead rv">Truly, in that are signs for people who believe.</p>
+    <p class="sub rv" style="margin:1.2rem auto 0">The orchard has been speaking all along. Tonight, look at one living thing, and let it lead you back to Him.</p>
+    <a class="btn" href="#hero">Look again ↑</a>
+  </div>
+</section>
+<footer>Reflections drawn from classical &amp; contemporary scholarship · Translation rendered in simple English<span class="ver">v1.0.87 (updated 2026-12-09 16:53)</span></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],R=(a,b)=>a+Math.random()*(b-a),F=v=>Math.round(v*10)/10,A=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),acc=c=>document.body.style.setProperty('--accent',c);
+const C={water:'#7fd3ff',life:'#8ee07a',green:'#4fd18b',grain:'#f2c46d',date:'#e9893a',grape:'#a879ff',olive:'#c0cc5a',pom:'#ff5d7a',gold:'#ffd88a'};
+
+/* ---------- HERO: living rain garden ---------- */
+$('h1').innerHTML='وَهُوَ الَّذِي أَنْزَلَ مِنَ السَّمَاءِ مَاءً'.split(' ').map((w,i)=>`<span class="w" style="--i:${i}">${w}</span>`).join(' ');
+(()=>{const c=$('#rain'),x=c.getContext('2d'),D=Math.min(devicePixelRatio||1,2),P=[...Object.values(C),'#fff'];let W=0,H,dr=[],bl=[],sp=[],wd=0,tw=.15,run=1,t=0;
+const gy=X=>H*.86+Math.sin(X/W*6.3+1)*H*.022+Math.sin(X/W*23)*H*.005,
+nd=(X,Y,k)=>({x:X??R(-.1,1.1)*W,y:Y??R(-H,0),v:R(10,19)*D,l:R(10,24)*D,k}),
+nb=(X,h=0)=>({x:X,h,m:R(.03,.15)*H,w:R(1,2.6)*D,g:`hsl(${R(95,150)|0} ${R(40,70)|0}% ${R(26,50)|0}%)`,p:R(0,7),f:0,fm:Math.random()<.4?R(1.6,4.5)*D:0,c:P[Math.random()*P.length|0]}),
+fit=()=>{const w=c.offsetWidth*D;if(w==W)return;W=c.width=w;H=c.height=c.offsetHeight*D;bl=Array.from({length:W/(7*D)|0},()=>nb(R(0,W),R(0,.025)*H));dr=Array.from({length:Math.min(340,W/D/4)|0},()=>nd())},
+hit=X=>{for(const b of bl)if(Math.abs(b.x-X)<5*D){if(b.h<b.m)b.h=Math.min(b.m,b.h+b.m*.08);else if(b.f<b.fm)b.f+=.4*D;return}if(bl.length<W/(3*D))bl.push(nb(X))},
+fr=()=>{requestAnimationFrame(fr);if(!run)return;t+=.016;wd+=(tw-wd)*.04;x.clearRect(0,0,W,H);x.lineCap='round';
+ x.fillStyle='#0b1d22';x.beginPath();x.moveTo(0,H);for(let i=0;i<=W+30*D;i+=30*D)x.lineTo(i,H*.79+Math.sin(i/W*5+2)*H*.03);x.lineTo(W,H);x.fill();
+ for(const b of bl){const y=gy(b.x),s=(Math.sin(t*1.4+b.p)*.12+wd*.45)*b.h,X=b.x+s,Y=y-b.h;x.strokeStyle=b.g;x.lineWidth=b.w;x.beginPath();x.moveTo(b.x,y+4*D);x.quadraticCurveTo(b.x+s*.15,y-b.h*.6,X,Y);x.stroke();
+  if(b.f>0){x.fillStyle=b.c;x.globalAlpha=.2;x.beginPath();x.arc(X,Y,b.f*3,0,7);x.fill();x.globalAlpha=1;x.beginPath();x.arc(X,Y,b.f,0,7);x.fill()}}
+ const g=x.createLinearGradient(0,H*.83,0,H);g.addColorStop(0,'#142519');g.addColorStop(1,'#040706');x.fillStyle=g;x.beginPath();x.moveTo(0,H);for(let i=0;i<=W+16*D;i+=16*D)x.lineTo(i,gy(i)+3*D);x.lineTo(W,H);x.fill();
+ x.strokeStyle='rgba(190,228,255,.4)';x.lineWidth=D;x.beginPath();
+ for(let i=dr.length;i--;){const d=dr[i];d.y+=d.v;d.x+=wd*d.v*.5;const G=gy(d.x);if(d.y>G){if(sp.length<160)sp.push({x:d.x,y:G,r:0});hit(d.x);d.k?dr.splice(i,1):Object.assign(d,nd(void 0,R(-60,0)*D));continue}x.moveTo(d.x,d.y);x.lineTo(d.x-wd*d.l*.5,d.y-d.l)}
+ x.stroke();
+ for(let i=sp.length;i--;){const s=sp[i];s.r+=.8*D;const a=1-s.r/(11*D);if(a<=0){sp.splice(i,1);continue}x.strokeStyle=`rgba(170,225,255,${a*.5})`;x.beginPath();x.ellipse(s.x,s.y,s.r,s.r*.3,0,0,7);x.stroke()}};
+addEventListener('pointermove',e=>tw=(e.clientX/innerWidth-.5)*1.3,{passive:true});
+$('#hero').addEventListener('pointerdown',e=>{for(let i=0;i<170;i++)dr.push(nd(e.clientX*D+R(-180,180)*D,R(-260,-10)*D,1));const h=$('#hero');h.classList.remove('flash');void h.offsetWidth;h.classList.add('flash')});
+new IntersectionObserver(([e])=>run=e.isIntersecting).observe(c);addEventListener('resize',fit);fit();fr()})();
+
+/* cursor glow + progress fallback */
+{let gx=innerWidth/2,gY=innerHeight/2,tx=gx,ty=gY;const g=$('.glow');addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY},{passive:true});(function l(){gx+=(tx-gx)*.1;gY+=(ty-gY)*.1;g.style.translate=`${gx}px ${gY}px`;requestAnimationFrame(l)})()}
+if(!CSS.supports('animation-timeline','scroll()'))addEventListener('scroll',()=>$('.bar').style.setProperty('--p',scrollY/(document.documentElement.scrollHeight-innerHeight)),{passive:true});
+
+/* ---------- DATA ---------- */
+const V=[
+['وَهُوَ الَّذِي أَنْزَلَ مِنَ السَّمَاءِ مَاءً','And He is the One who sends down water from the sky,','Water',C.water],
+['فَأَخْرَجْنَا بِهِ نَبَاتَ كُلِّ شَيْءٍ','and through it We bring forth plants of every kind.','Life',C.life],
+['فَأَخْرَجْنَا مِنْهُ خَضِرًا','From them We bring out fresh green shoots,','Green',C.green],
+['نُخْرِجُ مِنْهُ حَبًّا مُتَرَاكِبًا','from which We bring out grain, packed in layers.','Grain',C.grain],
+['وَمِنَ النَّخْلِ مِنْ طَلْعِهَا قِنْوَانٌ دَانِيَةٌ','And from the palm tree, from its blossoms, come clusters hanging low,','Dates',C.date],
+['وَجَنَّاتٍ مِنْ أَعْنَابٍ وَالزَّيْتُونَ وَالرُّمَّانَ','and gardens of grapes, and olives, and pomegranates,','Gardens',C.grape],
+['مُشْتَبِهًا وَغَيْرَ مُتَشَابِهٍ','alike, yet not alike.','Variety',C.olive],
+['انْظُرُوا إِلَى ثَمَرِهِ إِذَا أَثْمَرَ وَيَنْعِهِ','Look at its fruit as it forms, and as it ripens.','Look',C.pom],
+['إِنَّ فِي ذَٰلِكُمْ لَآيَاتٍ لِقَوْمٍ يُؤْمِنُونَ','Truly, in that are signs for people who believe.','Signs',C.gold]];
+const ST=[
+["Water",C.water,"أَنْزَلَ مِنَ السَّمَاءِ مَاءً","It all starts with plain water.","Clear. Tasteless. Colourless. Allah takes the simplest thing in the world and makes it the source of every colour on this page.","When it rains, don't complain. Pray. Rain is a time when prayers are answered."],
+["Life",C.life,"فَأَخْرَجْنَا بِهِ نَبَاتَ كُلِّ شَيْءٍ","One water. Every kind of life.","Hear the voice change from “He” to “We”. Allah steps into the scene Himself: We brought it out. A seed never pushes itself out of the dark.","Before you say “I did it”, remember Who actually brings things out."],
+["Green",C.green,"فَأَخْرَجْنَا مِنْهُ خَضِرًا","First, the green.","Before any fruit comes a soft, fragile green. Every great result begins small, and easy to crush.","Protect your beginnings. A new habit is a shoot: water it daily, never trample it."],
+["Grain",C.grain,"نُخْرِجُ مِنْهُ حَبًّا مُتَرَاكِبًا","Grain, stacked layer on layer.","Now the verb turns to the present: We bring out, right now, as you read. Each grain is packed tight on the next.","Deeds stack too. The deeds Allah loves most are the consistent ones, even if small."],
+["Palm",C.date,"وَمِنَ النَّخْلِ مِنْ طَلْعِهَا قِنْوَانٌ دَانِيَةٌ","Tall tree. Low fruit.","The palm rises high, yet its clusters hang within reach. The Prophet ﷺ compared the believer to this tree: its leaves don't fall, and every part of it brings benefit.","Rise high, but keep your kindness low enough for anyone to reach."],
+["Gardens",C.grape,"وَجَنَّاتٍ مِنْ أَعْنَابٍ وَالزَّيْتُونَ وَالرُّمَّانَ مُشْتَبِهًا وَغَيْرَ مُتَشَابِهٍ","Alike, yet not alike.","Same soil, same water. Leaves that look similar, yet one gives sweet grapes, one gives oil, and one hides a box of jewels. Variety from one source is the signature of a Creator who chooses.","Don't demand that everyone grow like you. Difference is by design."],
+["Ripening",C.pom,"انْظُرُوا إِلَى ثَمَرِهِ إِذَا أَثْمَرَ وَيَنْعِهِ","Look. Then look again.","The verse's only command: Look! Not just at the ripe fruit. Look at the fruit when it first appears, hard and sour, and then as it ripens. Allah wants you to watch the process.","Be patient with your unripe season, and with other people in theirs."],
+["Signs",C.gold,"إِنَّ فِي ذَٰلِكُمْ لَآيَاتٍ لِقَوْمٍ يُؤْمِنُونَ","Signs, for those who believe.","Everyone walks past the same orchard. Only a believing heart reads it as a letter from its Lord. Rain falls on rock and on soil alike; the ground decides what grows.","Faith is the soil. Reflection is the rain. Give your heart both, every day."]];
+const G=[
+["هُوَ الَّذِي","He, and He alone","Opening with “He” and then “the One who” makes the sentence exclusive. Not simply “He sends rain”, but “He is the One who sends it”. No one shares the credit.","Thank the Source before the cause.",C.water],
+["أَنْزَلَ ← فَأَخْرَجْنَا","The sudden turn","The voice jumps from “He” to “We”. This is called الالتفات. Like a camera cutting to a close-up, Allah speaks for Himself. This “We” is the plural of majesty, not of number.","The rain outside your window is personal.",C.life],
+["مَاءً","Just… water","There's no “the”. The word is indefinite: plain, unnamed, ordinary water. The simpler the input, the more stunning the variety that comes out of it.","Never underestimate what Allah can grow from something simple.",C.green],
+["نُخْرِجُ","Still happening","First “We brought out” (past), then “We bring out” (present). Creation isn't a finished story. It's live, right now.","Allah is still bringing things out of your life. Stay hopeful.",C.grain],
+["مُتَرَاكِبًا","Stacked together","It's built on the pattern تَفَاعُل, which carries a sense of shared, mutual action: grains layered over one another, each supporting the next.","Stack small deeds. They hold each other up.",C.date],
+["قِنْوَانٌ دَانِيَةٌ","Within reach","The order flips (“from the palm… are clusters”), holding the subject back for suspense. The case changes too: the list around it is accusative, but this phrase is nominative, so the palm gets its own spotlight. دَانِيَة means near, low, reachable.","Be great, and easy to approach.",C.grape],
+["مُشْتَبِهًا · مُتَشَابِهٍ","Alike / not alike","Two different patterns from one root: افْتَعَل and تَفَاعَل. Even the words describing variety come in variety. The leaves look similar, but taste, colour and scent differ.","Similar doesn't mean the same. Respect the difference.",C.olive],
+["انْظُرُوا إِلَى","Gaze, don't glance","This is the only command in the verse. With إِلَى (“towards”), it means aiming your sight on purpose and holding it there: a looking that leads to thinking.","Put the phone down. Study one fruit for one full minute.",C.pom],
+["إِنَّ … لَآيَاتٍ","Double certainty","إِنَّ (truly) plus لَـ (surely) give two layers of emphasis. ذَٰلِكُمْ points far away, which raises the rank of the signs. And يُؤْمِنُونَ is present tense: faith that is alive and ongoing.","Faith isn't a certificate. It's a living tree.",C.gold]];
+const L=[
+["ل","Language","Listen to how the verse moves.","It opens at a distance, “He sent down”, then suddenly Allah speaks for Himself: “We brought out.” The tense slides from past to present, so it's still happening. Then everything stops on one word: Look. The whole verse is built to slow you down until you actually see.","Read slowly. In the Quran, the grammar is part of the message.",C.water],
+["ح","Logic","From “Who made it?” to “Who deserves it?”","This chapter came down in Makkah to people who already agreed that Allah created the world, yet they still turned to idols. So the verse argues from what they accepted: if He alone sends the rain and raises every fruit, He alone deserves worship. The very next verse calls out those who set up partners anyway.","Believing He is the Lord must change who you serve.",C.grain],
+["ق","Heart","Win back your sense of wonder.","We eat dates and pomegranates without a second thought. This verse wants the wonder back. The Prophet ﷺ compared the believer to the palm tree: steady through every season, useful in every part, its fruit hanging low for anyone who is hungry.","Ask yourself: is my kindness within reach of the people around me?",C.pom],
+["أ","Roots","Every created thing is a sign of its Creator.","The Quran doesn't prove its Lord through cold, abstract puzzles. It points to signs, and the heart recognises them by the nature Allah placed in it. You don't need years of study to read an orchard. The sign is clear; what matters is whether the one receiving it is alive.","Your instinct to see a Maker is a gift. Guard it.",C.green],
+["ع","Action","Don't just admire it. Live it.","Pick one fruit you'll eat this week. Each time, pause for three breaths: Who sent the water? Who split the seed? Who ripened it? Then praise Him. Start with the low-hanging fruit, the small deeds you can do today. Success is grain stacked on grain.","One verse lived daily beats a hundred verses admired.",C.date],
+["ت","Reflection","Same water. Different fruit. That's a signature.","One water, one soil, yet grapes, olives and pomegranates come out completely different in taste, colour and use. Blind forces only repeat themselves; a Creator chooses. Notice how the verse zooms in: rain, then every plant, then the green, the grain, the palm, the gardens. Then it hands the camera to you: Look.","See every difference around you as His deliberate choice, not a mistake.",C.olive]];
+
+/* ---------- VERSE ---------- */
+let vi=0;const pickV=i=>{vi=i;$$('#ayah span').forEach((s,k)=>s.classList.toggle('on',k==i));const m=$('#mean'),v=V[i];m.style.setProperty('--accent',v[3]);m.innerHTML=`<b>${String(i+1).padStart(2,'0')}</b><div><small>${v[2]}</small><p>${v[1]}</p></div>`;[...m.children].forEach(c=>c.animate([{opacity:0,filter:'blur(8px)',translate:'0 10px'},{opacity:1,filter:'blur(0)',translate:'0 0'}],{duration:700,easing:'cubic-bezier(.2,.7,.2,1)'}))};
+$('#ayah').innerHTML=V.map((v,i)=>`<span style="--c:${v[3]}" data-i="${i}">${v[0]}</span>`).join(' ')+' <i class="vn">٩٩</i>';
+const vt=setInterval(()=>pickV((vi+1)%9),3600);
+$('#ayah').onclick=e=>{const s=e.target.closest('span');if(s){clearInterval(vt);pickV(+s.dataset.i)}};pickV(0);
+
+/* ---------- SVG KIT ---------- */
+const T=(x,y,c,s=1,r=0)=>`<g transform="translate(${F(x)} ${F(y)})${r?` rotate(${F(r)})`:''}${s!=1?` scale(${s})`:''}">${c}</g>`,
+pk=a=>a[Math.random()*a.length|0],
+LF='M0 0C7-7 20-9 30-2C20 5 7 5 0 0z',DR='M0-9C3-4 6 0 6 3.5a6 6 0 0 1-12 0C-6 0-3-4 0-9z',
+hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),
+mix=(a,t)=>{const n=a.length-1,i=Math.min(n-1,t*n|0),f=t*n-i,p=hex(a[i]),q=hex(a[i+1]);return `rgb(${p.map((v,k)=>Math.round(v+(q[k]-v)*f))})`},
+K1=['#e6f5b0','#f5ecb0','#ffd9a0','#ffb0b8'],K2=['#7fae3e','#e0b040','#e0643a','#c2183e'],K3=['#2c4a12','#5a4a10','#6a1e10','#5c0618'],
+leaf=(x,y,r,s=1,m,f='url(#gLeaf)')=>T(x,y,`<path d="${LF}" fill="${f}"/><path d="M3 0Q15-2 27-2" stroke="#0003" stroke-width=".7" fill="none"/>`,m?`-${s} ${s}`:s,m?-r:r),
+cloud=`<g fill="#dcebf5"><circle cx="-55" cy="8" r="30"/><circle cx="-12" cy="-14" r="42"/><circle cx="38" cy="-2" r="36"/><circle cx="76" cy="14" r="24"/><rect x="-88" y="6" width="190" height="34" rx="17"/></g><path d="M-88 26h190a17 17 0 0 1-17 14H-71a17 17 0 0 1-17-14z" fill="#9dbbd0"/>`,
+frond=(a,s=1,m)=>T(0,0,`<g class="fd" style="--sd:${F(R(3,6))}s;animation-delay:-${F(R(0,5))}s">${['#1f6e3a" stroke-width="30" stroke-dasharray="1.6 3','#3fae5c" stroke-width="18" stroke-dasharray="1.2 3.4" opacity=".85','#a6e88f" stroke-width="2.6'].map(k=>`<path d="M0 0Q55-34 120 8" fill="none" stroke="${k}"/>`).join('')}</g>`,m?`-${s} ${s}`:s,m?-a:a),
+crown=s=>[-58,-30,-6,20,46].map(a=>frond(a,s)+frond(a,s,1)).join(''),
+dates=(n,sd)=>`<g class="swing" style="--sd:${sd}s"><path d="M0 0Q3 25 0 60M0 8Q-10 28-12 54M0 8Q10 28 12 54" stroke="#d9a548" stroke-width="1.4" fill="none"/>${A(n,()=>{const y=R(14,64),x=R(-1,1)*(4+(y-14)*.22);return `<ellipse cx="${F(x)}" cy="${F(y)}" rx="4" ry="6" fill="url(#gDate)"/>`})}</g>`,
+GP=[[0,0],[-8,2],[8,2],[-12,10],[-4,10],[4,10],[12,10],[-8,18],[0,18],[8,18],[-4,26],[4,26],[0,34]],
+grapes=(s=1,d=0)=>T(0,0,`<g class="bob" style="--d:-${d}s"><path d="M0-8Q2-14 9-17" stroke="#6b5a2a" stroke-width="2" fill="none"/>${GP.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5.5" fill="url(#gGrape)"/>`).join('')}<circle cx="-2" cy="-1" r="1.5" fill="#fff9"/></g>`,s),
+pom=(r,f='url(#gPom)',k='#7a1022')=>`<path d="M${F(-r*.32)} ${F(-r*.8)}l${F(r*.08)} ${F(-r*.45)} ${F(r*.14)} ${F(r*.28)} ${F(r*.1)} ${F(-r*.34)} ${F(r*.1)} ${F(r*.34)} ${F(r*.14)} ${F(-r*.28)} ${F(r*.08)} ${F(r*.45)}z" fill="${k}"/><circle r="${r}" fill="${f}"/><ellipse cx="${F(-r*.35)}" cy="${F(-r*.38)}" rx="${F(r*.28)}" ry="${F(r*.14)}" fill="#fff6" transform="rotate(-38 ${F(-r*.35)} ${F(-r*.38)})"/>`,
+wheat=(n,d=0)=>A(n,i=>[-1,1].map(s=>T(s*4,-i*8.5,`<path d="M0-6L${s*5}-26" stroke="#f3d48a" stroke-width=".6"/><ellipse class="pop" rx="3.8" ry="7.2" fill="url(#gGrain)" style="--d:${F(d+i*.13)}s"/>`,1,s*24)).join(''))+T(0,-n*8.5,`<ellipse class="pop" rx="3.4" ry="7" fill="url(#gGrain)" style="--d:${F(d+n*.13)}s"/>`),
+cano=(cx,cy,rx,ry,n,cl,z=1)=>A(n,()=>{const a=R(0,6.3),d=Math.sqrt(Math.random()),x=F(cx+Math.cos(a)*rx*d),y=F(cy+Math.sin(a)*ry*d);return `<ellipse cx="${x}" cy="${y}" rx="${7*z}" ry="${2.5*z}" fill="${pk(cl)}" transform="rotate(${R(0,180)|0} ${x} ${y})"/>`}),
+blob=(cx,cy,rx,ry,n)=>A(n,()=>`<circle cx="${F(cx+R(-rx,rx))}" cy="${F(cy+R(-ry,ry))}" r="${F(R(12,20))}" fill="hsl(${R(118,145)|0} 42% ${R(13,24)|0}%)"/>`),
+OL=['#8fa66a','#c5d1a3','#6e8a4c','#a9bb86'],GN=['#2f7a3c','#3f9b4c','#226030','#4fae5a'],
+vl=(s=1)=>T(0,0,[-45,-90,-135].map(r=>`<path d="${LF}" fill="#3f9b4c" transform="rotate(${r})"/>`).join(''),s),
+aril=(n,rx,ry,r)=>A(n,()=>{const a=R(0,6.3),d=Math.sqrt(Math.random());return `<circle cx="${F(Math.cos(a)*rx*d)}" cy="${F(Math.sin(a)*ry*d)}" r="${r}" fill="url(#gAril)"/>`}),
+mini=i=>{const h=R(28,56),c=Object.values(C)[i%9];return `<path d="M0 0Q${F(R(-6,6))} ${F(-h/2)} 0 ${F(-h)}" stroke="#5fbf6a" stroke-width="2.2" fill="none"/>`+leaf(0,-h*.4,-35,.55)+leaf(0,-h*.55,-35,.55,1)+T(0,-h,i%2?A(6,k=>`<ellipse cy="-5" rx="2.6" ry="5" fill="${c}" transform="rotate(${k*60})"/>`)+'<circle r="2.4" fill="#fff3c0"/>':`<circle r="4.2" fill="${c}" filter="url(#glw)"/>`)},
+ground=(y,f='url(#gHill)',a=14)=>`<path d="M0 ${y}Q100 ${y-a} 200 ${F(y-a/3)}T400 ${y}V500H0z" fill="${f}"/>`,
+rg=(id,st,rad)=>`<${rad?'radial':'linear'}Gradient id="${id}" ${rad?'cx=".35" cy=".3"':rad===0?'x2="1"':'x2="0" y2="1"'}>${st.map((c,i)=>`<stop offset="${F(i/(st.length-1))}" stop-color="${c}"/>`).join('')}</${rad?'radial':'linear'}Gradient>`;
+const DEFS=`<defs>${rg('gGold',['#ffe7ad','#fff','#e9a83a'],0)+rg('gSoil',['#3b2a1c','#120c08'])+rg('gHill',['#1f4a2c','#0a1810'])+rg('gPool',['#3a8fc0','#0c2a3c'])+rg('gTrunk',['#3e2814','#9a6c40','#3e2814'],0)+rg('gLeaf',['#9af07e','#1f8a4a'],0)+rg('gDate',['#ffb36b','#b8521c','#5a2208'],1)+rg('gGrape',['#d9b8ff','#7a3fd0','#2e0f5c'],1)+rg('gOlive',['#e3ea8a','#6f7d22','#283208'],1)+rg('gPom',['#ffb0b8','#e2234a','#5c0618'],1)+rg('gGrain',['#fff0b8','#e9b84a','#8a5a14'],1)+rg('gAril',['#ffd6dc','#e8153f','#6a0018'],1)+rg('gWater',['#fff','#9fe0ff','#2a7fb8'],1)}
+<radialGradient id="gRipe" cx=".35" cy=".3"><stop id="r1" offset="0" stop-color="${K1[0]}"/><stop id="r2" offset=".55" stop-color="${K2[0]}"/><stop id="r3" offset="1" stop-color="${K3[0]}"/></radialGradient>
+<radialGradient id="gSun"><stop offset="0" stop-color="#fff6d8"/><stop offset=".25" stop-color="#ffd88a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd88a" stop-opacity="0"/></radialGradient>
+<linearGradient id="gFade" x2="0" y2="1"><stop offset="0" stop-color="#020607" stop-opacity="0"/><stop offset="1" stop-color="#020607" stop-opacity=".9"/></linearGradient>
+<filter id="glw" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+
+/* ---------- JOURNEY SCENES ---------- */
+const SC=[
+[A(5,i=>`<path class="ray" d="M${140+i*30} 0L${40+i*80} 500h40L${158+i*30} 0z" fill="#bfe8ff" style="animation-delay:-${F(i*1.1)}s"/>`)+T(110,72,`<g class="bob" style="--d:-2s">${cloud}</g>`,.75)+T(260,100,`<g class="bob">${cloud}</g>`)
+ +A(26,()=>T(R(50,350),128,`<path class="fall" d="${DR}" fill="url(#gWater)" style="animation-delay:-${F(R(0,1.6))}s;animation-duration:${F(R(1.1,1.7))}s"/>`))
+ +ground(392)+`<ellipse cx="200" cy="408" rx="172" ry="30" fill="url(#gPool)"/><ellipse cx="200" cy="401" rx="150" ry="19" fill="none" stroke="#bfe8ff33"/>`
+ +A(8,i=>T(R(70,330),R(398,418),`<ellipse class="rip" rx="34" ry="8" fill="none" stroke="#cfefff" stroke-width="1.4" style="animation-delay:-${F(i*.23)}s"/>`)),'مَاءً','plain, unnamed water'],
+[T(320,70,'<circle r="70" fill="url(#gSun)"/>')+A(12,()=>T(R(30,370),0,`<path class="fall" d="${DR}" fill="#9fe0ff" opacity=".75" transform="scale(.6)" style="animation-delay:-${F(R(0,1.5))}s"/>`))
+ +`<path d="M0 270Q100 258 200 266T400 268V500H0z" fill="url(#gSoil)"/>`+A(4,i=>`<path d="M0 ${320+i*45}Q200 ${310+i*45} 400 ${325+i*45}" stroke="#ffffff0b" stroke-width="12" fill="none"/>`)
+ +A(30,()=>`<ellipse cx="${R(0,400)|0}" cy="${R(290,495)|0}" rx="${F(R(2,6))}" ry="${F(R(1.5,4))}" fill="#5b4632"/>`)+A(50,i=>`<path d="M${i*8+R(0,4)|0} 270l${R(-3,3)|0}-${R(4,10)|0}" stroke="#3f8a4a" stroke-width="1.5"/>`)
+ +[60,130,270,340].map((x,i)=>`<path class="flow" d="M${x} 272Q${(x+200)/2} ${300+i%2*30} 200 350" stroke="#7fd3ff" stroke-width="2" stroke-dasharray="4 12" fill="none" opacity=".8"/>`).join('')
+ +A(5,i=>`<path class="draw" pathLength="1" d="M200 368q${R(-40,40)|0} 40 ${R(-80,80)|0} ${R(60,110)|0}" stroke="#e8d3a8" stroke-width="${F(2-i*.25)}" fill="none" style="--d:${F(.3+i*.15)}s"/>`)
+ +T(200,360,'<ellipse rx="16" ry="11" fill="#b9813f"/><path d="M-14 0Q0-5 14 0" stroke="#5a3a18" fill="none"/><ellipse cx="-5" cy="-5" rx="5" ry="2" fill="#fff3"/>')
+ +`<path class="draw" pathLength="1" d="M200 352C192 320 212 290 200 230" stroke="#8ee07a" stroke-width="4.5" fill="none" stroke-linecap="round" style="--d:.8s"/>`+T(200,230,`<g class="pop" style="--d:2s">${leaf(0,0,-30,1.1)+leaf(0,0,-30,1.1,1)}</g>`)
+ +[40,85,128,160,242,280,322,365].map((x,i)=>T(x,268,`<g class="grow" style="--d:${F(1+i*.18)}s">${mini(i)}</g>`)).join(''),'نَبَاتَ كُلِّ شَيْءٍ','every kind of life, from one water'],
+[T(300,110,'<circle r="95" fill="url(#gSun)"/>')+A(6,i=>`<path class="ray" d="M300 110L${-40+i*60} 500h30z" fill="#d8ffcf" style="animation-delay:-${i}s"/>`)+ground(420)
+ +'<path class="draw" pathLength="1" d="M200 430C188 380 214 330 200 210" stroke="#5fd17a" stroke-width="6" fill="none" stroke-linecap="round"/>'
+ +[[392,1.9,.4],[340,1.6,.8],[290,1.3,1.2],[245,1,1.6]].map(([y,s,d])=>T(200,y,`<g class="grow" style="--d:${d}s">${leaf(0,0,-25,s)+leaf(0,0,-25,s,1)}</g>`)+[-1,1].map(k=>`<circle class="tw" cx="${F(200+k*24*s)}" cy="${F(y-10*s)}" r="2.2" fill="#e8fbff" filter="url(#glw)" style="animation-delay:-${F(R(0,2))}s"/>`).join('')).join('')
+ +T(200,212,'<g class="pop" style="--d:2s"><path d="M0 0C-8-10-4-22 0-30C4-22 8-10 0 0z" fill="url(#gLeaf)"/></g>')
+ +A(46,i=>{const h=R(14,40);return T(i*9+R(-3,3),432+R(0,20),`<path class="grow sway" d="M0 0Q${F(R(-6,6))} ${F(-h/2)} ${F(R(-10,10))} ${F(-h)}" stroke="hsl(${R(100,150)|0} 60% ${R(30,50)|0}%)" stroke-width="${F(R(1.5,3))}" fill="none" stroke-linecap="round" style="--d:${F(R(0,1))}s;--sd:${F(R(2,5))}s"/>`)}),'خَضِرًا','first, a fragile green'],
+[T(200,250,'<circle r="160" fill="url(#gSun)"/>')+'<path d="M0 330Q200 300 400 330V500H0z" fill="#3a2a10"/>'+A(70,()=>{const x=R(0,400)|0,y=R(318,345)|0;return `<path d="M${x} ${y}v-${R(8,18)|0}" stroke="#a5822f" stroke-width="1.2"/>`})
+ +[[60,.7,3.2],[130,.85,4],[270,.85,4.4],[340,.7,3.8],[200,1.05,3.6]].map(([x,s,sd],j)=>T(x,500,`<g class="sway" style="--sd:${sd}s"><path d="M0 0Q-6-150 0-300" stroke="#c9a24a" stroke-width="3.5" fill="none"/><path d="M0-110Q34-150 70-140Q34-138 0-100z" fill="#b08a34"/><path d="M0-170Q-30-205-62-200Q-30-195 0-160z" fill="#c29a40"/>${T(0,-305,wheat(9,.3+j*.15))}</g>`,s)).join('')
+ +A(22,()=>`<circle class="tw" cx="${R(20,380)|0}" cy="${R(60,400)|0}" r="${F(R(.8,2))}" fill="#ffe7a0" style="animation-delay:-${F(R(0,3))}s"/>`),'حَبًّا مُتَرَاكِبًا','grain stacked on grain'],
+[T(90,140,'<circle r="90" fill="url(#gSun)"/>')+'<path d="M0 420Q120 390 230 410T400 400V500H0z" fill="#3a2414"/>'+ground(445,'#24160c')
+ +'<path d="M196 470C204 380 186 260 196 168h16C204 260 222 380 222 470z" fill="url(#gTrunk)"/>'+A(16,i=>{const y=462-i*18,t=(470-y)/302,c=209-5*t,w=26-10*t;return `<path d="M${F(c-w/2)} ${y}q${F(w/2)} 6 ${F(w)} 0" stroke="#2a1a0c" stroke-width="2" fill="none"/>`})
+ +T(204,168,crown(1)+'<circle r="10" fill="#5a3a1a"/>'+T(-14,10,dates(18,3.2))+T(16,8,dates(16,3.8))+T(1,14,dates(14,2.8))),'قِنْوَانٌ دَانِيَةٌ','tall tree, fruit within reach'],
+[ground(392)+'<path d="M0 425Q100 410 200 425T400 420" stroke="#2f7fb0" stroke-width="14" fill="none" opacity=".85"/><path class="flow" d="M0 425Q100 410 200 425T400 420" stroke="#bfe8ff" stroke-width="2" stroke-dasharray="6 10" fill="none"/>'
+ +[75,200,325].map(x=>`<path class="flow" d="M${x} 420V394" stroke="#7fd3ff" stroke-width="2" stroke-dasharray="4 12"/>`).join('')
+ +'<path d="M35 395V228M115 395V228M30 232H120" stroke="#7a5a3a" stroke-width="4" fill="none"/><path class="draw" pathLength="1" d="M75 395C68 330 92 300 75 240C62 226 45 236 40 232" stroke="#5a4a2a" stroke-width="3" fill="none"/>'
+ +[[45,236],[75,230],[105,238],[60,262],[92,270],[78,320]].map(([x,y])=>T(x,y,vl(.8))).join('')+T(50,246,grapes(.9))+T(98,250,grapes(.85,1))+T(74,284,grapes(.75,2))
+ +'<path d="M192 395C196 360 180 330 190 300C196 290 204 290 210 300C220 330 204 360 210 395zM195 300Q170 275 158 262M206 300Q228 272 244 258" fill="#6d5a40" stroke="#6d5a40" stroke-width="3"/>'+cano(200,245,62,42,90,OL)+A(12,()=>T(R(152,248),R(220,285),'<ellipse rx="3.6" ry="5.2" fill="url(#gOlive)"/>',1,R(-40,40)))
+ +'<path d="M320 395Q318 340 325 300" stroke="#5a3e28" stroke-width="7" fill="none"/>'+blob(325,262,38,26,14)+cano(325,262,50,38,40,GN,1.1)+[[300,248,11],[348,238,10],[330,290,12],[358,275,9]].map(([x,y,r],k)=>T(x,y,`<g class="bob" style="--d:-${k}s">${pom(r)}</g>`)).join('')
+ +T(365,392,`<g class="bob" style="--d:-1.5s"><circle r="15" fill="#b3142f"/><circle r="12" fill="#fbe2c4"/>${aril(16,9,9,2.6)}</g>`)
+ +[['grapes',75],['olives',200],['pomegranates',325]].map(([t,x])=>`<text class="lbl" x="${x}" y="196" text-anchor="middle" style="font-size:12px">${t}</text>`).join(''),'مُشْتَبِهًا وَغَيْرَ مُتَشَابِهٍ','alike, yet not alike'],
+['<path d="M60 70Q160 70 200 140" stroke="#5a3e28" stroke-width="7" fill="none" stroke-linecap="round"/>'+leaf(120,72,-30,1.6)+leaf(150,84,-30,1.4,1)+leaf(88,70,40,1.3)
+ +`<g id="pfg" style="transform-box:fill-box;transform-origin:50% 0;transition:scale .35s">${T(200,250,pom(80,'url(#gRipe)','url(#gRipe)')+`<g id="arl" style="opacity:0;transition:opacity .4s"><ellipse cy="12" rx="52" ry="40" fill="#fbe0c6" stroke="#8a1028" stroke-width="5"/>${T(0,12,aril(46,44,32,5))}</g>`)}</g>`
+ +A(5,k=>T(80+k*60,392,`<g class="pop" style="--d:${F(.2+k*.2)}s">${pom(7+k*2.2,mix(K2,k/4),mix(K3,k/4))}</g>`))+'<path class="flow" d="M60 416H340" stroke="#fff6" stroke-width="1.5" stroke-dasharray="4 12"/>'
+ +'<text class="lba" x="80" y="362" text-anchor="middle" style="font-size:15px">إِذَا أَثْمَرَ</text><text class="lba" x="320" y="358" text-anchor="middle" style="font-size:15px">وَيَنْعِهِ</text>','انْظُرُوا إِلَى ثَمَرِهِ','look as it forms, and as it ripens'],
+[A(70,()=>`<circle class="tw" cx="${R(0,400)|0}" cy="${R(0,380)|0}" r="${F(R(.4,1.6))}" fill="#fff" style="animation-delay:-${F(R(0,3))}s"/>`)+T(330,72,'<path d="M0-24a24 24 0 1 0 18 40a20 20 0 1 1-18-40z" fill="#fff3c8" filter="url(#glw)"/>')
+ +T(200,218,`<g class="spin" style="--sd:60s"><rect x="-80" y="-80" width="160" height="160" fill="none" stroke="url(#gGold)" stroke-width="1.4"/><rect x="-80" y="-80" width="160" height="160" fill="none" stroke="url(#gGold)" stroke-width="1.4" transform="rotate(45)"/><circle r="113" fill="none" stroke="#ffd88a55" stroke-dasharray="2 6"/></g><g class="spin" style="--sd:90s;animation-direction:reverse">${A(16,i=>`<circle cx="${F(Math.cos(i*.3927)*132)}" cy="${F(Math.sin(i*.3927)*132)}" r="2.4" fill="${Object.values(C)[i%9]}" filter="url(#glw)"/>`)}</g><circle r="62" fill="#ffd88a12" stroke="#ffd88a44"/>`)
+ +'<text class="sig" x="200" y="240" text-anchor="middle">آيَات</text><path d="M0 410Q100 395 200 405T400 400V500H0z" fill="#02060a"/>'
+ +[[60,385,38],[150,398,28],[262,380,44],[350,394,30]].map(([x,y,r])=>`<rect x="${x-3}" y="${y}" width="6" height="30" fill="#02060a"/>`+A(5,()=>`<circle cx="${F(x+R(-r,r)*.7)}" cy="${F(y-R(0,r)*.8)}" r="${F(r*R(.45,.65))}" fill="#04100b"/>`)+A(7,()=>`<circle class="tw" cx="${F(x+R(-r,r)*.8)}" cy="${F(y-R(0,r))}" r="2.4" fill="${pk(Object.values(C))}" filter="url(#glw)" style="animation-delay:-${F(R(0,3))}s"/>`)).join(''),'لَآيَاتٍ لِقَوْمٍ يُؤْمِنُونَ','signs, for people who believe']];
+$('#scene').innerHTML=DEFS+SC.map(([c,a,e],i)=>`<g class="sc${i?'':' on'}">${c}<rect y="420" width="400" height="80" fill="url(#gFade)"/><text class="lba" x="200" y="448" text-anchor="middle">${a}</text><text class="lbl" x="200" y="470" text-anchor="middle">${e}</text></g>`).join('');
+
+const X={4:'<p class="tip">Hover a cluster: it lowers within reach</p>',5:'<p class="tip">Tap the fruit</p>',6:'<label class="ripe">Ripeness: <span id="rp"></span><input type="range" id="rg" min="0" max="100" value="0"></label>'};
+$('#steps').innerHTML=ST.map((s,i)=>`<div class="step" data-i="${i}" style="--c:${s[1]}"><p class="no">${String(i+1).padStart(2,'0')} / 08 · ${s[0]}</p><p class="ar" lang="ar">${s[2]}</p><h3>${s[3]}</h3><p>${s[4]}</p><p class="do"><b>Live it</b>${s[5]}</p>${X[i]||''}</div>`).join('');
+const setS=i=>{$$('.step').forEach((s,k)=>s.classList.toggle('on',k==i));$$('.sc').forEach((s,k)=>s.classList.toggle('on',k==i));$('#cn').textContent=String(i+1).padStart(2,'0');$('#ct').textContent=ST[i][0];acc(ST[i][1])};
+{const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&setS(+e.target.dataset.i)),{rootMargin:'-46% 0px -46% 0px'});$$('.step').forEach(s=>io.observe(s))}
+$('#scene').addEventListener('click',e=>{const t=e.target.closest('.bob,.swing');t&&t.animate([{scale:1},{scale:1.3},{scale:1}],{duration:650,easing:'cubic-bezier(.3,1.6,.5,1)'})});
+const RP=['just formed · hard and sour','growing · still bitter','blushing · getting there','ripe · sweet and full','ready · split open, full of jewels'],
+ripe=t=>{[K1,K2,K3].forEach((k,i)=>$('#r'+(i+1)).setAttribute('stop-color',mix(k,t)));$('#pfg').style.scale=.55+t*.45;$('#arl').style.opacity=t>.85?(t-.85)/.15:0;$('#rp').textContent=RP[Math.min(4,t*5|0)]};
+$('#rg').oninput=e=>ripe(e.target.value/100);ripe(0);
+
+/* ---------- GEMS ---------- */
+$('#gems').innerHTML=G.map((g,i)=>`<button class="gem" style="--c:${g[4]}"><span class="gi"><div class="fr"><small>Gem ${String(i+1).padStart(2,'0')}</small><span class="ar" lang="ar">${g[0]}</span><b>${g[1]}</b><small>Tap to flip ↻</small></div><div class="bk"><small>${g[1]}</small><p>${g[2]}</p><p class="tk">→ ${g[3]}</p></div></span></button>`).join('');
+$$('.gem').forEach(b=>{b.onclick=()=>b.classList.toggle('f');b.onpointermove=e=>{const r=b.getBoundingClientRect();b.style.setProperty('--ry',F(((e.clientX-r.left)/r.width-.5)*16)+'deg');b.style.setProperty('--rx',F((.5-(e.clientY-r.top)/r.height)*16)+'deg')};b.onpointerleave=()=>{b.style.setProperty('--rx','0deg');b.style.setProperty('--ry','0deg')}});
+
+/* ---------- LENSES ---------- */
+const orb=$('#orb');orb.innerHTML='<div class="core"></div>'+L.map((l,i)=>`<button style="--i:${i};--c:${l[5]}" data-n="${l[1]}" aria-label="${l[1]}">${l[0]}</button>`).join('');
+const lens=(i,vt)=>{const l=L[i],go=()=>{orb.style.setProperty('--c',l[5]);$('.core').textContent=l[0];orb.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k==i));$('#lt').innerHTML=`<p class="eye" style="color:${l[5]}">Lens ${i+1} of 6 · ${l[1]}</p><h3>${l[2]}</h3><p>${l[3]}</p><p class="do" style="--c:${l[5]}"><b>Live it</b>${l[4]}</p>`};vt&&document.startViewTransition?document.startViewTransition(go):go()};
+orb.onclick=e=>{const b=e.target.closest('button');b&&lens(+b.style.getPropertyValue('--i'),1)};lens(0);
+
+/* ---------- GARDEN ---------- */
+const HB=[["Pray in the rain","Next time it rains, stop and make a prayer.",C.water],["Three breaths before fruit","Ask: Who sent the water? Who split the seed?",C.date],["One small, steady deed","The same good deed, every single day.",C.grain],["Low-hanging kindness","Help someone before they have to ask.",C.pom],["One minute of looking","Phone away. Study one living thing.",C.life],["Honour a difference","Appreciate someone who grows unlike you.",C.grape]];
+const PL=[
+A(5,k=>{const x=(k-2)*13,h=60+(k*37)%55;return `<path d="M0 0Q${x/2} ${-h/2} ${x} ${-h}" stroke="#4fae6a" stroke-width="2" fill="none"/>`+T(x,-h,`<g class="fz">${A(6,j=>`<ellipse cy="-6" rx="3.4" ry="6.5" fill="${C.water}" transform="rotate(${j*60})"/>`)}<circle r="3" fill="#fff6c8"/></g>`)})+leaf(0,-18,-40,.8)+leaf(0,-24,-40,.8,1),
+'<path d="M-6 0C-2-50-8-100-3-140h7C0-100 6-50 7 0z" fill="url(#gTrunk)"/>'+T(1,-140,crown(.5)+`<g class="fz">${T(-7,3,dates(12,3))+T(8,3,dates(10,3.6))}</g>`),
+A(5,k=>{const x=(k-2)*9,h=95+(k%2)*22;return `<path d="M0 0Q${x} ${-h/2} ${F(x*1.8)} ${-h}" stroke="#c9a24a" stroke-width="2" fill="none"/>`+T(x*1.8,-h,`<g class="fz">${wheat(6)}</g>`,.75,x*1.2)}),
+'<path d="M0 0Q-3-40 0-70M0-50Q15-60 22-80M0-45Q-15-55-24-72" stroke="#5a3e28" stroke-width="4" fill="none"/>'+blob(0,-92,30,20,12)+cano(0,-92,42,30,30,GN,1.1)+`<g class="fz">${[[-24,-84,8],[20,-100,8],[2,-66,9],[30,-74,7],[-8,-112,7]].map(([x,y,r])=>T(x,y,pom(r))).join('')}</g>`,
+'<path d="M-5 0C-2-30-14-50-6-70C0-80 6-80 10-70C16-50 4-30 6 0z" fill="#6d5a40"/>'+cano(0,-100,48,34,70,OL)+`<g class="fz">${A(10,()=>T(R(-38,38),R(-125,-78),'<ellipse rx="3.4" ry="5" fill="url(#gOlive)"/>',1,R(-40,40)))}</g>`,
+'<path d="M-40 0V-120M40 0V-120M-46-116H46" stroke="#7a5a3a" stroke-width="3" fill="none"/><path d="M0 0C-12-40 12-80 0-114" stroke="#5a4a2a" stroke-width="3" fill="none"/>'+[[-30,-112],[-5,-118],[22,-112],[-18,-90],[14,-86]].map(([x,y])=>T(x,y,vl(.75))).join('')+`<g class="fz">${T(-26,-108,grapes(.75))+T(4,-110,grapes(.8,1))+T(28,-104,grapes(.7,2))}</g>`];
+$('#gs').innerHTML='<circle cx="610" cy="60" r="80" fill="url(#gSun)"/>'+A(30,()=>`<circle class="tw" cx="${R(0,700)|0}" cy="${R(8,120)|0}" r="${F(R(.5,1.3))}" fill="#fff" style="animation-delay:-${F(R(0,3))}s"/>`)
+ +'<path d="M0 185Q175 150 350 175T700 165V250H0z" fill="#10291b"/><path d="M0 218Q350 204 700 220V250H0z" fill="#1c130b"/>'
+ +HB.map((h,i)=>T(70+i*112,220,`<ellipse rx="24" ry="5" fill="#3a2614"/><ellipse cy="-2" rx="4" ry="3" fill="#c08a4a"/><g class="pl">${PL[i]}</g>`)).join('')
+ +A(80,i=>`<path d="M${i*9} 238q${R(-3,3)|0}-${R(5,12)|0} ${R(-5,5)|0}-${R(8,15)|0}" stroke="#2e6b3a" stroke-width="1.4" fill="none"/>`);
+const KEY='ow699-w'+Math.floor((Date.now()/864e5+3)/7);let hb=JSON.parse(localStorage.getItem(KEY)||'[]'),gv=0;
+$('#hab').innerHTML=HB.map((h,i)=>`<li><button style="--c:${h[2]}" data-i="${i}" aria-pressed="false"><i></i><div><b>${h[0]}</b><span>${h[1]}</span></div></button></li>`).join('');
+const paint=()=>{const n=hb.filter(Boolean).length;$$('#gs .pl').forEach((p,i)=>p.classList.toggle('on',gv&&!!hb[i]));$$('#hab button').forEach((b,i)=>{b.classList.toggle('on',!!hb[i]);b.setAttribute('aria-pressed',!!hb[i])});$('#gc').textContent=n==6?'Your garden is complete. Keep watering it every day.':n?`${n} of 6 planted · one water, ${n} colour${n>1?'s':''} of life.`:'Your garden is waiting for its first seed.'};
+$('#hab').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;hb[i]=!hb[i];localStorage.setItem(KEY,JSON.stringify(hb));paint()};
+new IntersectionObserver(([e],o)=>{if(e.isIntersecting){gv=1;paint();o.disconnect()}},{threshold:.4}).observe($('#gs'));paint();
+
+/* ---------- END: fireflies ---------- */
+(()=>{const c=$('#fly'),x=c.getContext('2d'),D=Math.min(devicePixelRatio||1,2),P=Object.values(C);let W,H,run=0,ps=[],m=null;
+const fit=()=>{W=c.width=c.offsetWidth*D;H=c.height=c.offsetHeight*D;ps=Array.from({length:80},()=>({x:R(0,W),y:R(0,H),a:R(0,7),s:R(.2,.7)*D,r:R(1,2.6)*D,c:pk(P)}))},
+fr=()=>{requestAnimationFrame(fr);if(!run)return;x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';for(const p of ps){p.a+=.012;p.x+=Math.cos(p.a)*p.s;p.y+=Math.sin(p.a*1.3)*p.s-.18*D;if(m){const dx=m.x-p.x,dy=m.y-p.y,d=Math.hypot(dx,dy)+1;if(d<220*D){p.x+=dx/d*.9*D-dy/d*.6*D;p.y+=dy/d*.9*D+dx/d*.6*D}}if(p.y<-20)p.y=H+20;if(p.x<-20)p.x=W+20;if(p.x>W+20)p.x=-20;
+ const g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*7);g.addColorStop(0,p.c);g.addColorStop(1,'transparent');x.globalAlpha=.35+.65*Math.abs(Math.sin(p.a*3));x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r*7,0,7);x.fill()}x.globalAlpha=1};
+$('#end').addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();m={x:(e.clientX-r.left)*D,y:(e.clientY-r.top)*D}});$('#end').addEventListener('pointerleave',()=>m=null);
+new IntersectionObserver(([e])=>run=e.isIntersecting).observe(c);addEventListener('resize',fit);fit();fr()})();
+
+/* ---------- reveal + section colours ---------- */
+{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.rv').forEach(e=>io.observe(e))}
+{const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&acc(e.target.dataset.a)),{rootMargin:'-50% 0px -50% 0px'});$$('[data-a]').forEach(e=>io.observe(e))}
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>By the Sun · 91:1</title>
+<title>By the Sun &amp; By the Moon · 91:1–2</title>
 <meta name="description" content="By the sun and its brightness (Surah Ash-Shams 91:1–10) — an interactive reflection on the cosmic oaths, the dawn, the feminine pronouns, and the light of the soul.">
 <link rel="icon" type="image/svg+xml" href="assets/nurulquran-logo.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -110,6 +110,37 @@ input::-moz-range-thumb{width:2.4rem;height:2.4rem;border:0;border-radius:50%;ba
 .won .orb{box-shadow:0 0 9rem 2rem #ffb84a66}
 .won .hint{display:none}
 
+/* Moon chapter (scoped so Sun styles & --acc remain intact) */
+.moon-part{--p:.72;--sil:oklch(92% .03 245);--gld:oklch(86% .14 78);--acc:oklch(calc(76% + var(--p)*14%) calc(.06 + var(--p)*.08) calc(255 - var(--p)*175))}
+.moon-part section::before{background:radial-gradient(closest-side,#040610d8 28%,#0000)}
+.moon-title{font-size:clamp(3.1rem,11vw,8.6rem);line-height:1.85;padding:.15em .06em .3em;color:#0000;text-shadow:none;background:linear-gradient(100deg,#dbe7ff 20%,var(--sil) 42%,#fff 50%,var(--gld) 60%,#dbe7ff 82%) 0/300%;-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 4px 24px #020512cc) drop-shadow(0 0 2.2rem oklch(78% .11 240 / .5));animation:shine 7s ease-in-out infinite alternate}
+.moon-en{font-size:clamp(1.15rem,2.8vw,2.1rem);margin-top:-.9rem;font-family:Fraunces,serif;font-weight:300}
+.moon-tag{letter-spacing:.4em;text-transform:uppercase;font-size:.75rem;opacity:.75;font-family:Fraunces,serif;font-weight:300}
+#ay2 span{color:#ffffff70;transition:color .4s,text-shadow .4s}
+#ay2 .on{color:var(--acc);text-shadow:0 0 2rem var(--acc)}
+.moon-part input[type=range]{background:linear-gradient(90deg,#080c1c,#2d3d73 25%,#9fb7e8 55%,#fff8e3 85%,#ffd27a)}
+.moon-part input::-webkit-slider-thumb{background:radial-gradient(#fff,#dbe6ff 55%,#7f9ee0);box-shadow:0 0 1.8rem .4rem #bcd1ff88}
+.moon-part input::-moz-range-thumb{background:radial-gradient(#fff,#dbe6ff 55%,#7f9ee0);box-shadow:0 0 1.8rem .4rem #bcd1ff88}
+.orbit-box{width:min(88vw,28rem);display:grid;gap:1.2rem;justify-items:center}
+#follow{width:100%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#0b132b80,#040610d0);border:1px solid #ffffff1a;touch-action:none;cursor:grab;box-shadow:inset 0 0 3rem #1e3a8a33,0 0 4rem #0008}
+.seg-btns{display:flex;flex-wrap:wrap;gap:.65rem;justify-content:center}
+.pill-btn{padding:.55rem 1.25rem;border-radius:999px;border:1px solid #ffffff28;background:#0a1026b0;color:#eef2fc;font:400 .95rem Fraunces,serif;cursor:pointer;transition:all .3s}
+.pill-btn:hover,.pill-btn.on{border-color:var(--acc);color:var(--acc);background:color-mix(in oklch,var(--acc) 14%,#060918);box-shadow:0 0 1.2rem color-mix(in oklch,var(--acc) 25%,#0000)}
+.insight{display:none;opacity:0;translate:0 1.5rem;transition:.9s allow-discrete;max-width:44rem}
+.aligned .insight{display:block;opacity:1;translate:0;@starting-style{opacity:0;translate:0 1.5rem}}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.2rem;width:min(100%,54rem)}
+.pair .card{text-align:left;cursor:pointer;transition:border-color .35s,transform .35s}
+.pair .card.on{border-color:var(--acc);transform:translateY(-3px)}
+.pair .ar{font-size:2rem;color:var(--acc);display:block;text-align:right}
+.pair h3{font:400 1.35rem Fraunces,serif;margin:.3rem 0 .5rem}
+
+/* Whole surah audio player */
+.surah-player{display:inline-flex;align-items:center;gap:1.1rem;padding:1rem 1.7rem 1rem 1.2rem;text-align:left}
+.surah-player .btn-audio-ring{width:54px;height:54px;margin-left:0}
+.surah-meta{display:grid;gap:.15rem}
+.surah-meta strong{font-size:1.2rem;color:var(--acc)}
+.surah-meta small{font-size:.86rem;opacity:.75}
+
 /* Footer & return */
 footer{padding:5rem 2rem 4rem;text-align:center;font-size:.78rem;position:relative;z-index:2;background:linear-gradient(#0000,#05040ce0 40%,#05040c)}
 .footer-nav{display:flex;justify-content:center;align-items:center;gap:1.8rem;margin-bottom:1.2rem;letter-spacing:.12em;text-transform:uppercase;font-size:.75rem}
@@ -150,7 +181,7 @@ footer{padding:5rem 2rem 4rem;text-align:center;font-size:.78rem;position:relati
 <section data-s=.62>
   <h2 class=r>One verse, <em>five pieces</em></h2>
   <div class="ar big r" id=ay><span>وَ</span><span>ٱلشَّمْسِ</span> <span>وَ</span><span>ضُحَىٰ&zwj;</span><span>&zwj;هَا</span></div>
-  <div class=tiles>
+  <div class="tiles sun-tiles">
     <div class="card t" tabindex=0><b class=ar>وَ</b><strong>By…</strong><p>An oath. Allah calls something forward as a witness. Something big is about to be said.</p></div>
     <div class="card t" tabindex=0><b class=ar>ٱلشَّمْسِ</b><strong>the sun</strong><p>The first witness: the brightest thing in your sky. In Arabic, the sun is a “she”.</p></div>
     <div class="card t" tabindex=0><b class=ar>وَ</b><strong>and by…</strong><p>A second oath. Not “the bright sun”, but the sun, and then its light on its own. Two signs, not one.</p></div>
@@ -203,11 +234,101 @@ footer{padding:5rem 2rem 4rem;text-align:center;font-size:.78rem;position:relati
   <p class=r>When the sun clears the rooftops and its light fills every street, that is <span class="ar acc">ضُحَىٰ</span>. Allah swore by that moment. Let it remind you of the light He placed in you, and keep it uncovered.</p>
 </section>
 
+<div id="moon" class="moon-part">
+  <section data-s=-.25 data-p=.78>
+    <small class=moon-tag>The Moon · 91 : 2</small>
+    <h2 class="ar moon-title r">وَٱلْقَمَرِ إِذَا تَلَىٰهَا</h2>
+    <p class=moon-en>And by the moon when it follows her <button type="button" class="btn-audio-ring nq-play-btn" data-audio="https://everyayah.com/data/Nasser_Alqatami_128kbps/091002.mp3" aria-label="Listen to verse 91:2" title="Listen 91:2" aria-pressed="false">
+        <svg class="audio-ring-svg" viewBox="0 0 46 46" aria-hidden="true">
+          <circle class="audio-ring-bg" cx="23" cy="23" r="18" />
+          <circle class="audio-ring-fill" cx="23" cy="23" r="18" />
+        </svg>
+        <span class="audio-ring-icon" aria-hidden="true">
+          <svg class="icon-play" viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><rect x="5" y="4" width="4" height="16" rx="1"/><rect x="15" y="4" width="4" height="16" rx="1"/></svg>
+        </span>
+      </button></p>
+    <output class="ph mph"></output>
+  </section>
+
+  <section data-s=-.22 data-p=.82>
+    <h2 class=r>Four pieces, <em>one borrowed light</em></h2>
+    <div class="ar big r" id=ay2><span>وَ</span><span>ٱلْقَمَرِ</span> <span>إِذَا</span> <span>تَلَىٰ&zwj;هَا</span></div>
+    <div class="tiles moon-tiles">
+      <div class="card t" tabindex=0><b class=ar>وَ</b><strong>And by…</strong><p>Right after swearing by the sun, Allah calls a second witness forward — not a rival to the sun, but her closest follower.</p></div>
+      <div class="card t" tabindex=0><b class=ar>ٱلْقَمَرِ</b><strong>the moon</strong><p>Cold rock hanging in blackness. It creates zero fire of its own. Notice it does not get a second oath for its brightness — because the brightness is not its own.</p></div>
+      <div class="card t" tabindex=0><b class=ar>إِذَا</b><strong>when…</strong><p>A condition. Not at all times — only when it stays lined up toward her. Drift out of position, and darkness takes back the surface.</p></div>
+      <div class="card t" tabindex=0><b class=ar>تَلَىٰهَا</b><strong>it follows her step by step</strong><p>Used in Arabic for a young one walking directly in its mother’s tracks — and the exact same Arabic word used for reciting the Qur’an faithfully, word after word.</p></div>
+    </div>
+  </section>
+
+  <section data-s=-.18 data-p=.45>
+    <h2 class=r>Not a drop of light <em>is its own</em></h2>
+    <p class=r>The sun owns two witnesses in the opening verse: itself and its own morning light. The moon owns neither. Turn it toward the unseen sun and its dark surface floods with silver. Turn it away, and all that remains is shadow.</p>
+    <label class="card r dial moon-dial">Sweep the moon’s alignment<input id=mdial type=range min=0 max=100 value=72><output class="ph mph"></output></label>
+  </section>
+
+  <section data-s=-.28 data-p=.9 id=followSec>
+    <h2 class=r>Walking in her <em>tracks</em></h2>
+    <p class=r>The Arabic word <b class="ar acc">تَلَىٰ</b> describes walking closely behind someone without overtaking or drifting away — and it is the very word for reciting revelation. True recitation is not noise on the tongue; it is keeping your face turned toward Allah’s light.</p>
+    <div class="orbit-box r">
+      <canvas id=follow width=560 height=560></canvas>
+      <div class=seg-btns>
+        <button type=button class="pill-btn on" id=btnSync>Follow Close</button>
+        <button type=button class=pill-btn id=btnDrift>Let It Drift Away</button>
+      </div>
+      <output class=ph id=orbitOut><strong>Aligned</strong>Receiving &amp; reflecting light into the night.</output>
+    </div>
+    <div class="card insight">
+      <p class="ar big" style="font-size:clamp(1.8rem,4vw,2.8rem)">إِذَا تَلَىٰهَا</p>
+      <p>When night blankets the sky, the sun has not vanished — it is simply out of view. The moon takes over the night shift, softening that blinding fire into peaceful silver so travelers can still see the road home.</p>
+    </div>
+  </section>
+
+  <section data-s=-.12 data-p=.95>
+    <h2 class=r>One light, <em>two roles</em></h2>
+    <p class=r>Every believer is asked to act like the moon: you never invent the light — you receive revelation, stay aligned with it, and softly shine it into dark places. Tap a card to shift the sky.</p>
+    <div class="pair r">
+      <div class="card on" data-mode=.95 data-sky=.62>
+        <span class=ar>وَٱلشَّمْسِ وَضُحَىٰهَا</span>
+        <h3>91:1 · The Source</h3>
+        <p>Two oaths: the sun <em>and</em> its own radiant morning. Self-luminous, filling every valley. Like revelation itself — clear, warm, and needing nothing added to it.</p>
+      </div>
+      <div class="card" data-mode=.42 data-sky=-.28>
+        <span class=ar>وَٱلْقَمَرِ إِذَا تَلَىٰهَا</span>
+        <h3>91:2 · The Follower</h3>
+        <p>One oath tied to a condition: <em>when</em> it follows her. Borrowed glow, gentle on the eyes, faithful even when darkness settles over the earth.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section data-s=.5 class="surah-end">
+  <h2 class=r>Hear the <em>entire chapter</em></h2>
+  <p class=r>From the sun and the moon to the soul within you — listen to all fifteen verses in one continuous recitation.</p>
+  <div class="card r surah-player">
+    <button type="button" class="btn-audio-ring nq-play-btn" id="btnSurahAudio" data-surah="91" data-count="15" aria-label="Listen to whole chapter 91:1–15" title="Listen · 91:1–15" aria-pressed="false">
+      <svg class="audio-ring-svg" viewBox="0 0 46 46" aria-hidden="true">
+        <circle class="audio-ring-bg" cx="23" cy="23" r="18" />
+        <circle class="audio-ring-fill" cx="23" cy="23" r="18" />
+      </svg>
+      <span class="audio-ring-icon" aria-hidden="true">
+        <svg class="icon-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"/></svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><rect x="5" y="4" width="4" height="16" rx="1"/><rect x="15" y="4" width="4" height="16" rx="1"/></svg>
+      </span>
+    </button>
+    <div class="surah-meta">
+      <strong>The Sun · 91:1–15</strong>
+      <small id="surahStatus">Tap to play all 15 verses</small>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="footer-nav">
     <a href="#hero" class="top">Return to Top ↑</a>
   </div>
-  <div class="footer-version-tag">v1.0.86 (updated 2026-11-17 05:27)</div>
+  <div class="footer-version-tag">v1.0.87 (updated 2026-12-09 16:53)</div>
 </footer>
 
 <script type=text/wgsl id=wgsl>
@@ -263,61 +384,141 @@ fn slope(x:f32,k:f32)->f32{return .045*(1.8+k)*cos(x*(1.8+k)+k*2.3)+.094*cos(x*4
 
 <script type=module>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const cv=$('#sky'),hero=$('#hero'),soul=$('#soul'),out=$$('.ph'),R=document.documentElement.style;
+const cv=$('#sky'),hero=$('#hero'),soul=$('#soul'),moonPart=$('#moon'),out=$$('#hero .ph, .dial:not(.moon-dial) .ph'),mOut=$$('.moon-part .mph'),R=document.documentElement.style;
 let S=-.3,T=.62,X=0,ov=null,cur=hero,lp,ls=9,won=0,fr=0,pt=performance.now(),draw=()=>{};
+let mP=.72,mT=.78,mOv=null,mLp=-1,mLs=9;
 const P=[[.05,'Night','The sun is hidden, not gone.'],[.38,'Dawn','Soft light, long shadows, dark valleys.'],[.8,'<b class=ar>ضُحَىٰ</b>','High enough to reach every valley. Undeniable.'],[9,'Noon','Blazing. Too harsh to bear.']];
+const PH=[[.15,'Turned Away','Zero fire of its own — only hidden stone in the dark.'],[.4,'Thin Crescent','Facing her at the edge — the first faint silver returns.'],[.72,'Half Illuminated','Half facing her light, half left to shadow.'],[2,'Full Reflection','Facing her completely — turning night into calm silver.']];
 
-// each section sets the time of day
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){cur=e.target;T=+(cur.dataset.s??.62);ov=null}}),{rootMargin:'-49% 0px'});
+// each section sets the time of day (and lunar alignment inside .moon-part)
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){cur=e.target;if(cur.dataset.s!=null){T=+cur.dataset.s;ov=null}if(cur.dataset.p!=null){mT=+cur.dataset.p;mOv=null}}}),{rootMargin:'-49% 0px'});
 $$('section').forEach(s=>io.observe(s));
 
 // interactions
 hero.onpointermove=e=>e.pointerType=='mouse'&&(ov=1.05-e.clientY/innerHeight*1.3);
 $('#dial').oninput=e=>ov=e.target.value/100;
-const sp=$$('#ay span');$$('.t').forEach((t,i)=>t.onpointerenter=t.onfocus=()=>sp.forEach((s,j)=>s.classList.toggle('on',i==j)));
+$('#mdial').oninput=e=>mOv=e.target.value/100;
+const sp=$$('#ay span');$$('.sun-tiles .t').forEach((t,i)=>t.onpointerenter=t.onfocus=()=>sp.forEach((s,j)=>s.classList.toggle('on',i==j)));
+const ay2Sp=$$('#ay2 span');$$('.moon-tiles .t').forEach((t,i)=>t.onpointerenter=t.onfocus=()=>ay2Sp.forEach((s,j)=>s.classList.toggle('on',i==j)));
 const lis=$$('.her li');lis.forEach(l=>l.onclick=()=>{ov=+l.dataset.v;lis.forEach(m=>m.classList.toggle('on',m==l))});
 
-// Audio recitation
-let curAudio=null;
-const audioBtn=$('#hero .btn-audio-ring'),ringFill=audioBtn?.querySelector('.audio-ring-fill');
-const CIRCUMFERENCE=113.097;
-if(audioBtn){
-  audioBtn.onclick=()=>{
-    const url=audioBtn.dataset.audio;
-    if(!url)return;
-    if(curAudio){
+// Role comparison cards inside Moon chapter
+$$('.pair .card').forEach(c=>c.onclick=()=>{
+  $$('.pair .card').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+  mOv=+c.dataset.mode;if(c.dataset.sky!=null)ov=+c.dataset.sky;
+});
+
+// Unified audio recitation (91:1, 91:2, and whole surah 91:1-15)
+let curAudio=null,activeBtn=null,surahIdx=0;
+const CIRCUMFERENCE=113.097,surahStatus=$('#surahStatus');
+const stopActiveAudio=()=>{
+  if(curAudio){curAudio.pause();curAudio.onended=null;curAudio.ontimeupdate=null;curAudio=null}
+  if(activeBtn){
+    activeBtn.classList.remove('is-playing');activeBtn.setAttribute('aria-pressed','false');
+    const rf=activeBtn.querySelector('.audio-ring-fill');if(rf)rf.style.strokeDashoffset=CIRCUMFERENCE;
+    if(activeBtn.id==='btnSurahAudio'&&surahStatus)surahStatus.textContent='Tap to play all 15 verses';
+    activeBtn=null;
+  }
+};
+const playSurahVerse=(btn,idx)=>{
+  const count=+(btn.dataset.count||15),rf=btn.querySelector('.audio-ring-fill');
+  surahIdx=idx;
+  if(curAudio){curAudio.pause();curAudio.onended=null;curAudio.ontimeupdate=null}
+  const url=`https://everyayah.com/data/Nasser_Alqatami_128kbps/091${String(idx+1).padStart(3,'0')}.mp3`;
+  curAudio=new Audio(url);curAudio.volume=.85;
+  btn.classList.add('is-playing');btn.setAttribute('aria-pressed','true');
+  if(surahStatus)surahStatus.textContent=`Playing · 91:${idx+1} of ${count}`;
+  curAudio.ontimeupdate=()=>{
+    if(rf&&curAudio){
+      const pct=(idx+(curAudio.duration?curAudio.currentTime/curAudio.duration:0))/count;
+      rf.style.strokeDashoffset=CIRCUMFERENCE*(1-pct);
+    }
+  };
+  curAudio.onended=()=>{
+    if(idx+1<count){playSurahVerse(btn,idx+1)}
+    else{stopActiveAudio();if(surahStatus)surahStatus.textContent='Completed · 91:1–15'}
+  };
+  curAudio.play().catch(()=>stopActiveAudio());
+};
+$$('.nq-play-btn').forEach(btn=>{
+  btn.onclick=()=>{
+    if(activeBtn===btn&&curAudio){
       if(!curAudio.paused){
-        curAudio.pause();
-        audioBtn.classList.remove('is-playing');
-        audioBtn.setAttribute('aria-pressed','false');
-        return;
+        curAudio.pause();btn.classList.remove('is-playing');btn.setAttribute('aria-pressed','false');
+        if(btn.id==='btnSurahAudio'&&surahStatus)surahStatus.textContent=`Paused · 91:${surahIdx+1} of ${btn.dataset.count||15}`;
+      }else{
+        curAudio.play();btn.classList.add('is-playing');btn.setAttribute('aria-pressed','true');
+        if(btn.id==='btnSurahAudio'&&surahStatus)surahStatus.textContent=`Playing · 91:${surahIdx+1} of ${btn.dataset.count||15}`;
       }
-      curAudio.play();
-      audioBtn.classList.add('is-playing');
-      audioBtn.setAttribute('aria-pressed','true');
       return;
     }
-    curAudio=new Audio(url);
-    curAudio.volume=.85;
-    audioBtn.classList.add('is-playing');
-    audioBtn.setAttribute('aria-pressed','true');
-    curAudio.ontimeupdate=()=>{
-      if(ringFill&&curAudio.duration){
-        const offset=CIRCUMFERENCE*(1-curAudio.currentTime/curAudio.duration);
-        ringFill.style.strokeDashoffset=offset;
-      }
-    };
-    curAudio.onended=()=>{
-      audioBtn.classList.remove('is-playing');
-      audioBtn.setAttribute('aria-pressed','false');
-      if(ringFill)ringFill.style.strokeDashoffset=CIRCUMFERENCE;
-    };
-    curAudio.play().catch(()=>{
-      audioBtn.classList.remove('is-playing');
-      audioBtn.setAttribute('aria-pressed','false');
-    });
+    stopActiveAudio();
+    activeBtn=btn;
+    if(btn.dataset.surah){playSurahVerse(btn,0);return}
+    const url=btn.dataset.audio,rf=btn.querySelector('.audio-ring-fill');
+    if(!url)return;
+    curAudio=new Audio(url);curAudio.volume=.85;
+    btn.classList.add('is-playing');btn.setAttribute('aria-pressed','true');
+    curAudio.ontimeupdate=()=>{if(rf&&curAudio?.duration)rf.style.strokeDashoffset=CIRCUMFERENCE*(1-curAudio.currentTime/curAudio.duration)};
+    curAudio.onended=stopActiveAudio;
+    curAudio.play().catch(stopActiveAudio);
+  };
+});
+
+// Orbit alignment simulation ("Follow Close" vs "Drift Away")
+const fCv=$('#follow'),fx2=fCv?.getContext('2d'),fSec=$('#followSec'),fOut=$('#orbitOut');
+let driftMode=0,sunAng=0,moonAng=.22,dragMoon=0,alignedTimer=0;
+const syncBtn=$('#btnSync'),driftBtn=$('#btnDrift');
+if(syncBtn&&driftBtn&&fCv){
+  syncBtn.onclick=()=>{driftMode=0;syncBtn.classList.add('on');driftBtn.classList.remove('on')};
+  driftBtn.onclick=()=>{driftMode=1;driftBtn.classList.add('on');syncBtn.classList.remove('on')};
+  fCv.onpointerdown=e=>{dragMoon=1;fCv.setPointerCapture?.(e.pointerId)};
+  fCv.onpointerup=()=>dragMoon=0;
+  fCv.onpointermove=e=>{
+    if(!dragMoon)return;
+    const r=fCv.getBoundingClientRect();
+    moonAng=Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2);
   };
 }
+const drawOrbit=dt=>{
+  if(!fx2)return;
+  sunAng+=dt*.55;
+  if(!dragMoon){
+    const target=driftMode?sunAng+1.9:sunAng-.28;
+    const diff=((target-moonAng+Math.PI*3)%(Math.PI*2))-Math.PI;
+    moonAng+=diff*Math.min(1,dt*3.2);
+  }
+  const gap=Math.abs(((sunAng-.28-moonAng+Math.PI*3)%(Math.PI*2))-Math.PI);
+  const align=Math.max(0,1-gap/1.4);
+  if(align>.82){alignedTimer+=dt;if(alignedTimer>.6)fSec.classList.add('aligned')}
+  if(fOut)fOut.innerHTML=align>.75?'<strong>Following Close</strong>Facing her track — full light streams into the dark.':'<strong>Drifted Out of Line</strong>When it wanders from her path, the glow dims to shadow.';
+  const W=560,cx=280,cy=280,R0=182;
+  fx2.clearRect(0,0,W,W);
+  fx2.strokeStyle='rgba(255,255,255,.13)';fx2.lineWidth=1.5;fx2.setLineDash([5,7]);
+  fx2.beginPath();fx2.arc(cx,cy,R0,0,Math.PI*2);fx2.stroke();fx2.setLineDash([]);
+  for(let i=0;i<10;i++){
+    const a=sunAng-i*.09,rx=cx+Math.cos(a)*R0,ry=cy+Math.sin(a)*R0;
+    fx2.fillStyle=`rgba(255,205,110,${(1-i/10)*.32})`;
+    fx2.beginPath();fx2.arc(rx,ry,4*(1-i/12),0,Math.PI*2);fx2.fill();
+  }
+  const sx=cx+Math.cos(sunAng)*R0,sy=cy+Math.sin(sunAng)*R0;
+  const mx=cx+Math.cos(moonAng)*R0,my=cy+Math.sin(moonAng)*R0;
+  const lg=fx2.createLinearGradient(sx,sy,mx,my);
+  lg.addColorStop(0,`rgba(255,212,120,${.15+align*.65})`);
+  lg.addColorStop(1,`rgba(180,210,255,${.08+align*.55})`);
+  fx2.strokeStyle=lg;fx2.lineWidth=1.5+align*2.5;
+  fx2.beginPath();fx2.moveTo(sx,sy);fx2.lineTo(mx,my);fx2.stroke();
+  const sg=fx2.createRadialGradient(sx,sy,2,sx,sy,46);
+  sg.addColorStop(0,'#fff');sg.addColorStop(.3,'#ffd37a');sg.addColorStop(1,'#ff8a3d00');
+  fx2.fillStyle=sg;fx2.beginPath();fx2.arc(sx,sy,46,0,Math.PI*2);fx2.fill();
+  const mg=fx2.createRadialGradient(mx,my,4,mx,my,40);
+  mg.addColorStop(0,`rgba(245,248,255,${.3+align*.7})`);
+  mg.addColorStop(.45,`rgba(170,200,255,${.2+align*.5})`);
+  mg.addColorStop(1,'#0000');
+  fx2.fillStyle=mg;fx2.beginPath();fx2.arc(mx,my,40,0,Math.PI*2);fx2.fill();
+  fx2.fillStyle=`rgba(230,240,255,${.25+align*.75})`;
+  fx2.beginPath();fx2.arc(mx,my,16,0,Math.PI*2);fx2.fill();
+};
 
 // the soul: rub away the night
 const fog=$('#fog'),fx=fog.getContext('2d',{willReadFrequently:true});
@@ -354,13 +555,18 @@ const fogTick=()=>{
 // render loop
 const fit=()=>{const k=Math.min(devicePixelRatio,1.5)*.85;cv.width=Math.max(1,innerWidth*k|0);cv.height=Math.max(1,innerHeight*k|0)};fit();onresize=fit;
 const loop=t=>{
-  const k=1-Math.exp(-Math.min(Math.max(t-pt,0),100)/700);pt=t;
+  const dt=Math.min(Math.max(t-pt,0),100)/1e3;pt=t;
+  const k=1-Math.exp(-dt*1.43);
   S+=((ov??T)-S)*k;X+=((cur==hero?0:.62)-X)*k;
   if(Math.abs(S-ls)>.004){ls=S;R.setProperty('--s',S.toFixed(3))}
   const idx=P.findIndex(p=>S<p[0]);
   const i=idx===-1?P.length-1:idx;
   if(i!=lp){lp=i;out.forEach(o=>o.innerHTML=`<strong>${P[i][1]}</strong>${P[i][2]}`)}
-  draw(t);fogTick();requestAnimationFrame(loop)};
+  mP+=((mOv??mT)-mP)*k;
+  if(moonPart&&Math.abs(mP-mLs)>.004){mLs=mP;moonPart.style.setProperty('--p',mP.toFixed(3))}
+  const mIdx=PH.findIndex(v=>mP<v[0]),mi=mIdx===-1?PH.length-1:mIdx;
+  if(mi!=mLp){mLp=mi;mOut.forEach(o=>o.innerHTML=`<strong>${PH[mi][1]}</strong>${PH[mi][2]}`)}
+  draw(t);fogTick();drawOrbit(dt);requestAnimationFrame(loop)};
 requestAnimationFrame(loop);
 
 // WebGPU sky (falls back to the CSS sky)
