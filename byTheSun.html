@@ -127,6 +127,11 @@ input::-moz-range-thumb{width:2.4rem;height:2.4rem;border:0;border-radius:50%;ba
 .moon-part input[type=range]{background:linear-gradient(90deg,#080c1c,#2d3d73 25%,#9fb7e8 55%,#fff8e3 85%,#ffd27a)}
 .moon-part input::-webkit-slider-thumb{background:radial-gradient(#fff,#dbe6ff 55%,#7f9ee0);box-shadow:0 0 1.8rem .4rem #bcd1ff88}
 .moon-part input::-moz-range-thumb{background:radial-gradient(#fff,#dbe6ff 55%,#7f9ee0);box-shadow:0 0 1.8rem .4rem #bcd1ff88}
+#moonDialSec{place-content:end center;padding-top:min(54vh,460px);padding-bottom:6vh;gap:1.15rem;background:linear-gradient(#0000 34%,#040610da 78%)}
+#moonDialSec::before{display:none}
+.moon-dial{padding:.75rem 1.4rem;gap:.2rem}
+.moon-dial input[type=range]{margin:.55rem 0}
+.moon-dial .mph{padding:.3rem 1rem}
 .insight{max-width:44rem}
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.2rem;width:min(100%,54rem)}
 .pair .card{text-align:left;cursor:pointer;transition:border-color .35s,transform .35s}
@@ -262,10 +267,10 @@ footer{padding:5rem 2rem 4rem;text-align:center;font-size:.78rem;position:relati
     </div>
   </section>
 
-  <section data-s=-.18 data-p=.45>
+  <section id=moonDialSec data-s=-.18 data-p=.45>
+    <label class="card r dial moon-dial">Sweep the moon’s alignment<input id=mdial type=range min=0 max=100 value=72><output class="ph mph"></output></label>
     <h2 class=r>Not a drop of light <em>is its own</em></h2>
     <p class=r>The sun owns two witnesses in the opening verse: itself and its own morning light. The moon owns neither. Turn it toward the unseen sun and its dark surface floods with silver. Turn it away, and all that remains is shadow.</p>
-    <label class="card r dial moon-dial">Sweep the moon’s alignment<input id=mdial type=range min=0 max=100 value=72><output class="ph mph"></output></label>
   </section>
 
   <section data-s=-.28 data-p=.9 id=followSec>
@@ -320,7 +325,7 @@ footer{padding:5rem 2rem 4rem;text-align:center;font-size:.78rem;position:relati
   <div class="footer-nav">
     <a href="#hero" class="top">Return to Top ↑</a>
   </div>
-  <div class="footer-version-tag">v1.0.88 (updated 2026-12-09 17:19)</div>
+  <div class="footer-version-tag">v1.0.89 (updated 2026-12-10 19:39)</div>
 </footer>
 
 <script type=text/wgsl id=wgsl>
