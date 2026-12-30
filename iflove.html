@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quran 3:31: Love, then follow</title>
+<meta name="description" content="An interactive explanation of Quran 3:31.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Archivo:wdth,wght@62..125,100..900&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#050c20; --plum:#2b0b26; --foam:#eefaf7; --teal:#04333d;
+  --coral:#ff8158; --marigold:#ffb648; --aqua:#8fe0d9;
+  --out:cubic-bezier(.16,1,.3,1);
+  --pad:clamp(1.25rem,4.5vw,4.5rem);
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--night);-webkit-text-size-adjust:100%}
+body{font-family:Archivo,system-ui,sans-serif;font-size:clamp(1.06rem,.98rem + .35vw,1.3rem);line-height:1.5;color:var(--foam);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:5px;border-radius:3px}
+#sea{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+main{position:relative;z-index:1}
+
+/* ---------- sea scenes ---------- */
+.sea{height:230vh;position:relative}
+.sea.first{height:165vh}
+.pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:flex-end;overflow:clip}
+.pin::after{content:"";position:absolute;inset:42% 0 0;z-index:-1;opacity:var(--o,1);
+  background:linear-gradient(to top,var(--deep) 0%,color-mix(in srgb,var(--deep) 72%,transparent) 45%,transparent 100%)}
+.copy{width:100%;padding:0 var(--pad) clamp(1.75rem,5.5vh,4rem);display:grid;grid-template-columns:7fr 5fr;gap:1.25rem clamp(2rem,6vw,7rem);align-items:end;opacity:var(--o,1);text-shadow:0 1px 22px var(--deep)}
+.copy.flip{grid-template-columns:5fr 7fr}
+.copy.flip .k{order:2;justify-self:end}
+.say{max-width:35ch;text-wrap:pretty}
+.say + .say{margin-top:.7em}
+.js .say .s{opacity:.25;transition:opacity .5s}
+.js .say .s.lit{opacity:1}
+
+/* kinetic headline */
+.k{font-size:clamp(1.65rem,min(4.5vw,8.4vh),5rem);line-height:1.02;letter-spacing:-.025em;font-variation-settings:"wdth" 114,"wght" 780}
+.ln{display:block;white-space:nowrap;overflow:clip;padding:.06em .06em .16em 0;margin-bottom:-.14em}
+.c{display:inline-block;white-space:pre}
+.js .k .c{transform:translateY(118%) rotate(9deg);font-variation-settings:"wdth" 62,"wght" 160;
+  transition:transform 1s var(--out),font-variation-settings 1.3s var(--out);transition-delay:calc(var(--i)*24ms)}
+.js .on .k .c{transform:none;font-variation-settings:"wdth" 114,"wght" 780}
+
+/* hero */
+.ayah{font-size:clamp(1.22rem,min(2.35vw,4.1vh),2.35rem);line-height:1.28;font-weight:560;letter-spacing:-.012em;max-width:31ch;text-wrap:pretty}
+.ayah a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .6s var(--out),opacity .3s}
+.ayah a:hover,.ayah a:focus-visible{background-size:100% 2px}
+.ref{display:block;margin-top:.9rem;font-size:1rem;font-weight:500;letter-spacing:0;opacity:.86}
+.arabic{font-family:"Amiri Quran","Scheherazade New","Traditional Arabic",serif;font-size:clamp(1.45rem,min(2.5vw,4.5vh),2.6rem);line-height:2.05;text-align:right;text-wrap:pretty}
+.arabic span,.ayah a,.ayah i{transition:opacity .35s}
+.ayah i{font-style:normal}
+.hov [data-p]{opacity:.34}
+.hov [data-p].hit{opacity:1}
+.js .rise{opacity:0;transform:translateY(1.1em);animation:rise 1.2s var(--out) forwards;animation-delay:calc(1.1s + var(--d,0)*.17s);display:inline}
+.js .arabic.rise,.js .ref.rise{display:block}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* ---------- obey / follow ---------- */
+.lead{position:relative;min-height:112vh;color:var(--plum);background:linear-gradient(168deg,#ffb072 0%,#ff7f63 48%,#f2607f 100%);overflow:clip;display:flex;flex-direction:column;justify-content:space-between;gap:3rem;padding:clamp(3rem,9vh,7rem) var(--pad) clamp(2rem,6vh,4rem)}
+.lead canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.lead > div{position:relative;pointer-events:none}
+.lead .txt{max-width:34ch;margin-top:1.6rem;font-weight:500}
+.lead .txt p + p{margin-top:.8em}
+.modes{display:flex;align-items:baseline;gap:.22em;font-size:clamp(3rem,12.2vw,12.5rem);line-height:.86;letter-spacing:-.045em}
+.modes button{pointer-events:auto;padding:.06em 0;letter-spacing:inherit;line-height:inherit;font-variation-settings:"wdth" 62,"wght" 240;opacity:.72;transition:font-variation-settings .8s var(--out),opacity .4s}
+.modes button[aria-pressed=true]{font-variation-settings:"wdth" 118,"wght" 880;opacity:1}
+.modes button:hover{opacity:1}
+.now{font-weight:600;margin-top:1.1rem;min-height:3em;max-width:40ch}
+
+/* ---------- order ---------- */
+.order{height:270vh;color:var(--plum);background:var(--marigold);transition:background-color 1.1s var(--out)}
+.order.swap{background:var(--aqua)}
+.order .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;display:flex;flex-direction:column;justify-content:center;gap:clamp(1.5rem,5vh,3.5rem);padding:0 var(--pad)}
+.duo{--fs:min(13.4vw,27vh);--row:calc(var(--fs)*.84 + 2.3rem);position:relative;height:calc(var(--row)*2)}
+.duo .tag{position:absolute;left:0;font-weight:650;line-height:1}
+.duo .tag:nth-of-type(2){top:var(--row)}
+.big{position:absolute;left:-.04em;top:1.35rem;font-size:var(--fs);line-height:.92;letter-spacing:-.04em;white-space:nowrap;transition:transform 1.25s var(--out)}
+.big .c{--g:0;font-variation-settings:"wdth" var(--wd),"wght" calc(900 - 640*var(--g));transition:font-variation-settings .9s var(--out)}
+.b1{--wd:122}.b2{--wd:66;transform:translateY(var(--row))}
+.swap .b1{--wd:66;transform:translateY(var(--row))}
+.swap .b2{--wd:122;transform:none}
+.turn{display:grid;max-width:44ch;font-weight:500}
+.turn p{grid-area:1/1;transition:opacity .6s,transform .9s var(--out)}
+.turn .after,.swap .turn .before{opacity:0;transform:translateY(1em)}
+.swap .turn .after{opacity:1;transform:none}
+
+/* ---------- foam ---------- */
+.foam{background:var(--teal);color:var(--foam)}
+.foam .top{padding:clamp(4rem,13vh,9rem) var(--pad) clamp(2rem,6vh,4rem);display:grid;grid-template-columns:7fr 5fr;gap:1.5rem clamp(2rem,6vw,7rem);align-items:end}
+.foam .top p{max-width:38ch}
+.src{display:block;margin-top:.5em;font-size:1rem;opacity:.82}
+.pool{position:relative;height:82vh;background:linear-gradient(120deg,#bfe9dd,#1a9aa0)}
+.pool canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.pool button{position:absolute;left:var(--pad);bottom:1.5rem;background:var(--teal);color:var(--foam);font-weight:620;padding:.8rem 1.25rem;border-radius:3rem;transition:transform .5s var(--out),background-color .3s}
+.pool button:hover{transform:translateY(-3px);background:#065060}
+.pool button:active{transform:scale(.97)}
+.roots{display:grid;grid-template-columns:1fr 1fr;gap:clamp(3rem,8vw,8rem);padding:clamp(4rem,14vh,10rem) var(--pad)}
+.roots h3{font-size:clamp(2.6rem,8.4vw,8.4rem);line-height:.95;letter-spacing:-.045em;font-variation-settings:"wdth" 108,"wght" 820;margin-bottom:1.4rem}
+.roots p{max-width:36ch}
+.trail{display:inline-block;animation:trail 3.6s ease-in-out infinite}
+@keyframes trail{
+  0%,100%{transform:none;text-shadow:0 0 0 #ff815800,0 0 0 #ff815800,0 0 0 #ff815800,0 0 0 #ff815800}
+  50%{transform:translateX(.42em);text-shadow:-.1em 0 0 #ff8158cc,-.2em 0 0 #ff815888,-.3em 0 0 #ff815855,-.4em 0 0 #ff815826}
+}
+.cover{position:relative;display:inline-block}
+.cover::after{content:attr(data-cover);position:absolute;inset:0;color:var(--teal);background:var(--aqua);animation:cover 4.2s var(--out) infinite alternate;clip-path:inset(0 100% 0 0)}
+@keyframes cover{0%,18%{clip-path:inset(0 100% 0 0)}72%,100%{clip-path:inset(0 0 0 0)}}
+
+/* ---------- today ---------- */
+.today{background:var(--night)}
+.today header{padding:clamp(4rem,14vh,9rem) var(--pad) clamp(2rem,6vh,4rem);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.25rem 3rem}
+.band{background:var(--b);color:var(--t)}
+.band button{display:block;width:100%;text-align:left;padding:clamp(1rem,3vh,2rem) var(--pad);font-size:clamp(1.7rem,5.6vw,5.6rem);line-height:1;letter-spacing:-.035em;font-variation-settings:"wdth" 72,"wght" 520;transition:font-variation-settings .8s var(--out),padding .8s var(--out)}
+.band button:hover{font-variation-settings:"wdth" 88,"wght" 700}
+.band button[aria-expanded=true]{font-variation-settings:"wdth" 108,"wght" 840;padding-top:clamp(1.8rem,7vh,4.5rem)}
+.band button:focus-visible{outline-offset:-8px}
+.fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .8s var(--out)}
+.fold > div{overflow:hidden;visibility:hidden;transition:visibility .8s}
+.open .fold{grid-template-rows:1fr}
+.open .fold > div{visibility:visible}
+.fold p{padding:0 var(--pad) clamp(2rem,7vh,4.5rem);max-width:calc(46ch + var(--pad)*2);font-weight:480}
+footer{background:#a8e6e0;color:#06303a;padding:clamp(3rem,9vh,6rem) var(--pad);display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 3rem;border-top:2px solid #06303a}
+footer a{font-weight:650;text-underline-offset:.25em}
+
+/* no WebGL */
+.nogl #sea{background:linear-gradient(#050c20,#1f4a63 34%,#e8623f 46%,#0a2a38 47%,#01090f)}
+.nogl .pin::before{content:attr(data-word);position:absolute;left:0;right:0;top:20%;text-align:center;font-size:19vw;line-height:.9;font-variation-settings:"wdth" 120,"wght" 900}
+
+@media (max-width:820px){
+  .copy,.copy.flip,.foam .top,.roots{grid-template-columns:minmax(0,1fr)}
+  .copy{gap:.9rem}
+  .copy.flip .k{order:0;justify-self:start}
+  .first .arabic{order:-1}
+  .arabic{line-height:1.95}
+  .k{font-size:clamp(1.5rem,7vw,3.4rem)}
+  .duo{--fs:min(15.4vw,22vh)}
+  .b1,.swap .b2{--wd:112}
+  .pool{height:68vh}
+  .pin::after{inset:30% 0 0}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01s!important;transition-delay:0s!important}
+}
+
+/* NurulQuran navigation, small flag toggle, audio rings, WhatsApp share & footer */
+.nq-portal-back{position:fixed;top:.9rem;left:var(--pad);z-index:10;display:inline-flex;align-items:center;gap:.35rem;padding:.38rem .82rem;border-radius:999px;background:rgba(5,12,32,.66);border:1px solid rgba(238,250,247,.24);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--foam);text-decoration:none;font:500 .8rem/1 system-ui,-apple-system,sans-serif;letter-spacing:.02em;transition:background .2s,border-color .2s,transform .2s}
+.nq-portal-back:hover{background:rgba(5,12,32,.88);border-color:rgba(238,250,247,.5);transform:translateY(-1px)}
+.nq-lang-flag-btn{position:fixed;top:.9rem;right:var(--pad);z-index:10;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border-radius:50%;background:rgba(5,12,32,.66);border:1px solid rgba(238,250,247,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.28);transition:transform .2s ease,background .2s ease,border-color .2s ease;-webkit-tap-highlight-color:transparent}
+.nq-lang-flag-btn:hover{background:rgba(5,12,32,.9);border-color:rgba(238,250,247,.62);transform:scale(1.1)}
+.nq-lang-flag-btn:active{transform:scale(.94)}
+.nq-lang-flag-btn:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+.nq-lang-flag-btn .nq-flag-svg{width:20px;height:20px;border-radius:50%;overflow:hidden;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.22)}
+
+.nq-ayah-meta{display:inline-flex;align-items:center;gap:.38em;white-space:nowrap;vertical-align:middle;margin-inline-start:.35em}
+.ref.nq-ref-row{display:inline-flex;align-items:center;gap:.48em;flex-wrap:wrap}
+.js .ref.nq-ref-row.rise{display:inline-flex}
+.btn-audio-ring{pointer-events:auto;position:relative;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;min-width:28px;min-height:28px;border-radius:50%;border:none;background:rgba(5,12,32,.56);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);cursor:pointer;padding:0;flex-shrink:0;vertical-align:middle;transition:transform .2s ease,background .2s ease;-webkit-tap-highlight-color:transparent}
+.btn-audio-ring:hover{transform:scale(1.1);background:rgba(5,12,32,.84)}
+.btn-audio-ring:active{transform:scale(.94)}
+.btn-audio-ring:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+.lead .btn-audio-ring{background:rgba(43,11,38,.28)}
+.lead .btn-audio-ring:hover{background:rgba(43,11,38,.45)}
+.lead .audio-ring-bg{stroke:rgba(43,11,38,.3)}
+footer .btn-audio-ring{background:rgba(6,48,58,.14)}
+footer .btn-audio-ring:hover{background:rgba(6,48,58,.24)}
+footer .audio-ring-bg{stroke:rgba(6,48,58,.28)}
+.audio-ring-svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none}
+.audio-ring-bg{fill:none;stroke:rgba(238,250,247,.32);stroke-width:3}
+.audio-ring-fill{fill:none;stroke:#e53935;stroke-width:3;stroke-linecap:round;stroke-dasharray:113.097;stroke-dashoffset:113.097;transition:stroke-dashoffset .15s linear,stroke .25s ease}
+.btn-audio-ring.is-playing .audio-ring-fill{stroke:#43a047}
+.audio-ring-icon{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;color:#e53935;transition:color .25s ease}
+.btn-audio-ring.is-playing .audio-ring-icon{color:#43a047}
+.audio-ring-icon .icon-play{display:block;margin-left:1px}
+.audio-ring-icon .icon-pause{display:none}
+.btn-audio-ring.is-playing .audio-ring-icon .icon-play{display:none}
+.btn-audio-ring.is-playing .audio-ring-icon .icon-pause{display:block}
+
+/* WhatsApp Share & Footer */
+.nq-footer-actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.8rem}
+.whatsapp-share-btn{display:inline-flex;align-items:center;justify-content:center;gap:.65rem;padding:.78rem 1.6rem;border-radius:999px;background:#25D366;color:#052e16;font:700 .98rem/1.2 system-ui,-apple-system,sans-serif;letter-spacing:.01em;text-decoration:none;box-shadow:0 10px 26px rgba(37,211,102,.32);transition:transform .25s ease,background .25s ease,box-shadow .25s ease;cursor:pointer;border:none}
+.whatsapp-share-btn:hover{background:#2fe671;transform:translateY(-2px) scale(1.03);box-shadow:0 14px 32px rgba(37,211,102,.42)}
+.whatsapp-share-btn:focus-visible{outline:3px solid #06303a;outline-offset:3px}
+.whatsapp-share-btn svg{width:21px;height:21px;fill:currentColor;flex-shrink:0}
+footer .nq-footer-meta{width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem 1.5rem;padding-top:1.1rem;margin-top:.5rem;border-top:1px solid rgba(6,48,58,.2);font-size:.86rem}
+.nq-version-tag{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.75rem;letter-spacing:.06em;opacity:.75}
+
+/* Language-specific typography & Urdu RTL */
+html[lang="ur"] body{font-family:"Noto Naskh Arabic","Amiri Quran",serif}
+html[lang="ur"] .copy,html[lang="ur"] .lead,html[lang="ur"] .order .stick,html[lang="ur"] .foam .top,html[lang="ur"] .roots,html[lang="ur"] .today,html[lang="ur"] footer{direction:rtl}
+html[lang="ur"] .k{line-height:1.4;letter-spacing:0;font-weight:700}
+html[lang="ur"] .ln{padding:.1em 0 .18em 0;margin-bottom:-.05em}
+html[lang="ur"] .js .k .c{transform:translateY(118%)}
+html[lang="ur"] .js .on .k .c{transform:none}
+html[lang="ur"] .ayah{line-height:1.75;letter-spacing:0}
+html[lang="ur"] .modes{font-size:clamp(2.6rem,9vw,8rem);line-height:1.25;letter-spacing:0;gap:.5em}
+html[lang="ur"] .duo{--fs:min(11vw,20vh);--row:calc(var(--fs)*1.2 + 2.4rem)}
+html[lang="ur"] .duo .tag{left:auto;right:0}
+html[lang="ur"] .big{left:auto;right:0;line-height:1.25;letter-spacing:0}
+html[lang="ur"] .roots h3{font-size:clamp(2.4rem,6.6vw,6.2rem);line-height:1.35;letter-spacing:0}
+html[lang="ur"] .band button{text-align:right;font-size:clamp(1.6rem,4.4vw,4.2rem);line-height:1.35;letter-spacing:0}
+html[lang="ur"] .pool button{left:auto;right:var(--pad)}
+html[lang="fr"] .duo{--fs:min(10.8vw,22vh)}
+html[lang="no"] .duo{--fs:min(12vw,24vh)}
+
+@media (max-width:820px){
+  .nq-portal-back{top:.72rem;padding:.32rem .72rem;font-size:.76rem}
+  .nq-lang-flag-btn{top:.72rem;width:32px;height:32px}
+  .nq-lang-flag-btn .nq-flag-svg{width:19px;height:19px}
+  footer .nq-footer-meta{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<canvas id="sea" aria-hidden="true"></canvas>
+<a class="nq-portal-back" id="backLink" href="index.html" aria-label="Return to NurulQuran">← NurulQuran</a>
+<button type="button" class="nq-lang-flag-btn" id="langToggle" aria-label="English — click for Norsk" title="English — click for Norsk"></button>
+
+<main>
+  <!-- LOVE -->
+  <section class="sea first" id="top" style="--deep:#01090f">
+    <div class="pin" data-word="LOVE">
+      <div class="copy" id="verse">
+        <h1 class="ayah">
+          <i class="rise" style="--d:0" data-p="0">Say, [O Muhammad],</i>
+          <a class="rise" style="--d:1" data-p="1" href="#if">“If you should love Allah,</a>
+          <a class="rise" style="--d:2" data-p="2" href="#follow">then follow me,</a>
+          <a class="rise" style="--d:3" data-p="3" href="#loved">[so] Allah will love you</a>
+          <a class="rise" style="--d:4" data-p="4" href="#forgiven">and forgive you your sins.</a>
+          <a class="rise" style="--d:5" data-p="5" href="#mercy">And Allah is Forgiving and Merciful.”</a>
+          <span class="ref nq-ref-row rise" style="--d:7"><span id="heroRef">Quran 3:31. Select a phrase to go to it.</span><button type="button" class="btn-audio-ring nq-play-btn" data-ayahs="3:31" data-ref="3:31" aria-label="Listen to Quran 3:31 · Qari Nasser Al-Qatami" title="3:31 · Qari Nasser Al-Qatami" aria-pressed="false"><svg class="audio-ring-svg" viewBox="0 0 46 46" aria-hidden="true"><circle class="audio-ring-bg" cx="23" cy="23" r="18"/><circle class="audio-ring-fill" cx="23" cy="23" r="18"/></svg><span class="audio-ring-icon" aria-hidden="true"><svg class="icon-play" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"/></svg><svg class="icon-pause" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><rect x="5" y="4" width="4" height="16" rx="1"/><rect x="15" y="4" width="4" height="16" rx="1"/></svg></span></button></span>
+        </h1>
+        <p class="arabic rise" style="--d:2" lang="ar" dir="rtl"><span data-p="0">قُلْ</span> <span data-p="1">إِن كُنتُمْ تُحِبُّونَ ٱللَّهَ</span> <span data-p="2">فَٱتَّبِعُونِى</span> <span data-p="3">يُحْبِبْكُمُ ٱللَّهُ</span> <span data-p="4">وَيَغْفِرْ لَكُمْ ذُنُوبَكُمْ ۗ</span> <span data-p="5">وَٱللَّهُ غَفُورٌ رَّحِيمٌ</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- IF -->
+  <section class="sea" id="if" style="--deep:#060b22">
+    <div class="pin" data-word="IF">
+      <div class="copy">
+        <h2 class="k"><span class="ln">Anyone can say</span><span class="ln">“I love Allah.”</span></h2>
+        <div>
+          <p class="say">So the ayah begins with “if.” Early scholars called it the ayah of the test. People claimed to love Allah, and this ayah checks the claim.</p>
+          <p class="say">The proof is not how strongly you feel. It is where you go next.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOLLOW -->
+  <section class="sea" id="follow" style="--deep:#14102e">
+    <div class="pin" data-word="FOLLOW">
+      <div class="copy flip">
+        <h2 class="k"><span class="ln">Love needs</span><span class="ln">a direction.</span></h2>
+        <div>
+          <p class="say">You don’t have to guess what pleases Allah. He sent someone to show you. Follow him.</p>
+          <p class="say">Move across the screen. Wherever the sun goes, its path on the water still reaches you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OBEY / FOLLOW -->
+  <section class="lead watch" aria-labelledby="lead-h">
+    <canvas id="silk" aria-hidden="true"></canvas>
+    <div>
+      <h2 class="k" id="lead-h"><span class="ln">Following is more</span><span class="ln">than obeying.</span></h2>
+      <div class="txt">
+        <p><span id="leadP1">The next ayah says “obey.” This one says “follow.”</span> <span class="nq-ayah-meta"><span class="ref" style="display:inline;margin:0;font-size:.86em;opacity:.8">3:32</span><button type="button" class="btn-audio-ring nq-play-btn" data-ayahs="3:32" data-ref="3:32" aria-label="Listen to Quran 3:32 · Qari Nasser Al-Qatami" title="3:32 · Qari Nasser Al-Qatami" aria-pressed="false"><svg class="audio-ring-svg" viewBox="0 0 46 46" aria-hidden="true"><circle class="audio-ring-bg" cx="23" cy="23" r="18"/><circle class="audio-ring-fill" cx="23" cy="23" r="18"/></svg><span class="audio-ring-icon" aria-hidden="true"><svg class="icon-play" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"/></svg><svg class="icon-pause" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><rect x="5" y="4" width="4" height="16" rx="1"/><rect x="15" y="4" width="4" height="16" rx="1"/></svg></span></button></span></p>
+        <p id="leadP2">You can obey someone you don’t love. You do what he orders, then stop. When you follow, you stay close. You copy how he spoke, how he ate and how he forgave, even when he gave no order.</p>
+      </div>
+    </div>
+    <div>
+      <div class="modes" id="modesGroup" role="group" aria-label="Compare obeying and following">
+        <button type="button" data-mode="obey" aria-pressed="false">Obey</button>
+        <button type="button" data-mode="follow" aria-pressed="true">Follow</button>
+      </div>
+      <p class="now" id="now" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- LOVED -->
+  <section class="sea" id="loved" style="--deep:#08263a">
+    <div class="pin" data-word="LOVED">
+      <div class="copy">
+        <h2 class="k"><span class="ln">First you love.</span><span class="ln">Then you are loved.</span></h2>
+        <div>
+          <p class="say">The ayah could have said, “then your love is true.” It promises more: Allah will love you.</p>
+          <p class="say">When Allah loves someone, He tells Gabriel, and Gabriel loves him. Then all of heaven loves him, and he is accepted on earth. (Bukhari 3209)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER -->
+  <section class="order" id="order" aria-labelledby="order-h">
+    <div class="stick">
+      <h2 id="order-h" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Love comes before forgiveness</h2>
+      <div class="duo" aria-hidden="true">
+        <span class="tag" id="tagFirst">First</span><span class="tag" id="tagThen">Then</span>
+        <div class="big b1">FORGIVEN</div>
+        <div class="big b2">LOVED</div>
+      </div>
+      <div class="turn">
+        <p class="before" id="ordBefore">This is the order most of us expect: get clean first, and maybe Allah will love you after.</p>
+        <p class="after" id="ordAfter">The ayah puts love first. You don’t need a clean record to start. Start following, with your sins still behind you.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORGIVEN -->
+  <section class="foam" id="forgiven">
+    <div class="top watch">
+      <h2 class="k"><span class="ln">Even if they are</span><span class="ln">like sea foam.</span></h2>
+      <p><span id="foamP">The Prophet said that whoever says “Glory and praise be to Allah” a hundred times in a day has his sins wiped away, even if they are like the foam of the sea.</span><span class="src" id="foamSrc">Bukhari 6405</span></p>
+    </div>
+    <div class="pool">
+      <canvas id="pool" role="img" aria-label="Sea foam over clear water. Under the foam is the word Forgiven."></canvas>
+      <button type="button" id="wipe">Wipe the foam, or press here</button>
+    </div>
+    <div class="roots">
+      <div>
+        <h3><span class="trail" id="rootTrailWord">trail</span></h3>
+        <p id="rootTrailP">In Arabic, the word for sin shares its root with the word for tail. A sin is something that trails behind you.</p>
+      </div>
+      <div>
+        <h3><span class="cover" id="rootCoverWord" data-cover="cover">cover</span></h3>
+        <p id="rootCoverP">The word for forgive means to cover. The word for helmet has the same root. A helmet covers you and protects you. So does His forgiveness.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MERCY -->
+  <section class="sea" id="mercy" style="--deep:#033f54">
+    <div class="pin" data-word="MERCY">
+      <div class="copy flip">
+        <h2 class="k"><span class="ln">Forgiven,</span><span class="ln">then cared for.</span></h2>
+        <div>
+          <p class="say">The ayah ends with two of His names. The Forgiving removes what harms you. The Merciful gives you what is good for you.</p>
+          <p class="say">You asked for one. He gives both.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TODAY -->
+  <section class="today" aria-labelledby="today-h">
+    <header class="watch">
+      <h2 class="k" id="today-h"><span class="ln">Follow him</span><span class="ln">today.</span></h2>
+      <p id="todaySub">Six things he did or taught. Pick one.</p>
+    </header>
+    <div id="bands">
+      <div class="band open" style="--b:#12265a;--t:#f3f6ff"><button type="button" aria-expanded="true">Help at home</button><div class="fold"><div><p>At home, he served his family. When it was time to pray, he went out to pray.<span class="src">Bukhari 676</span></p></div></div></div>
+      <div class="band" style="--b:#4b3a78;--t:#fff"><button type="button" aria-expanded="false">Let it go</button><div class="fold"><div><p>He never took revenge for himself.<span class="src">Bukhari 3560</span></p></div></div></div>
+      <div class="band" style="--b:#a82f58;--t:#fff"><button type="button" aria-expanded="false">Speak well or stay quiet</button><div class="fold"><div><p>“Whoever believes in Allah and the Last Day should say what is good or stay silent.”<span class="src">Bukhari 6018</span></p></div></div></div>
+      <div class="band" style="--b:#ff8158;--t:#2b0b26"><button type="button" aria-expanded="false">Smile at someone</button><div class="fold"><div><p>“Your smile to your brother is charity.”<span class="src">Tirmidhi 1956</span></p></div></div></div>
+      <div class="band" style="--b:#ffc457;--t:#2b0b26"><button type="button" aria-expanded="false">Clear the path</button><div class="fold"><div><p>“Removing something harmful from the road is charity.”<span class="src">Bukhari 2989</span></p></div></div></div>
+      <div class="band" style="--b:#a8e6e0;--t:#06303a"><button type="button" aria-expanded="false">Do a little, often</button><div class="fold"><div><p>The deeds Allah loves most are the ones done regularly, even if they are small.<span class="src">Bukhari 6464</span></p></div></div></div>
+    </div>
+  </section>
+</main>
+
+<footer style="position:relative;z-index:1">
+  <div class="nq-footer-actions">
+    <a class="whatsapp-share-btn" id="waShareBtn" href="https://api.whatsapp.com/send?text=%E2%80%9CIf%20you%20should%20love%20Allah%2C%20then%20follow%20me%2C%20%5Bso%5D%20Allah%20will%20love%20you%20and%20forgive%20you%20your%20sins.%E2%80%9D%20(Qur%27an%203%3A31)%0Ahttps%3A%2F%2Fsigns.nurulquran.com%2Fiflove.html" target="_blank" rel="noopener" aria-label="Share on WhatsApp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      <span id="waShareLabel">Share on WhatsApp</span>
+    </a>
+    <span class="nq-ayah-meta" style="margin:0"><span style="font-weight:650">3:31</span><button type="button" class="btn-audio-ring nq-play-btn" data-ayahs="3:31" data-ref="3:31" aria-label="Listen to Quran 3:31 · Qari Nasser Al-Qatami" title="3:31 · Qari Nasser Al-Qatami" aria-pressed="false"><svg class="audio-ring-svg" viewBox="0 0 46 46" aria-hidden="true"><circle class="audio-ring-bg" cx="23" cy="23" r="18"/><circle class="audio-ring-fill" cx="23" cy="23" r="18"/></svg><span class="audio-ring-icon" aria-hidden="true"><svg class="icon-play" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"/></svg><svg class="icon-pause" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><rect x="5" y="4" width="4" height="16" rx="1"/><rect x="15" y="4" width="4" height="16" rx="1"/></svg></span></button></span>
+    <a href="#top" id="footerAgain">Read the ayah again</a>
+  </div>
+  <div class="nq-footer-meta">
+    <p id="footerCredit">Quran 3:31, Saheeh International translation. Hadith wording is shortened.</p>
+    <span class="nq-version-tag">v1.0.94 (updated 2026-12-30 23:43)</span>
+  </div>
+</footer>
+
+<script>
+'use strict';
+document.documentElement.classList.add('js');
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
+const mix=(a,b,k)=>a+(b-a)*k;
+
+/* ---------- i18n (EN → NO → FR → UR) ---------- */
+const LANG_ORDER=['en','no','fr','ur'];
+const FLAG_SVGS={
+  en:`<svg class="nq-flag-svg" viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="#012169"/><path d="M0 0L60 60M60 0L0 60" stroke="#fff" stroke-width="10"/><path d="M0 0L60 60M60 0L0 60" stroke="#C8102E" stroke-width="5"/><path d="M30 0V60M0 30H60" stroke="#fff" stroke-width="16"/><path d="M30 0V60M0 30H60" stroke="#C8102E" stroke-width="9"/></svg>`,
+  no:`<svg class="nq-flag-svg" viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="#BA0C2F"/><path d="M22 0V60M0 30H60" stroke="#fff" stroke-width="15"/><path d="M22 0V60M0 30H60" stroke="#00205B" stroke-width="8"/></svg>`,
+  fr:`<svg class="nq-flag-svg" viewBox="0 0 60 60" aria-hidden="true"><rect width="20" height="60" fill="#002654"/><rect x="20" width="20" height="60" fill="#fff"/><rect x="40" width="20" height="60" fill="#CE1126"/></svg>`,
+  ur:`<svg class="nq-flag-svg" viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="#01411C"/><rect width="16" height="60" fill="#fff"/><circle cx="38" cy="30" r="13" fill="#fff"/><circle cx="42" cy="27" r="11" fill="#01411C"/><path d="M44 21l1.8 4.4 4.7.3-3.6 3 1.1 4.6-4-2.5-4 2.5 1.1-4.6-3.6-3 4.7-.3z" fill="#fff"/></svg>`
+};
+const I18N={
+  en:{
+    toggleAria:'English — click for Norsk',
+    docTitle:'Quran 3:31: Love, then follow',backLabel:'Return to NurulQuran',
+    seaWords:['LOVE','IF','FOLLOW','LOVED','MERCY'],
+    heroPhrases:['Say, [O Muhammad],','“If you should love Allah,','then follow me,','[so] Allah will love you','and forgive you your sins.','And Allah is Forgiving and Merciful.”'],
+    heroRef:'Quran 3:31. Select a phrase to go to it.',
+    ifH:['Anyone can say','“I love Allah.”'],
+    ifSay:['So the ayah begins with “if.” Early scholars called it the ayah of the test. People claimed to love Allah, and this ayah checks the claim.','The proof is not how strongly you feel. It is where you go next.'],
+    followH:['Love needs','a direction.'],
+    followSay:['You don’t have to guess what pleases Allah. He sent someone to show you. Follow him.','Move across the screen. Wherever the sun goes, its path on the water still reaches you.'],
+    leadH:['Following is more','than obeying.'],
+    leadP1:'The next ayah says “obey.” This one says “follow.”',
+    leadP2:'You can obey someone you don’t love. You do what he orders, then stop. When you follow, you stay close. You copy how he spoke, how he ate and how he forgave, even when he gave no order.',
+    modesAria:'Compare obeying and following',obeyBtn:'Obey',followBtn:'Follow',
+    notes:{obey:'The dot leads. The ribbon moves only when it gets an order. Tap to give one.',follow:'The dot leads. The ribbon stays with every move it makes.'},
+    lovedH:['First you love.','Then you are loved.'],
+    lovedSay:['The ayah could have said, “then your love is true.” It promises more: Allah will love you.','When Allah loves someone, He tells Gabriel, and Gabriel loves him. Then all of heaven loves him, and he is accepted on earth. (Bukhari 3209)'],
+    orderH:'Love comes before forgiveness',
+    tagFirst:'First',tagThen:'Then',big1:'FORGIVEN',big2:'LOVED',
+    ordBefore:'This is the order most of us expect: get clean first, and maybe Allah will love you after.',
+    ordAfter:'The ayah puts love first. You don’t need a clean record to start. Start following, with your sins still behind you.',
+    foamH:['Even if they are','like sea foam.'],
+    foamP:'The Prophet said that whoever says “Glory and praise be to Allah” a hundred times in a day has his sins wiped away, even if they are like the foam of the sea.',
+    foamSrc:'Bukhari 6405',
+    poolAria:'Sea foam over clear water. Under the foam is the word Forgiven.',
+    poolWord:'FORGIVEN',
+    wipeIdle:'Wipe the foam, or press here',wipeDone:'Start over',
+    rootTrailWord:'trail',rootTrailP:'In Arabic, the word for sin shares its root with the word for tail. A sin is something that trails behind you.',
+    rootCoverWord:'cover',rootCoverP:'The word for forgive means to cover. The word for helmet has the same root. A helmet covers you and protects you. So does His forgiveness.',
+    mercyH:['Forgiven,','then cared for.'],
+    mercySay:['The ayah ends with two of His names. The Forgiving removes what harms you. The Merciful gives you what is good for you.','You asked for one. He gives both.'],
+    todayH:['Follow him','today.'],todaySub:'Six things he did or taught. Pick one.',
+    bands:[
+      ['Help at home','At home, he served his family. When it was time to pray, he went out to pray.','Bukhari 676'],
+      ['Let it go','He never took revenge for himself.','Bukhari 3560'],
+      ['Speak well or stay quiet','“Whoever believes in Allah and the Last Day should say what is good or stay silent.”','Bukhari 6018'],
+      ['Smile at someone','“Your smile to your brother is charity.”','Tirmidhi 1956'],
+      ['Clear the path','“Removing something harmful from the road is charity.”','Bukhari 2989'],
+      ['Do a little, often','The deeds Allah loves most are the ones done regularly, even if they are small.','Bukhari 6464']
+    ],
+    footerCredit:'Quran 3:31, Saheeh International translation. Hadith wording is shortened.',
+    footerAgain:'Read the ayah again',
+    waLabel:'Share on WhatsApp',
+    waText:"“If you should love Allah, then follow me, [so] Allah will love you and forgive you your sins.” (Qur'an 3:31)\nhttps://signs.nurulquran.com/iflove.html",
+    listenPrefix:'Listen to Quran',reciter:'Qari Nasser Al-Qatami'
+  },
+  no:{
+    toggleAria:'Norsk — klikk for Français',
+    docTitle:'Koranen 3:31: Elsk, og følg etter',backLabel:'Tilbake til NurulQuran',
+    seaWords:['ELSK','HVIS','FØLG','ELSKET','NÅDE'],
+    heroPhrases:['Si [Muhammad]:','«Hvis dere elsker Allah,','så følg meg,','så vil Allah elske dere','og tilgi dere syndene deres.','Og Allah er Tilgivende og Barmhjertig.»'],
+    heroRef:'Koranen 3:31. Velg en setning for å gå til den.',
+    ifH:['Hvem som helst kan si','«Jeg elsker Allah.»'],
+    ifSay:['Derfor begynner verset med «hvis». Tidlige lærde kalte det prøvens vers. Folk hevdet å elske Allah, og dette verset tester påstanden.','Beviset er ikke hvor sterkt du føler. Det er hvor du går videre.'],
+    followH:['Kjærlighet trenger','en retning.'],
+    followSay:['Du trenger ikke gjette hva som gleder Allah. Han sendte noen for å vise deg. Følg ham.','Beveg deg over skjermen. Uansett hvor solen går, når dens sti over vannet fortsatt frem til deg.'],
+    leadH:['Å følge er mer','enn å adlyde.'],
+    leadP1:'Neste vers sier «adlyd». Dette sier «følg».',
+    leadP2:'Du kan adlyde noen du ikke elsker. Du gjør det han ber om, og stopper. Når du følger, holder du deg nær. Du tar etter hvordan han snakket, hvordan han spiste og hvordan han tilga, selv uten en befaling.',
+    modesAria:'Sammenlign å adlyde og å følge',obeyBtn:'Adlyd',followBtn:'Følg',
+    notes:{obey:'Prikken leder. Båndet beveger seg bare når det får en ordre. Trykk for å gi en.',follow:'Prikken leder. Båndet følger med i hver eneste bevegelse.'},
+    lovedH:['Først elsker du.','Så blir du elsket.'],
+    lovedSay:['Verset kunne ha sagt: «da er kjærligheten din ekte». Det lover mer: Allah vil elske deg.','Når Allah elsker noen, forteller Han det til Gabriel, og Gabriel elsker ham. Da elsker hele himmelen ham, og han blir akseptert på jorden. (Bukhari 3209)'],
+    orderH:'Kjærlighet kommer før tilgivelse',
+    tagFirst:'Først',tagThen:'Deretter',big1:'TILGITT',big2:'ELSKET',
+    ordBefore:'Dette er rekkefølgen de fleste forventer: bli ren først, så kanskje Allah vil elske deg etterpå.',
+    ordAfter:'Verset setter kjærligheten først. Du trenger ikke en plettfri fortid for å begynne. Begynn å følge, selv med syndene bak deg.',
+    foamH:['Selv om de er','som havskum.'],
+    foamP:'Profeten sa at den som sier «Ære og lovprisning tilhører Allah» hundre ganger om dagen, får syndene sine visket bort, selv om de er som skummet på havet.',
+    foamSrc:'Bukhari 6405',
+    poolAria:'Havskum over klart vann. Under skummet ligger ordet Tilgitt.',
+    poolWord:'TILGITT',
+    wipeIdle:'Tørk bort skummet, eller trykk her',wipeDone:'Begynn på nytt',
+    rootTrailWord:'spor',rootTrailP:'På arabisk deler ordet for synd rot med ordet for hale. En synd er noe som sleper etter deg.',
+    rootCoverWord:'dekke',rootCoverP:'Ordet for tilgivelse betyr å dekke til. Ordet for hjelm har samme rot. En hjelm dekker deg og beskytter deg. Det gjør også Hans tilgivelse.',
+    mercyH:['Tilgitt,','og tatt vare på.'],
+    mercySay:['Verset slutter med to av Hans navn. Den Tilgivende fjerner det som skader deg. Den Barmhjertige gir deg det som er godt for deg.','Du ba om én ting. Han gir deg begge.'],
+    todayH:['Følg ham','i dag.'],todaySub:'Seks ting han gjorde eller lærte bort. Velg én.',
+    bands:[
+      ['Hjelp hjemme','Hjemme hjalp han familien sin. Da tiden var inne for bønn, gikk han ut for å be.','Bukhari 676'],
+      ['Gi slipp','Han tok aldri hevn for sin egen del.','Bukhari 3560'],
+      ['Snakk godt eller ti','«Den som tror på Allah og den siste dag, bør si noe godt eller tie.»','Bukhari 6018'],
+      ['Smil til noen','«Ditt smil til din bror er veldedighet.»','Tirmidhi 1956'],
+      ['Rydd veien','«Å fjerne noe skadelig fra veien er veldedighet.»','Bukhari 2989'],
+      ['Gjør litt, ofte','De gjerningene Allah elsker mest, er de som gjøres jevnlig, selv om de er små.','Bukhari 6464']
+    ],
+    footerCredit:'Koranen 3:31, oversatt etter betydning. Hadith-ordlyd er forkortet.',
+    footerAgain:'Les verset igjen',
+    waLabel:'Del på WhatsApp',
+    waText:'«Hvis dere elsker Allah, så følg meg, så vil Allah elske dere og tilgi dere syndene deres.» (Koranen 3:31)\nhttps://signs.nurulquran.com/iflove.html?lang=no',
+    listenPrefix:'Lytt til Koranen',reciter:'Qari Nasser Al-Qatami'
+  },
+  fr:{
+    toggleAria:'Français — cliquer pour اردو',
+    docTitle:'Coran 3:31 : Aime, puis suis',backLabel:'Retour à NurulQuran',
+    seaWords:['AMOUR','SI','SUIVEZ','AIMÉ','GRÂCE'],
+    heroPhrases:['Dis [ô Muhammad] :','« Si vous aimez vraiment Allah,','suivez-moi donc,','Allah vous aimera alors','et vous pardonnera vos péchés.','Allah est Pardonneur et Miséricordieux. »'],
+    heroRef:'Coran 3:31. Choisis une phrase pour y aller.',
+    ifH:['Tout le monde peut dire','« J’aime Allah. »'],
+    ifSay:['C’est pourquoi le verset commence par « si ». Les premiers savants l’appelaient le verset de l’épreuve. On prétendait aimer Allah, et ce verset vérifie la parole.','La preuve n’est pas la force de ton émotion. C’est la direction que tu prends ensuite.'],
+    followH:['L’amour a besoin','d’une direction.'],
+    followSay:['Tu n’as pas à deviner ce qui plaît à Allah. Il a envoyé quelqu’un pour te le montrer. Suis-le.','Bouge sur l’écran. Où que le soleil aille, son reflet sur l’eau vient toujours jusqu’à toi.'],
+    leadH:['Suivre est plus','qu’obéir.'],
+    leadP1:'Le verset suivant dit « obéissez ». Celui-ci dit « suivez ».',
+    leadP2:'On peut obéir à quelqu’un sans l’aimer : on exécute l’ordre, puis on s’arrête. Quand tu suis, tu restes proche. Tu imites sa manière de parler, de manger et de pardonner, même sans ordre.',
+    modesAria:'Comparer obéir et suivre',obeyBtn:'Obéir',followBtn:'Suivre',
+    notes:{obey:'Le point guide. Le ruban ne bouge que lorsqu’il reçoit un ordre. Touche pour en donner un.',follow:'Le point guide. Le ruban reste fidèle à chacun de ses mouvements.'},
+    lovedH:['D’abord tu aimes.','Puis tu es aimé.'],
+    lovedSay:['Le verset aurait pu dire : « alors ton amour est sincère ». Il promet davantage : Allah t’aimera.','Quand Allah aime quelqu’un, Il le dit à Gabriel, et Gabriel l’aime. Puis tout le ciel l’aime, et il est accueilli sur terre. (Bukhari 3209)'],
+    orderH:'L’amour passe avant le pardon',
+    tagFirst:'D’abord',tagThen:'Ensuite',big1:'PARDONNÉ',big2:'AIMÉ',
+    ordBefore:'C’est l’ordre auquel nous nous attendons : devenir propre d’abord, et peut-être qu’Allah nous aimera ensuite.',
+    ordAfter:'Le verset place l’amour en premier. Tu n’as pas besoin d’un passé sans faute pour commencer. Commence à suivre, même avec tes péchés derrière toi.',
+    foamH:['Même s’ils sont comme','l’écume de la mer.'],
+    foamP:'Le Prophète a dit que quiconque dit « Gloire et louange à Allah » cent fois par jour voit ses péchés effacés, même s’ils sont aussi nombreux que l’écume de la mer.',
+    foamSrc:'Bukhari 6405',
+    poolAria:'Écume de mer sur eau claire. Sous l’écume apparaît le mot Pardonné.',
+    poolWord:'PARDONNÉ',
+    wipeIdle:'Essuie l’écume, ou clique ici',wipeDone:'Recommencer',
+    rootTrailWord:'sillage',rootTrailP:'En arabe, le mot pour péché partage sa racine avec le mot pour queue. Un péché est quelque chose qui traîne derrière toi.',
+    rootCoverWord:'couvrir',rootCoverP:'Le mot pour pardonner signifie couvrir. Le mot pour casque vient de la même racine : il couvre et protège. Ainsi fait Son pardon.',
+    mercyH:['Pardonné,','puis choyé.'],
+    mercySay:['Le verset s’achève par deux de Ses noms. Le Pardonneur retire ce qui te nuit. Le Miséricordieux t’offre ce qui t’est bon.','Tu en demandais un. Il te donne les deux.'],
+    todayH:['Suis-le','aujourd’hui.'],todaySub:'Six gestes qu’il faisait ou enseignait. Choisis-en un.',
+    bands:[
+      ['Aider à la maison','Chez lui, il aidait sa famille. Quand venait l’heure de la prière, il sortait prier.','Bukhari 676'],
+      ['Laisser passer','Il ne s’est jamais vengé pour lui-même.','Bukhari 3560'],
+      ['Bien parler ou se taire','« Que celui qui croit en Allah et au Jour dernier dise une bonne parole ou garde le silence. »','Bukhari 6018'],
+      ['Sourire à quelqu’un','« Ton sourire à ton frère est une aumône. »','Tirmidhi 1956'],
+      ['Dégager le chemin','« Retirer un obstacle nuisible de la route est une aumône. »','Bukhari 2989'],
+      ['Faire peu, mais souvent','Les œuvres qu’Allah aime le plus sont les plus régulières, même si elles sont petites.','Bukhari 6464']
+    ],
+    footerCredit:'Coran 3:31, rendu selon son sens. La formulation des hadiths est abrégée.',
+    footerAgain:'Relire le verset',
+    waLabel:'Partager sur WhatsApp',
+    waText:'« Si vous aimez vraiment Allah, suivez-moi donc, Allah vous aimera alors et vous pardonnera vos péchés. » (Coran 3:31)\nhttps://signs.nurulquran.com/iflove.html?lang=fr',
+    listenPrefix:'Écouter le Coran',reciter:'Qari Nasser Al-Qatami'
+  },
+  ur:{
+    toggleAria:'اردو — انگریزی کے لیے کلک کریں',
+    docTitle:'قرآن 3:31: محبت کرو، پھر پیروی کرو',backLabel:'نورالقرآن پر واپس جائیں',
+    seaWords:['محبت','اگر','پیروی','محبوب','رحمت'],
+    heroPhrases:['کہہ دیجیے [اے محمد]،','«اگر تم اللہ سے محبت رکھتے ہو،','تو میری پیروی کرو،','اللہ تم سے محبت کرے گا','اور تمہارے گناہ معاف کر دے گا۔','اور اللہ بخشنے والا، نہایت مہربان ہے۔»'],
+    heroRef:'قرآن 3:31۔ اس تک جانے کے لیے کسی حصے کا انتخاب کریں۔',
+    ifH:['کوئی بھی کہہ سکتا ہے','«مجھے اللہ سے محبت ہے۔»'],
+    ifSay:['اسی لیے یہ آیت «اگر» سے شروع ہوتی ہے۔ قدیم علماء نے اسے آیتِ امتحان کہا ہے۔ لوگ اللہ سے محبت کا دعویٰ کرتے تھے اور یہ آیت اس دعوے کو پرکھتی ہے۔','ثبوت یہ نہیں کہ آپ کے جذبات کتنے گہرے ہیں۔ اصل بات یہ ہے کہ آپ آگے کس راہ پر چلتے ہیں۔'],
+    followH:['محبت کو','ایک سمت چاہیے۔'],
+    followSay:['آپ کو یہ اندازہ نہیں لگانا پڑتا کہ اللہ کو کیا پسند ہے۔ اس نے ایک ہستی کو بھیجا تاکہ وہ کر کے دکھائے۔ اس کی پیروی کریں۔','اسکرین پر حرکت کریں۔ سورج جہاں بھی جائے، پانی پر اس کی روشنی کی لکیر آپ ہی تک پہنچتی ہے۔'],
+    leadH:['پیروی کرنا،','صرف اطاعت سے بڑھ کر ہے۔'],
+    leadP1:'اگلی آیت «اطاعت کرو» کہتی ہے۔ یہ آیت «پیروی کرو» کہتی ہے۔',
+    leadP2:'آپ کسی ایسے شخص کی اطاعت کر سکتے ہیں جس سے محبت نہ ہو؛ حکم مانا اور رک گئے۔ جب آپ پیروی کرتے ہیں تو قریب رہتے ہیں۔ آپ نقل کرتے ہیں کہ وہ کیسے بولتے، کیسے کھاتے اور کیسے معاف کرتے تھے — حتیٰ کہ جہاں کوئی حکم بھی نہ ہو۔',
+    modesAria:'اطاعت اور پیروی کا موازنہ کریں',obeyBtn:'اطاعت',followBtn:'پیروی',
+    notes:{obey:'نقطہ آگے چلتا ہے۔ پٹی صرف تب ہلتی ہے جب حکم ملے۔ حکم دینے کے لیے ٹیپ کریں۔',follow:'نقطہ آگے چلتا ہے۔ پٹی اس کی ہر حرکت کے ساتھ ساتھ رہتی ہے۔'},
+    lovedH:['پہلے تم محبت کرو۔','پھر تم محبوب بن جاؤ۔'],
+    lovedSay:['آیت یہ کہہ سکتی تھی: «پھر تمہاری محبت سچی ہے۔» لیکن وہ اس سے بڑھ کر وعدہ کرتی ہے: اللہ تم سے محبت کرے گا۔','جب اللہ کسی سے محبت کرتا ہے تو جبریل سے فرماتا ہے، اور جبریل اس سے محبت کرتے ہیں۔ پھر سارا آسمان اس سے محبت کرتا ہے اور زمین پر اسے قبولیت ملتی ہے۔ (بخاری 3209)'],
+    orderH:'معافی سے پہلے محبت آتی ہے',
+    tagFirst:'پہلے',tagThen:'پھر',big1:'معاف',big2:'محبوب',
+    ordBefore:'یہ وہ ترتیب ہے جس کی ہم توقع کرتے ہیں: پہلے پاک صاف ہو جاؤ، شاید پھر اللہ محبت کرے گا۔',
+    ordAfter:'آیت محبت کو پہلے رکھتی ہے۔ شروع کرنے کے لیے بے داغ ماضی ضروری نہیں۔ اپنے گناہوں کو پیچھے چھوڑ کر ابھی پیروی شروع کرو۔',
+    foamH:['خواہ وہ ہوں','سمندر کے جھاگ جتنے۔'],
+    foamP:'نبی اکرم ﷺ نے فرمایا کہ جو دن میں سو مرتبہ «سبحان اللہ وبحمدہ» کہے، اس کے گناہ مٹا دیے جاتے ہیں، چاہے وہ سمندر کے جھاگ کے برابر ہی کیوں نہ ہوں۔',
+    foamSrc:'بخاری 6405',
+    poolAria:'صاف پانی پر سمندر کا جھاگ۔ جھاگ کے نیچے لفظ «معاف» ہے۔',
+    poolWord:'معاف',
+    wipeIdle:'جھاگ ہٹائیں، یا یہاں دبائیں',wipeDone:'دوبارہ شروع کریں',
+    rootTrailWord:'نشان',rootTrailP:'عربی میں گناہ کا لفظ دُم کے مادے سے جڑا ہوا ہے۔ گناہ وہ چیز ہے جو تمہارے پیچھے گھسٹتی چلی آتی ہے۔',
+    rootCoverWord:'ڈھانپنا',rootCoverP:'مغفرت کے معنی ڈھانپنا ہیں۔ خود (ہیلمٹ) کا لفظ بھی اسی مادے سے ہے۔ خود آپ کو ڈھانپتا اور محفوظ رکھتا ہے — اللہ کی بخشش بھی ایسی ہی ہے۔',
+    mercyH:['معافی ملی،','پھر رحمت نے تھام لیا۔'],
+    mercySay:['آیت اللہ کے دو ناموں پر ختم ہوتی ہے۔ غفور وہ ہے جو نقصان کو ہٹا دے۔ رحیم وہ ہے جو خیر اور بھلائی عطا کرے۔','آپ نے ایک مانگا۔ اس نے دونوں دے دیے۔'],
+    todayH:['آج ہی','ان کی پیروی کریں۔'],todaySub:'چھ چیزیں جو انہوں نے کیں یا سکھائیں۔ ایک چنیں۔',
+    bands:[
+      ['گھر میں مدد کریں','گھر میں آپ ﷺ اپنے اہل خانہ کی خدمت فرماتے۔ جب نماز کا وقت ہوتا تو نماز کے لیے نکل جاتے۔','بخاری 676'],
+      ['درگزر کریں','آپ ﷺ نے کبھی اپنی ذات کے لیے انتقام نہیں لیا۔','بخاری 3560'],
+      ['اچھا کہیں یا خاموش رہیں','«جو اللہ اور آخرت پر ایمان رکھتا ہے، وہ اچھی بات کہے یا خاموش رہے۔»','بخاری 6018'],
+      ['کسی کو دیکھ کر مسکرائیں','«تمہارا اپنے بھائی کے سامنے مسکرانا صدقہ ہے۔»','ترمذی 1956'],
+      ['راستہ صاف کریں','«راستے سے تکلیف دہ چیز ہٹا دینا صدقہ ہے۔»','بخاری 2989'],
+      ['تھوڑا، مگر مسلسل کریں','اللہ کے نزدیک سب سے محبوب عمل وہ ہے جو ہمیشگی سے کیا جائے، چاہے تھوڑا ہی ہو۔','بخاری 6464']
+    ],
+    footerCredit:'قرآن 3:31، مفہوم آسان اردو میں دیا گیا ہے۔ احادیث کا متن مختصر ہے۔',
+    footerAgain:'آیت دوبارہ پڑھیں',
+    waLabel:'واٹس ایپ پر شیئر کریں',
+    waText:'«اگر تم اللہ سے محبت رکھتے ہو تو میری پیروی کرو، اللہ تم سے محبت کرے گا اور تمہارے گناہ معاف کر دے گا۔» (قرآن 3:31)\nhttps://signs.nurulquran.com/iflove.html?lang=ur',
+    listenPrefix:'قرآن سنیں',reciter:'قاری ناصر القطامی'
+  }
+};
+const LANG_KEY='nq-iflove-lang';
+const urlLang=new URLSearchParams(location.search).get('lang');
+let curLang=LANG_ORDER.includes(urlLang)?urlLang:(LANG_ORDER.includes(localStorage.getItem(LANG_KEY))?localStorage.getItem(LANG_KEY):'en');
+
+/* ---------- split text (script-safe for Urdu) ---------- */
+function splitKHeading(h,lines){
+  if(lines){
+    const lns=$$('.ln',h);
+    lines.forEach((txt,idx)=>{if(lns[idx])lns[idx].textContent=txt;});
+  }
+  h.setAttribute('aria-label',$$('.ln',h).map(l=>l.textContent).join(' '));
+  let i=0;
+  $$('.ln',h).forEach(l=>{
+    const t=l.textContent; l.textContent=''; l.setAttribute('aria-hidden','true');
+    if(curLang==='ur'){
+      t.split(/\s+/).filter(Boolean).forEach((w,wi)=>{
+        const s=document.createElement('span');s.className='c';s.style.setProperty('--i',i++);s.textContent=w;
+        l.append(s,wi<t.split(/\s+/).filter(Boolean).length-1?' ':'');
+      });
+    }else{
+      for(const ch of t){const s=document.createElement('span');s.className='c';s.style.setProperty('--i',i++);s.textContent=ch;l.append(s)}
+    }
+  });
+}
+function splitBig(b,text){
+  const t=text??b.textContent;b.textContent='';
+  if(curLang==='ur'){
+    const s=document.createElement('span');s.className='c';s.textContent=t;b.append(s);
+  }else{
+    for(const ch of t){const s=document.createElement('span');s.className='c';s.textContent=ch;b.append(s)}
+  }
+}
+function splitSay(p,text){
+  const w=(text??p.textContent).trim().split(/\s+/).filter(Boolean);p.textContent='';
+  w.forEach((x,i)=>{const s=document.createElement('span');s.className='s';s.textContent=x;p.append(s,i<w.length-1?' ':'')});
+}
+$$('.k').forEach(h=>splitKHeading(h));
+$$('.big').forEach(b=>splitBig(b));
+$$('.say').forEach(p=>splitSay(p));
+
+/* ---------- audio players (Qari Nasser Al-Qatami) ---------- */
+const CIRC=113.097;
+let activeAudio=null,activeAudioBtn=null,audioQueue=[],audioIdx=0;
+function stopAudio(resetBtn=true){
+  if(activeAudio){
+    activeAudio.pause();
+    activeAudio.ontimeupdate=null;
+    activeAudio.onended=null;
+    activeAudio.onerror=null;
+    activeAudio=null;
+  }
+  if(resetBtn&&activeAudioBtn){
+    activeAudioBtn.classList.remove('is-playing');
+    activeAudioBtn.setAttribute('aria-pressed','false');
+    const rf=activeAudioBtn.querySelector('.audio-ring-fill');
+    if(rf)rf.style.strokeDashoffset=CIRC;
+    activeAudioBtn=null;
+  }
+}
+function ayahUrl(spec){
+  const [s,a]=spec.split(':').map(n=>String(n).trim().padStart(3,'0'));
+  return `https://everyayah.com/data/Nasser_Alqatami_128kbps/${s}${a}.mp3`;
+}
+function playQueueAt(btn,idx){
+  audioIdx=idx;
+  const rf=btn.querySelector('.audio-ring-fill');
+  const total=audioQueue.length;
+  if(activeAudio){
+    activeAudio.pause();
+    activeAudio.ontimeupdate=null;
+    activeAudio.onended=null;
+    activeAudio.onerror=null;
+  }
+  const a=new Audio(ayahUrl(audioQueue[idx]));
+  a.volume=0.85;
+  activeAudio=a;
+  activeAudioBtn=btn;
+  btn.classList.add('is-playing');
+  btn.setAttribute('aria-pressed','true');
+  a.ontimeupdate=()=>{
+    if(rf&&activeAudio===a){
+      const part=a.duration?a.currentTime/a.duration:0;
+      rf.style.strokeDashoffset=CIRC*(1-(idx+part)/total);
+    }
+  };
+  a.onended=()=>{
+    if(activeAudio!==a)return;
+    if(idx+1<total)playQueueAt(btn,idx+1);
+    else stopAudio(true);
+  };
+  a.onerror=()=>{if(activeAudio===a)stopAudio(true);};
+  a.play().catch(()=>{if(activeAudio===a)stopAudio(true);});
+}
+function updateAudioLabels(){
+  const L=I18N[curLang];
+  $$('.btn-audio-ring').forEach(btn=>{
+    const ref=btn.dataset.ref||'';
+    btn.setAttribute('aria-label',`${L.listenPrefix} ${ref} · ${L.reciter}`);
+    btn.setAttribute('title',`${ref} · ${L.reciter}`);
+  });
+}
+$$('.btn-audio-ring').forEach(btn=>{
+  btn.addEventListener('click',e=>{
+    e.stopPropagation();
+    if(activeAudioBtn===btn&&activeAudio){
+      if(activeAudio.paused){
+        activeAudio.play().then(()=>{
+          btn.classList.add('is-playing');
+          btn.setAttribute('aria-pressed','true');
+        }).catch(()=>stopAudio(true));
+      }else{
+        activeAudio.pause();
+        btn.classList.remove('is-playing');
+        btn.setAttribute('aria-pressed','false');
+      }
+      return;
+    }
+    stopAudio(true);
+    const list=(btn.dataset.ayahs||'').split(',').map(s=>s.trim()).filter(Boolean);
+    if(!list.length)return;
+    audioQueue=list;
+    playQueueAt(btn,0);
+  });
+});
+
+/* ---------- WebGL helpers ---------- */
+const VS=`#version 300 es
+void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0.,1.);}`;
+function program(gl,fs){
+  const p=gl.createProgram();
+  for(const [type,src] of [[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,fs]]){
+    const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));
+    gl.attachShader(p,s);
+  }
+  gl.linkProgram(p);
+  if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));
+  gl.useProgram(p);
+  const cache={};
+  return n=>n in cache?cache[n]:(cache[n]=gl.getUniformLocation(p,n));
+}
+function noiseTex(gl){
+  const d=new Uint8Array(65536);let s=7;
+  for(let i=0;i<d.length;i++){s=(s*16807)%2147483647;d[i]=(s>>8)&255}
+  const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+  gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,256,256,0,gl.RED,gl.UNSIGNED_BYTE,d);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  return t;
+}
+function wordCanvas(text,narrow){
+  const c=document.createElement('canvas'),x=c.getContext('2d'),isUr=curLang==='ur',pad=isUr?36:14;
+  const font=isUr?`700 ${narrow?280:230}px "Noto Naskh Arabic", "Amiri Quran", serif`:`900 ${narrow?'extra-condensed':'expanded'} ${narrow?430:320}px Archivo, Arial Black, sans-serif`;
+  x.font=font;if(isUr)x.direction='rtl';
+  const m=x.measureText(text),l=m.actualBoundingBoxLeft,r=m.actualBoundingBoxRight,a=m.actualBoundingBoxAscent,d=m.actualBoundingBoxDescent;
+  c.width=Math.max(8,Math.ceil(l+r+pad*2));c.height=Math.max(8,Math.ceil(a+d+pad*2));
+  x.fillStyle='#000';x.fillRect(0,0,c.width,c.height);
+  x.font=font;if(isUr)x.direction='rtl';x.fillStyle='#fff';x.fillText(text,pad+l,pad+a);
+  return c;
+}
+function wordTex(gl,cv){
+  const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cv);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  return {t,ar:cv.width/cv.height,w:cv.width};
+}
+const NOISE=`
+float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return textureLod(uNoise,(i+f+.5)/256.,0.).r;}
+float fbm(vec2 p,int k){float s=0.,a=.5;for(int i=0;i<k;i++){s+=a*n2(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.3;a*=.5;}return s;}
+`;
+
+/* ---------- sea shader: ray-marched water, lit clouds, solid letters ---------- */
+const SEA=`#version 300 es
+precision highp float;precision highp int;
+out vec4 o;
+uniform vec2 uR;uniform float uT,uSi;
+uniform vec3 uHor,uMid,uZen,uSunC,uDeep,uScat,uCl,uCd,uFace,uSun;
+uniform vec4 uA;    // wave height, stars, cloud threshold, glow
+uniform vec4 uCam;  // x, y, yaw, horizon
+uniform vec4 uWd;   // width, height, base, lod
+uniform vec4 uRip[8];
+uniform sampler2D uWord,uNoise;
+const float F=1.6,Z=15.,D=1.7;
+${NOISE}
+float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+
+float sea(vec2 p,int k){
+  float an=0.,fr=1.,sp=1.45,w=1.,s=0.,tw=0.;
+  for(int i=0;i<k;i++){
+    vec2 d=vec2(sin(an),cos(an));
+    float x=dot(d,p)*fr+uT*sp,e=exp(sin(x)-1.);
+    p-=d*e*cos(x)*w*.34;
+    s+=e*w;tw+=w;w*=.8;fr*=1.19;sp*=1.07;an+=2.3999;
+  }
+  return s/tw;
+}
+float march(vec3 ro,vec3 rd){
+  float A=uA.x,t=-ro.y/rd.y,t1=(-A-ro.y)/rd.y,k=max(1.25,.32/-rd.y);
+  for(int i=0;i<22;i++){
+    vec3 p=ro+rd*t;
+    float g=p.y-(sea(p.xz*.8,10)*A-A);
+    if(g<.003*t||t>t1)break;
+    t+=g*k;
+  }
+  return min(t,t1);
+}
+vec3 normalAt(vec3 p,float t){
+  int k=int(mix(26.,11.,smoothstep(6.,45.,t)));
+  float e=.012+t*.0016;vec2 q=p.xz;
+  float a=sea(q*.8,k),b=sea((q+vec2(e,0.))*.8,k),c=sea((q+vec2(0.,e))*.8,k);
+  vec3 n=normalize(vec3(-(b-a)*uA.x,e,-(c-a)*uA.x));
+  for(int i=0;i<8;i++){
+    vec4 r=uRip[i];if(r.w<=0.)continue;
+    vec2 v=q-r.xy;float d=length(v)+.001;
+    float en=exp(-abs(d-r.z*2.3)*1.7)*exp(-r.z*1.15)*r.w;
+    n.xz+=v/d*sin(d*6.5-r.z*15.)*en;
+  }
+  n=normalize(n);
+  return normalize(mix(n,vec3(0.,1.,0.),.82*min(1.,sqrt(t*.007))));
+}
+vec3 grad(vec3 rd){
+  float y=max(rd.y,0.);
+  float az=pow(max(dot(normalize(rd.xz),normalize(uSun.xz)),0.),3.);
+  vec3 c=mix(uMid,uZen,1.-exp(-y*2.7));
+  return mix(c,uHor,exp(-y*8.5)*mix(.35,1.,az));
+}
+vec3 sky(vec3 rd,int oct){
+  vec3 c=grad(rd);
+  float s=max(dot(rd,uSun),0.),y=max(rd.y,0.),cov=0.;
+  c+=uSunC*(pow(s,7.)*.16+pow(s,48.)*.34+pow(s,400.)*.5)*uA.w;
+  if(uA.y>.01&&oct>3&&rd.z>.1){
+    vec2 q=rd.xy/rd.z*70.,id=floor(q),f=fract(q)-.5;
+    float h=hash(id);
+    if(h>.88){
+      vec2 of=vec2(hash(id+3.1),hash(id+8.7))*.6-.3;
+      float tw=.6+.4*sin(uT*(1.+h*3.)+h*80.);
+      c+=vec3(.85,.93,1.)*smoothstep(.1,.0,length(f-of))*tw*uA.y*(h-.86)*9.*smoothstep(.04,.4,y);
+    }
+  }
+  if(y>.004){
+    vec2 p=rd.xz/(y+.13)*.95+vec2(uT*.012,0.);
+    p+=.5*vec2(n2(p*.7),n2(p*.7+11.));
+    float d=fbm(p,oct),l=fbm(p+normalize(uSun.xz-rd.xz*.5+.001)*.28,max(oct-1,2));
+    cov=smoothstep(uA.z,uA.z+.36,d)*smoothstep(.004,.1,y);
+    float lit=clamp(.45+(d-l)*2.6,0.,1.);
+    lit=clamp(lit+pow(s,10.)*.5,0.,1.);
+    vec3 cc=mix(uCd,uCl,lit)+uSunC*pow(s,24.)*(1.-cov)*.7*uA.w;
+    c=mix(c,cc,cov*.9);
+  }
+  c+=uSunC*smoothstep(.9988,.9993,s)*uSi*9.*(1.-cov*.82);
+  return c;
+}
+float ink(vec2 w,float l){
+  vec2 u=vec2(w.x/uWd.x+.5,(w.y-uWd.z)/uWd.y);
+  if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)return 0.;
+  return textureLod(uWord,u,l).r;
+}
+vec3 face(vec2 w){
+  float g=clamp((w.y-uWd.z)/uWd.y,0.,1.);
+  vec3 c=uFace*(.55+.45*g);
+  c*=.94+.12*n2(w*9.)*n2(w*31.);
+  float wet=smoothstep(-.35,.55,w.y+.5*n2(vec2(w.x*2.,uT*.3)));
+  c*=mix(.5,1.,wet);
+  vec2 q=w*vec2(1.1,1.7);
+  float a=1.-abs(2.*n2(q+vec2(uT*.5,-uT*.7))-1.),b=1.-abs(2.*n2(q*1.4+vec2(-uT*.6,-uT*.5)+5.)-1.);
+  c+=uSunC*pow(a*b,5.)*exp(-max(w.y,0.)*.5)*.55*(.25+uSi);
+  return c;
+}
+void main(){
+  vec2 uv=(gl_FragCoord.xy*2.-uR)/uR.y;
+  vec3 ro=vec3(uCam.x,uCam.y,0.),rd=normalize(vec3(uv.x,uv.y-uCam.w,F));
+  float cy=cos(uCam.z),sy=sin(uCam.z);
+  rd.xz=vec2(cy*rd.x+sy*rd.z,-sy*rd.x+cy*rd.z);
+  vec3 col;float tw=1e5;
+
+  if(rd.y<-.0012){
+    tw=march(ro,rd);
+    vec3 p=ro+rd*tw,n=normalAt(p,tw);
+    float fr=.03+.97*pow(1.-max(dot(n,-rd),0.),4.3);
+    vec3 r=reflect(rd,n);r.y=abs(r.y)+.008;r=normalize(r);
+    vec3 re=sky(r,3);
+    float s=max(dot(r,uSun),0.),bl=0.;
+    if(r.z>.05&&p.z<Z){
+      vec2 w=(p+r*((Z-p.z)/r.z)).xy;
+      bl=ink(w,uWd.w+1.5);
+      re=mix(re,face(w)*.95,bl);
+    }
+    float h=clamp((p.y+uA.x)/uA.x,0.,1.);
+    vec3 body=uDeep+uScat*(.08+1.1*h*h);
+    body+=uScat*uSunC*pow(max(dot(rd,uSun),0.),4.)*h*uSi*.6;
+    col=mix(body,re,fr);
+    col+=uSunC*(pow(s,850.)*34.+pow(s,140.)*1.3)*uSi*(1.-bl)*(.35+fr);
+    float cap=smoothstep(.66,.92,h)*n2(p.xz*7.)*n2(p.xz*19.);
+    col+=(uMid*.5+uSunC*.4)*cap*.8;
+    float fog=1.-exp(-tw*.0075);
+    col=mix(col,grad(vec3(rd.x,.012,rd.z)),fog*fog);
+  }else col=sky(rd,5);
+
+  float tf=Z/rd.z;
+  if(rd.z>0.&&tf<tw){
+    vec2 w0=(ro+rd*tf).xy;
+    if(abs(w0.x)<uWd.x*.5+2.&&w0.y<uWd.z+uWd.y+2.){
+      float a0=ink(w0,uWd.w),aS=a0,hi=-1.;vec2 hp=w0;
+      for(int i=1;i<16;i++){
+        float k=float(i)/15.,ti=tf+D*k/rd.z;
+        if(ti>tw)break;
+        vec2 w=(ro+rd*ti).xy;float a=ink(w,uWd.w);
+        if(a>.5&&hi<0.){hi=k;hp=w;}
+        aS=max(aS,a);
+      }
+      if(aS>.01){
+        float e=.1,l=uWd.w+2.;
+        vec2 g=vec2(ink(hp+vec2(e,0.),l)-ink(hp-vec2(e,0.),l),ink(hp+vec2(0.,e),l)-ink(hp-vec2(0.,e),l));
+        vec2 nn=-g/(length(g)+.001);
+        float li=max(dot(nn,normalize(uSun.xy-hp/Z*.5+vec2(0.,.12))),0.);
+        vec3 side=uFace*.2+uHor*.12+uSunC*(.1+1.15*li)*(.35+.65*max(hi,0.))*(.35+uSi);
+        vec3 fc=face(w0);
+        fc+=uSunC*(1.-smoothstep(.5,1.,ink(w0,uWd.w+2.5)))*.22*(.3+uSi);
+        col=mix(col,mix(side,fc,a0),aS);
+      }
+    }
+  }
+  col*=.82;
+  col=clamp((col*(2.51*col+.03))/(col*(2.43*col+.59)+.14),0.,1.);
+  col=pow(col,vec3(1./2.2));
+  o=vec4(col+(hash(gl_FragCoord.xy+fract(uT)*61.)-.5)/200.,1.);
+}`;
+
+const lin=h=>[1,3,5].map(i=>Math.pow(parseInt(h.slice(i,i+2),16)/255,2.2));
+const SKY=[
+ {uHor:'#e8623f',uMid:'#1f4a63',uZen:'#050c20',uSunC:'#ff8a52',uDeep:'#01090f',uScat:'#06343c',uCl:'#a3525a',uCd:'#0b1a2c',uFace:'#e9f2ec',el:-.03,amp:1.05,star:1,cloud:.5,glow:.6,si:0},
+ {uHor:'#ff7a52',uMid:'#6d4f86',uZen:'#101c4c',uSunC:'#ff9560',uDeep:'#060b22',uScat:'#2a2a5e',uCl:'#ff8a78',uCd:'#33305f',uFace:'#ffeadd',el:.004,amp:1.4,star:.4,cloud:.42,glow:.9,si:.35},
+ {uHor:'#ffab5c',uMid:'#dd6a7c',uZen:'#2a3a86',uSunC:'#ffb066',uDeep:'#14102e',uScat:'#6a2f5a',uCl:'#ffc08f',uCd:'#7d4a7c',uFace:'#2a1145',el:.075,amp:1.1,star:0,cloud:.46,glow:1,si:1},
+ {uHor:'#ffe09a',uMid:'#ffa868',uZen:'#3f78bd',uSunC:'#ffd089',uDeep:'#08263a',uScat:'#1f6f7c',uCl:'#fff0cf',uCd:'#d98a78',uFace:'#8c1d40',el:.18,amp:.9,star:0,cloud:.45,glow:1.05,si:1.1},
+ {uHor:'#dff5f0',uMid:'#86cfe8',uZen:'#1f7cc6',uSunC:'#fff3d6',uDeep:'#033f54',uScat:'#14a09a',uCl:'#ffffff',uCd:'#a4c9dc',uFace:'#ff5c3d',el:.34,amp:.62,star:0,cloud:.48,glow:.6,si:1}
+].map(k=>{for(const n in k)if(typeof k[n]==='string')k[n]=lin(k[n]);return k});
+
+const seaCv=$('#sea');
+const seas=$$('.sea').map(el=>({el,pin:$('.pin',el),word:$('.pin',el).dataset.word,says:$$('.say .s',el),top:0,end:1,a:-9,lit:-1}));
+let gl,U,words=[],narrow=null,q=(devicePixelRatio>=1.75?1.1:.92),vh=innerHeight,vw=innerWidth;
+const ptr={x:0,y:0,sx:0,sy:0,lx:0,ly:0,lt:0};
+const rips=Array.from({length:8},()=>({x:0,z:0,t:9,a:0}));let ripI=0;
+const ripBuf=new Float32Array(32);
+let cam={x:0,y:2.1,yaw:0,hz:.12,A:1};
+
+try{
+  gl=seaCv.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'});
+  if(!gl)throw new Error('WebGL2 is unavailable');
+  U=program(gl,SEA);
+  gl.activeTexture(gl.TEXTURE1);noiseTex(gl);gl.activeTexture(gl.TEXTURE0);
+  gl.uniform1i(U('uWord'),0);gl.uniform1i(U('uNoise'),1);
+}catch(e){gl=null;console.warn(e);document.documentElement.classList.add('nogl')}
+
+function sizeSea(){
+  if(!gl)return;
+  seaCv.width=Math.max(2,Math.round(seaCv.clientWidth*q));
+  seaCv.height=Math.max(2,Math.round(seaCv.clientHeight*q));
+  gl.viewport(0,0,seaCv.width,seaCv.height);
+}
+function buildWords(force=false){
+  if(!gl)return;
+  const n=vw/vh<.85;if(!force&&n===narrow&&words.length)return;narrow=n;
+  words.forEach(w=>gl.deleteTexture(w.t));
+  gl.activeTexture(gl.TEXTURE0);
+  words=seas.map(s=>wordTex(gl,wordCanvas(s.word,n)));
+}
+function measure(){
+  vh=innerHeight;vw=innerWidth;
+  seas.forEach(s=>{const r=s.el.getBoundingClientRect();s.top=r.top+scrollY;s.end=(r.height-s.pin.offsetHeight)/vh});
+}
+
+let cur=0,seaT=20,born=0,slow=0,frames=0;
+function seaFrame(dt){
+  const y=scrollY;let seen=false,best=-1,bi=cur,k=0;
+  seas.forEach((s,i)=>{
+    const a=s.a=(y-s.top)/vh,inView=a>-1&&a<s.end+1;
+    const rise=(i?ss(-.5,.05,a):1)*(1-ss(s.end,s.end+.5,a));s.rise=rise;
+    if(rise>best&&inView){best=rise;bi=i}
+    const x0=s.top+s.end*vh;
+    if(y>x0&&i<seas.length-1)k=i+ss(0,1,(y-x0)/(seas[i+1].top-x0));
+    if(!inView)return;
+    seen=true;
+    s.pin.style.setProperty('--o',((i?ss(-.4,0,a):1)*(1-ss(s.end-.02,s.end+.32,a))).toFixed(3));
+    s.el.classList.toggle('on',a>-.28&&a<s.end+.4);
+    const lit=Math.round(clamp((a+.12)/.55)*s.says.length);
+    if(lit!==s.lit){s.lit=lit;s.says.forEach((w,j)=>w.classList.toggle('lit',j<lit))}
+  });
+  cur=bi;
+  if(!seen||!gl||!words.length)return;
+
+  seaT+=dt*(RM?0:1);born+=dt;
+  const e=1-Math.exp(-dt*3.2);
+  ptr.sx+=(ptr.x-ptr.sx)*e;ptr.sy+=(ptr.y-ptr.sy)*e;
+
+  const i0=Math.floor(k),i1=Math.min(i0+1,SKY.length-1),f=k-i0,A=SKY[i0],B=SKY[i1],m=n=>mix(A[n],B[n],f);
+  for(const n of ['uHor','uMid','uZen','uSunC','uDeep','uScat','uCl','uCd'])
+    gl.uniform3f(U(n),mix(A[n][0],B[n][0],f),mix(A[n][1],B[n][1],f),mix(A[n][2],B[n][2],f));
+  gl.uniform3fv(U('uFace'),SKY[cur].uFace);
+
+  const asp=seaCv.width/seaCv.height,Z=15,F=1.6,W=words[cur];
+  cam.A=m('amp')*(narrow?.8:1);
+  cam.x=RM?0:ptr.sx*2.6+Math.sin(seaT*.21)*.7;
+  cam.y=(narrow?1.55:2.1)+(RM?0:ptr.sy*.35);
+  cam.yaw=-Math.atan2(cam.x,Z);cam.hz=narrow?.4:.12;
+  const visW=2*Z*asp/F,Wd=Math.min(visW*.86,(narrow?5.2:6.7)*W.ar),Hh=Wd/W.ar;
+  const intro=RM?1:ss(.1,2.9,born),rise=seas[cur].rise*(cur===0?intro:1);
+  const base=mix(-Hh-cam.A-.4,-cam.A*.8,rise);
+  gl.uniform4f(U('uWd'),Wd,Hh,base,Math.max(0,Math.log2(W.w/(Wd/visW*seaCv.width))));
+  gl.uniform4f(U('uA'),cam.A,m('star'),m('cloud'),m('glow'));
+  gl.uniform4f(U('uCam'),cam.x,cam.y,cam.yaw,cam.hz);
+  const az=clamp(ptr.sx*.55+(narrow?0:.16),-.7,.7)*(narrow?.5:1),el=m('el'),L=Math.hypot(az,el,1);
+  gl.uniform3f(U('uSun'),az/L,el/L,1/L);
+  gl.uniform1f(U('uSi'),m('si'));gl.uniform1f(U('uT'),seaT);
+  gl.uniform2f(U('uR'),seaCv.width,seaCv.height);
+  rips.forEach((r,i)=>{r.t+=dt;const on=r.t<4;ripBuf.set([r.x,r.z,r.t,on?r.a:0],i*4)});
+  gl.uniform4fv(U('uRip[0]'),ripBuf);
+  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,W.t);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+
+  /* lower the resolution on slower devices */
+  if(++frames>40){slow+=dt;if(frames===80){if(slow/40>.025&&q>.45){q=Math.max(.42,q*.8);sizeSea()}slow=0;frames=41}}
+}
+function ripple(cx,cy,a){
+  const asp=vw/vh;let x=(cx/vw*2-1)*asp,y=1-cy/vh*2-cam.hz,z=1.6;
+  if(y>-.03)return;
+  const c=Math.cos(cam.yaw),s=Math.sin(cam.yaw),t=(-cam.A*.6-cam.y)/y;
+  const r=rips[ripI++%8];r.x=cam.x+(c*x+s*z)*t;r.z=(-s*x+c*z)*t;r.t=0;r.a=a;
+}
+addEventListener('pointermove',e=>{
+  ptr.x=e.clientX/vw*2-1;ptr.y=1-e.clientY/vh*2;
+  const n=performance.now();
+  if(n-ptr.lt>150&&Math.hypot(e.clientX-ptr.lx,e.clientY-ptr.ly)>26){ptr.lt=n;ptr.lx=e.clientX;ptr.ly=e.clientY;ripple(e.clientX,e.clientY,.28)}
+},{passive:true});
+addEventListener('pointerdown',e=>{ptr.x=e.clientX/vw*2-1;ripple(e.clientX,e.clientY,.75)},{passive:true});
+
+/* ---------- hero phrase links ---------- */
+const verse=$('#verse');
+$$('.ayah [data-p]').forEach(a=>{
+  const on=()=>{verse.classList.add('hov');$$('[data-p]',verse).forEach(x=>x.classList.toggle('hit',x.dataset.p===a.dataset.p))};
+  const off=()=>verse.classList.remove('hov');
+  a.addEventListener('pointerenter',on);a.addEventListener('pointerleave',off);
+  a.addEventListener('focus',on);a.addEventListener('blur',off);
+});
+$$('.ayah a').forEach(a=>a.addEventListener('click',e=>{
+  const t=$(a.getAttribute('href'));e.preventDefault();
+  scrollTo({top:t.getBoundingClientRect().top+scrollY+(t.classList.contains('sea')?vh*.5:0),behavior:RM?'auto':'smooth'});
+  history.replaceState(null,'',a.getAttribute('href'));
+}));
+
+/* ---------- silk: obey / follow ---------- */
+const silk=$('#silk'),sx=silk.getContext('2d'),STR=innerWidth<700?34:58,PTS=30;
+const S={mode:'follow',w:0,h:0,d:1,t:0,on:false,lead:{x:0,y:0},goal:{x:0,y:0},ptrT:-9,px:0,py:0,next:0,rings:[],acc:0};
+const strands=Array.from({length:STR},(_,i)=>({k:.035+.06*Math.random(),d:.8+.06*Math.random(),ph:i/STR*6.283,r:18+46*Math.random(),vx:0,vy:0,p:new Float32Array(PTS*2)}));
+const NOTE=I18N[curLang].notes;
+function setMode(m){
+  S.mode=m;S.next=S.t+.6;$('#now').textContent=I18N[curLang].notes[m];
+  $$('.modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
+}
+$$('.modes button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+function sizeSilk(){
+  S.d=Math.min(devicePixelRatio||1,2);S.w=silk.clientWidth;S.h=silk.clientHeight;
+  silk.width=S.w*S.d;silk.height=S.h*S.d;
+  if(!S.init){S.init=1;strands.forEach(s=>{for(let i=0;i<PTS;i++){s.p[i*2]=S.w*.7;s.p[i*2+1]=S.h*.5}});S.goal={x:S.w*.7,y:S.h*.5}}
+}
+const silkPt=e=>{const r=silk.getBoundingClientRect();S.px=e.clientX-r.left;S.py=e.clientY-r.top;S.ptrT=S.t};
+function order(){S.goal={x:S.lead.x,y:S.lead.y};S.rings.push({x:S.goal.x,y:S.goal.y,t:0})}
+$('.lead').addEventListener('pointermove',silkPt,{passive:true});
+$('.lead').addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;silkPt(e);S.lead.x=S.px;S.lead.y=S.py;order();S.next=S.t+5},{passive:true});
+function silkStep(){
+  S.t+=1/60;const t=S.t*(RM?.25:1),small=S.w<820;
+  let x,y;
+  if(S.t-S.ptrT<2.6){x=S.px;y=S.py}
+  else{x=S.w*(small?.5+.36*Math.sin(t*.8):.68+.24*Math.sin(t*.75));y=S.h*(small?.56+.2*Math.sin(t*1.27):.45+.29*Math.sin(t*1.19))}
+  S.lead.x+=(x-S.lead.x)*.16;S.lead.y+=(y-S.lead.y)*.16;
+  if(S.mode==='follow')S.goal={x:S.lead.x,y:S.lead.y};
+  else if(S.t>S.next&&S.t-S.ptrT>2.6){order();S.next=S.t+2.7}
+  for(const s of strands){
+    const p=s.p,gx=S.goal.x+Math.cos(t*1.7+s.ph)*s.r,gy=S.goal.y+Math.sin(t*2.1+s.ph*2)*s.r;
+    s.vx=(s.vx+(gx-p[0])*s.k)*s.d;s.vy=(s.vy+(gy-p[1])*s.k)*s.d;
+    p[0]+=s.vx;p[1]+=s.vy;
+    for(let i=1;i<PTS;i++){p[i*2]+=(p[i*2-2]-p[i*2])*.44;p[i*2+1]+=(p[i*2-1]-p[i*2+1])*.44}
+  }
+  S.rings.forEach(r=>r.t+=1/60);S.rings=S.rings.filter(r=>r.t<1.3);
+}
+function silkFrame(dt){
+  if(!S.on)return;
+  S.acc=Math.min(S.acc+dt,.05);while(S.acc>=1/60){silkStep();S.acc-=1/60}
+  sx.setTransform(S.d,0,0,S.d,0,0);sx.clearRect(0,0,S.w,S.h);
+  sx.lineCap=sx.lineJoin='round';
+  strands.forEach((s,i)=>{
+    const u=i/STR,p=s.p;
+    sx.strokeStyle=u<.5?`rgba(255,${mix(248,214,u*2)|0},${mix(226,110,u*2)|0},.78)`:`rgba(255,${mix(214,120,u*2-1)|0},${mix(110,140,u*2-1)|0},.78)`;
+    sx.lineWidth=1.1+2.6*Math.abs(Math.sin(i*2.4));
+    sx.beginPath();sx.moveTo(p[0],p[1]);
+    for(let j=1;j<PTS-1;j++)sx.quadraticCurveTo(p[j*2],p[j*2+1],(p[j*2]+p[j*2+2])/2,(p[j*2+1]+p[j*2+3])/2);
+    sx.stroke();
+  });
+  for(const r of S.rings){sx.strokeStyle=`rgba(43,11,38,${.8*(1-r.t/1.3)})`;sx.lineWidth=3;sx.beginPath();sx.arc(r.x,r.y,14+r.t*110,0,6.284);sx.stroke()}
+  sx.fillStyle='#2b0b26';sx.beginPath();sx.arc(S.lead.x,S.lead.y,10,0,6.284);sx.fill();
+}
+
+/* ---------- order: words trade places ---------- */
+const ord=$('#order'); let bigC=$$('.big .c');
+function orderFrame(){
+  const r=ord.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;
+  ord.classList.toggle('swap',-r.top/(r.height-vh)>.42);
+}
+ord.addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch'||RM)return;
+  bigC.forEach(c=>{const b=c.getBoundingClientRect(),d=Math.hypot(e.clientX-b.left-b.width/2,e.clientY-b.top-b.height/2);c.style.setProperty('--g',clamp(1-d/(vw*.16)).toFixed(2))});
+},{passive:true});
+ord.addEventListener('pointerleave',()=>bigC.forEach(c=>c.style.setProperty('--g',0)));
+
+/* ---------- foam shader: clear shallows under wipeable foam ---------- */
+const FOAM=`#version 300 es
+precision highp float;precision highp int;
+out vec4 o;
+uniform vec2 uR;uniform float uT;uniform vec4 uQ;
+uniform sampler2D uWord,uNoise,uMask;
+${NOISE}
+vec2 h2(vec2 p){vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));q+=dot(q,q.yzx+33.33);return fract((q.xx+q.yz)*q.zy);}
+float vor(vec2 p){
+  vec2 i=floor(p),f=fract(p);float a=8.,b=8.;
+  for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){
+    vec2 g=vec2(float(x),float(y)),c=.5+.42*sin(uT*.4+6.283*h2(i+g));
+    float d=length(g+c-f);
+    if(d<a){b=a;a=d;}else if(d<b)b=d;
+  }
+  return b-a;
+}
+vec2 foam(vec2 p,float c){
+  if(c<.01)return vec2(0.);
+  vec2 w=p+.55*vec2(fbm(p*.9+uT*.07,3),fbm(p*.9+9.-uT*.06,3));w.x+=uT*.035;
+  float a=1.-smoothstep(0.,.45,vor(w*1.5)),b=1.-smoothstep(0.,.5,vor(w*4.2+3.)),d=1.-smoothstep(0.,.5,vor(w*11.));
+  float L=a*.56+b*.26+d*.12+n2(w*40.)*.06;
+  c*=.84+.3*n2(p*.8+uT*.05);
+  float th=1.-c*1.22;
+  return vec2(smoothstep(th,th+.24,L),L);
+}
+float surf(vec2 p){return fbm(p*1.1+vec2(uT*.22,uT*.1),3)+fbm(p*1.9-vec2(uT*.17,-uT*.13),2);}
+void main(){
+  vec2 uv=gl_FragCoord.xy/uR;float as=uR.x/uR.y;
+  vec2 p=vec2(uv.x*as,uv.y)*4.;
+  float e=.05,s0=surf(p);
+  vec2 g=vec2(surf(p+vec2(e,0.))-s0,surf(p+vec2(0.,e))-s0)/e;
+  vec2 q=p+g*.085;
+  float dep=smoothstep(-.05,1.15,uv.x*.6+uv.y*.55+.25*(n2(p*.6)-.5));
+  float rip=.5+.5*sin(q.y*10.+q.x*3.+fbm(q*1.2,3)*8.);
+  float gr=n2(q*70.)*.5+n2(q*27.)*.5;
+  vec3 c=mix(vec3(.62,.43,.24),vec3(.95,.79,.55),rip*.35+.3+.35*gr);
+  vec2 w=vec2((q.x/4.-as*.5)/uQ.x,(q.y/4.-.5)/uQ.y)+.5,w2=w+vec2(-.004,.03);
+  bool in1=all(greaterThan(w,vec2(0.)))&&all(lessThan(w,vec2(1.)));
+  float a=in1?textureLod(uWord,w,uQ.z).r:0.;
+  float a2=in1?textureLod(uWord,clamp(w2,0.,1.),uQ.z+1.).r:0.;
+  c=mix(c,vec3(.012,.085,.11)+.05*(1.-a2),a*.95);
+  vec2 k=q*1.5+.4*vec2(n2(q*1.3+uT*.3),n2(q*1.3-uT*.25));
+  float r1=1.-abs(2.*n2(k+vec2(uT*.32,uT*.2))-1.),r2=1.-abs(2.*n2(k*1.35+vec2(-uT*.28,uT*.24)+4.)-1.);
+  float ca=pow(r1,5.)*.6+pow(r2,5.)*.5+pow(r1*r2,5.)*1.6;
+  c*=.62+ca*.95;
+  c*=mix(vec3(.62,.97,.92),vec3(.05,.52,.58),dep);
+  c+=vec3(0.,.07,.085)*dep+vec3(.02,.10,.09)*ca*(1.-dep)*.5;
+  float m=1.-texture(uMask,uv).r;
+  vec2 f=foam(p,m),fs=foam(p+vec2(-.09,.13),m);
+  c*=1.-.5*fs.x*(1.-f.x);
+  vec3 n=normalize(vec3(-g*.42,1.));
+  c+=pow(max(dot(n,normalize(vec3(.3,.42,.86))),0.),160.)*.5*(1.-f.x);
+  vec2 dl=foam(p+vec2(.035,.045),m);
+  float sh=clamp(.5+(f.y-dl.y)*2.4,0.,1.);
+  vec3 fc=mix(vec3(.42,.66,.70),vec3(1.),clamp(f.y*.75+sh*.5,0.,1.));
+  c=mix(c,fc,f.x*.97);
+  c=clamp((c*(2.51*c+.03))/(c*(2.43*c+.59)+.14),0.,1.);
+  o=vec4(pow(c,vec3(1./2.2)),1.);
+}`;
+const pool=$('#pool'),P={on:false,t:3,gw:160,gh:90,m:null,all:false,done:false,last:null,word:null};
+let pg,PU;
+try{
+  pg=pool.getContext('webgl2',{antialias:false,alpha:false});
+  if(!pg)throw new Error('WebGL2 is unavailable');
+  PU=program(pg,FOAM);
+  pg.activeTexture(pg.TEXTURE1);noiseTex(pg);
+  pg.activeTexture(pg.TEXTURE2);P.mt=pg.createTexture();pg.bindTexture(pg.TEXTURE_2D,P.mt);
+  for(const [a,b] of [[pg.TEXTURE_MIN_FILTER,pg.LINEAR],[pg.TEXTURE_MAG_FILTER,pg.LINEAR],[pg.TEXTURE_WRAP_S,pg.CLAMP_TO_EDGE],[pg.TEXTURE_WRAP_T,pg.CLAMP_TO_EDGE]])pg.texParameteri(pg.TEXTURE_2D,a,b);
+  pg.uniform1i(PU('uWord'),0);pg.uniform1i(PU('uNoise'),1);pg.uniform1i(PU('uMask'),2);
+}catch(e){pg=null;console.warn(e)}
+function rebuildPoolWord(){
+  if(!pg)return;
+  if(P.word)pg.deleteTexture(P.word.t);
+  pg.activeTexture(pg.TEXTURE0);P.word=wordTex(pg,wordCanvas(I18N[curLang].poolWord,pool.clientWidth/Math.max(1,pool.clientHeight)<.85));
+}
+function sizePool(){
+  if(!pg)return;
+  const w=pool.clientWidth,h=pool.clientHeight,s=Math.min(devicePixelRatio||1,1.5)*(w>1500?.72:.9);
+  pool.width=w*s;pool.height=h*s;pg.viewport(0,0,pool.width,pool.height);
+  const gw=w>h?160:88,gh=Math.round(clamp(gw*h/w,40,240));
+  if(gw!==P.gw||gh!==P.gh||!P.m){P.gw=gw;P.gh=gh;P.m=new Uint8Array(gw*gh)}
+  rebuildPoolWord();
+}
+function brush(x,y){
+  const {gw,gh,m}=P,R=gh*(gw>gh?.17:.1),x0=Math.max(0,x-R|0),x1=Math.min(gw-1,x+R|0),y0=Math.max(0,y-R|0),y1=Math.min(gh-1,y+R|0);
+  for(let j=y0;j<=y1;j++)for(let i=x0;i<=x1;i++){
+    const d=Math.hypot(i-x,j-y)/R;if(d<1){const k=j*gw+i;m[k]=Math.min(255,m[k]+(1-d*d)*95)}
+  }
+}
+function wipeAt(e){
+  if(!P.m)return;
+  const r=pool.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*P.gw,y=(1-(e.clientY-r.top)/r.height)*P.gh,l=P.last||{x,y};
+  const n=Math.max(1,Math.ceil(Math.hypot(x-l.x,y-l.y)/3));
+  for(let i=1;i<=n;i++)brush(mix(l.x,x,i/n),mix(l.y,y,i/n));
+  P.last={x,y};
+  let s=0;for(let i=0;i<P.m.length;i+=7)s+=P.m[i];
+  if(s/(P.m.length/7)/255>.5)P.all=true;
+}
+pool.addEventListener('pointerdown',e=>{P.last=null;wipeAt(e)});
+pool.addEventListener('pointermove',wipeAt);
+pool.addEventListener('pointerleave',()=>P.last=null);
+const wipeB=$('#wipe');
+wipeB.addEventListener('click',()=>{
+  if(P.done){P.m&&P.m.fill(0);P.all=P.done=false;wipeB.textContent=I18N[curLang].wipeIdle}
+  else P.all=true;
+});
+function poolFrame(dt){
+  if(!P.on||!pg||!P.word||!P.m)return;
+  P.t+=dt*(RM?.1:1);
+  if(P.all&&!P.done){
+    let left=0;const add=Math.max(1,dt*190);
+    for(let i=0;i<P.m.length;i++){const v=P.m[i]+add;P.m[i]=v>255?255:v;if(v<255)left++}
+    if(!left){P.done=true;wipeB.textContent=I18N[curLang].wipeDone}
+  }
+  pg.activeTexture(pg.TEXTURE2);pg.bindTexture(pg.TEXTURE_2D,P.mt);
+  pg.pixelStorei(pg.UNPACK_ALIGNMENT,1);
+  pg.texImage2D(pg.TEXTURE_2D,0,pg.R8,P.gw,P.gh,0,pg.RED,pg.UNSIGNED_BYTE,P.m);
+  pg.activeTexture(pg.TEXTURE0);pg.bindTexture(pg.TEXTURE_2D,P.word.t);
+  const as=pool.width/pool.height,w=Math.min(as*.86,.5*P.word.ar);
+  pg.uniform4f(PU('uQ'),w,w/P.word.ar,Math.max(0,Math.log2(P.word.w/(w/as*pool.width))),0);
+  pg.uniform2f(PU('uR'),pool.width,pool.height);pg.uniform1f(PU('uT'),P.t);
+  pg.drawArrays(pg.TRIANGLES,0,3);
+}
+
+/* ---------- today ---------- */
+$('#bands').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const open=b.getAttribute('aria-expanded')==='true';
+  $$('.band').forEach(d=>{d.classList.remove('open');$('button',d).setAttribute('aria-expanded','false')});
+  if(!open){b.parentElement.classList.add('open');b.setAttribute('aria-expanded','true')}
+});
+
+/* ---------- run ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.25});
+$$('.watch').forEach(e=>io.observe(e));
+new IntersectionObserver(es=>S.on=es[0].isIntersecting).observe(silk);
+new IntersectionObserver(es=>P.on=es[0].isIntersecting,{rootMargin:'80px'}).observe(pool);
+
+function resize(){measure();sizeSea();buildWords();sizeSilk();sizePool()}
+let rt,lastW=innerWidth;
+addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{
+  if(innerWidth===lastW&&matchMedia('(pointer:coarse)').matches){measure();sizeSea();return}
+  lastW=innerWidth;resize();
+},120)});
+new ResizeObserver(measure).observe(document.body);
+
+/* ---------- language cycler (EN → NO → FR → UR) ---------- */
+const langBtn=$('#langToggle');
+function setLanguage(lang,persist=true){
+  if(!I18N[lang])lang='en';
+  curLang=lang;
+  if(persist)try{localStorage.setItem(LANG_KEY,lang);}catch(_){}
+  const L=I18N[lang];
+  document.documentElement.lang=lang;
+  document.title=L.docTitle;
+  const backLink=$('#backLink');
+  if(backLink)backLink.setAttribute('aria-label',L.backLabel);
+  if(langBtn){
+    langBtn.innerHTML=FLAG_SVGS[lang];
+    langBtn.setAttribute('aria-label',L.toggleAria);
+    langBtn.setAttribute('title',L.toggleAria);
+  }
+  $$('.ayah [data-p]').forEach((el,i)=>{if(L.heroPhrases[i]!==undefined)el.textContent=L.heroPhrases[i];});
+  $('#heroRef').textContent=L.heroRef;
+  seas.forEach((s,i)=>{
+    s.word=L.seaWords[i];
+    s.pin.dataset.word=L.seaWords[i];
+  });
+  splitKHeading($('#if .k'),L.ifH);
+  $$('#if .say').forEach((p,i)=>splitSay(p,L.ifSay[i]));
+  splitKHeading($('#follow .k'),L.followH);
+  $$('#follow .say').forEach((p,i)=>splitSay(p,L.followSay[i]));
+  splitKHeading($('#lead-h'),L.leadH);
+  $('#leadP1').textContent=L.leadP1;
+  $('#leadP2').textContent=L.leadP2;
+  $('#modesGroup').setAttribute('aria-label',L.modesAria);
+  $('[data-mode="obey"]').textContent=L.obeyBtn;
+  $('[data-mode="follow"]').textContent=L.followBtn;
+  $('#now').textContent=L.notes[S.mode];
+  splitKHeading($('#loved .k'),L.lovedH);
+  $$('#loved .say').forEach((p,i)=>splitSay(p,L.lovedSay[i]));
+  $('#order-h').textContent=L.orderH;
+  $('#tagFirst').textContent=L.tagFirst;
+  $('#tagThen').textContent=L.tagThen;
+  splitBig($('.big.b1'),L.big1);
+  splitBig($('.big.b2'),L.big2);
+  bigC=$$('.big .c');
+  $('#ordBefore').textContent=L.ordBefore;
+  $('#ordAfter').textContent=L.ordAfter;
+  splitKHeading($('#forgiven .k'),L.foamH);
+  $('#foamP').textContent=L.foamP;
+  $('#foamSrc').textContent=L.foamSrc;
+  $('#pool').setAttribute('aria-label',L.poolAria);
+  wipeB.textContent=P.done?L.wipeDone:L.wipeIdle;
+  $('#rootTrailWord').textContent=L.rootTrailWord;
+  $('#rootTrailP').textContent=L.rootTrailP;
+  $('#rootCoverWord').textContent=L.rootCoverWord;
+  $('#rootCoverWord').dataset.cover=L.rootCoverWord;
+  $('#rootCoverP').textContent=L.rootCoverP;
+  splitKHeading($('#mercy .k'),L.mercyH);
+  $$('#mercy .say').forEach((p,i)=>splitSay(p,L.mercySay[i]));
+  splitKHeading($('#today-h'),L.todayH);
+  $('#todaySub').textContent=L.todaySub;
+  $$('#bands .band').forEach((d,i)=>{
+    if(!L.bands[i])return;
+    const [title,body,src]=L.bands[i];
+    $('button',d).textContent=title;
+    const p=$('.fold p',d);
+    p.innerHTML=`${body}<span class="src">${src}</span>`;
+  });
+  $('#footerCredit').textContent=L.footerCredit;
+  $('#footerAgain').textContent=L.footerAgain;
+  const wa=$('#waShareBtn'),waLbl=$('#waShareLabel');
+  if(wa){
+    wa.href=`https://api.whatsapp.com/send?text=${encodeURIComponent(L.waText)}`;
+    wa.setAttribute('aria-label',L.waLabel);
+  }
+  if(waLbl)waLbl.textContent=L.waLabel;
+  seas.forEach(s=>{s.says=$$('.say .s',s.el);s.lit=-1;});
+  updateAudioLabels();
+  const refreshGL=()=>{measure();buildWords(true);rebuildPoolWord();};
+  if(lang==='ur'&&document.fonts?.load){
+    document.fonts.load('700 100px "Noto Naskh Arabic"').catch(()=>{}).then(refreshGL);
+  }else{
+    refreshGL();
+  }
+}
+langBtn.addEventListener('click',()=>{
+  const next=LANG_ORDER[(LANG_ORDER.indexOf(curLang)+1)%LANG_ORDER.length];
+  setLanguage(next,true);
+});
+
+setMode('follow');
+setLanguage(curLang,false);
+let prev=0;
+function loop(now){
+  const dt=Math.min((now-prev)/1000||0,.06);prev=now;
+  seaFrame(dt);silkFrame(dt);orderFrame();poolFrame(dt);
+  requestAnimationFrame(loop);
+}
+const fonts=Promise.all([
+  '900 expanded 100px Archivo',
+  '900 extra-condensed 100px Archivo',
+  '700 100px "Noto Naskh Arabic"'
+].map(f=>document.fonts.load(f,'LOVE محبت'))).catch(()=>{});
+Promise.race([fonts,new Promise(r=>setTimeout(r,2500))]).then(()=>{resize();buildWords(true);rebuildPoolWord();requestAnimationFrame(loop)});
+</script>
+</body>
+</html>
