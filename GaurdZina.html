@@ -1,0 +1,1290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guard | Quran 23:5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Anybody:wdth,wght@50..150,100..900&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#06141a; --text:#eef4ef; --soft:#bfd0cd;
+  --amber:#ffb962; --jade:#86e8c3; --coral:#ff7059; --stone:#ecd9b8;
+  --show:"Anybody",system-ui,sans-serif; --read:"Hanken Grotesk",system-ui,sans-serif;
+  --pad:clamp(1.25rem,5vw,5.5rem);
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--ink);color:var(--text);-webkit-text-size-adjust:100%}
+body{font:400 clamp(1.08rem,.95rem + .45vw,1.35rem)/1.5 var(--read);overflow-x:clip}
+#gl,.scrim{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#gl{background:radial-gradient(60% 60% at 68% 55%,#7a4c22,#0b2430 55%,#040d12)}
+#scrimSide{background:linear-gradient(90deg,rgba(3,12,17,.9),rgba(3,12,17,.62) 32%,transparent 62%)}
+#scrimBase{background:linear-gradient(0deg,rgba(3,20,19,.94),rgba(3,20,19,.66) 30%,transparent 62%)}
+main{position:relative;z-index:2}
+section{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;padding:clamp(1.25rem,4vh,3rem) var(--pad);overflow:hidden}
+
+/* text beats */
+.beat{grid-area:1/1;align-self:center;max-width:min(39rem,46vw);visibility:hidden;transition:visibility 0s .5s}
+.beat.in{visibility:visible;transition-delay:0s}
+.beat.base{align-self:end;justify-self:center;text-align:center;max-width:62rem;padding-bottom:3vh}
+.beat p+p{margin-top:1rem}
+h1,h2{font-family:var(--show);font-weight:760;font-variation-settings:"wdth" 100;line-height:1;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(2.2rem,4.6vw,4.7rem);margin-bottom:1.4rem}
+.ref{color:var(--amber);font-weight:600;white-space:nowrap}
+.soft{color:var(--soft)}
+
+/* kinetic words */
+.w{display:inline-block;opacity:0;transform:translateY(.7em) rotate(4deg);
+  transition:opacity .35s,transform .5s cubic-bezier(.5,0,.9,.4),font-variation-settings .5s}
+h1 .w,h2 .w{font-variation-settings:"wdth" 50}
+.in .w{opacity:1;transform:none;
+  transition:opacity .5s,transform .95s cubic-bezier(.16,1.2,.3,1),font-variation-settings 1.1s cubic-bezier(.16,1,.3,1);
+  transition-delay:calc(var(--i)*38ms + .12s)}
+.in h2 .w,.in h1 .w{font-variation-settings:"wdth" 100}
+
+/* verse */
+#verse{height:190vh}
+.arabic{font:400 clamp(1.7rem,3vw,3.1rem)/2 "Amiri Quran","Amiri","Traditional Arabic",serif;color:var(--amber);direction:rtl;text-align:left;margin-bottom:.4rem}
+#verse .beat{max-width:none}
+#verse h1{font-size:clamp(1.8rem,3.7vw,4rem)}
+.elastic{display:flex;width:max-content;font-size:min(13.2vw,36vh);line-height:.9;font-weight:860;margin:.02em 0 .1em -.04em;cursor:default}
+.elastic span{display:block;opacity:0;transform:translateY(-120%);transition:transform 1s cubic-bezier(.3,1.35,.45,1),opacity .3s;transition-delay:calc(var(--i)*95ms + .35s)}
+.in .elastic span{opacity:1;transform:none}
+#verse .ref{display:block;margin-top:1.3rem}
+.hint{margin-top:.35rem;color:var(--soft);font-size:1rem}
+
+/* gap */
+#gap{height:360vh}
+.gapword{display:inline-flex;font-family:var(--show);font-weight:860;font-size:min(15vw,34vh);line-height:.95;color:var(--amber);margin:.05em 0 .12em;--g:0}
+.gapword b{font-weight:inherit;display:block}
+.gapword b:first-child{transform:translateX(calc(var(--g)*-.06em))}
+.gapword b:nth-child(2){margin-left:calc(var(--g)*.62em);position:relative}
+.gapword b:nth-child(2)::before{content:"";position:absolute;right:calc(100% + var(--g)*.27em);top:-30%;width:calc(var(--g)*.07em);height:165%;background:linear-gradient(transparent,#ffe3b0 25% 75%,transparent);box-shadow:0 0 50px 12px rgba(255,175,80,.55)}
+
+/* flame */
+#flame{height:240vh}
+.hold{appearance:none;border:0;margin-top:1.8rem;width:9.2rem;height:10.4rem;padding:3rem 1rem 1rem;color:#05201a;font:600 1.12rem/1.2 var(--read);
+  background:linear-gradient(170deg,#c5ffe7,var(--jade) 55%,#4eb892);clip-path:path("M0 166V74C0 38 36 12 73.6 0C111 12 147 38 147 74V166Z");cursor:pointer;
+  touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .35s cubic-bezier(.2,1.4,.4,1),filter .3s}
+.hold:hover{filter:brightness(1.08)}
+.hold.on{transform:scale(.93);filter:brightness(1.18)}
+.hold:focus-visible{outline:0;filter:brightness(1.25) saturate(1.3);transform:scale(1.05)}
+#windState{margin-top:1rem;min-height:3em;color:var(--jade);font-weight:500}
+
+/* city */
+#walls{min-height:100vh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:2vw;padding:8vh var(--pad);
+  background:radial-gradient(70% 70% at 68% 52%,#2c1a34,#170f20 60%,#0c0a14);z-index:3}
+#walls .copy p+p{margin-top:1rem}
+#city{width:100%;height:min(86vh,56vw);display:block;cursor:pointer;touch-action:manipulation}
+.gates{display:grid;gap:.6rem;margin:1.6rem 0 1.1rem;max-width:25rem}
+.gates button{display:grid;grid-template-columns:4.2rem 1fr;align-items:center;gap:1rem;min-height:3.1rem;padding:.4rem 1rem;border:0;border-radius:.5rem;background:rgba(255,255,255,.07);color:var(--text);font:500 1.08rem/1.2 var(--read);text-align:left;cursor:pointer;transition:background .3s,color .3s}
+.gates button:hover{background:rgba(255,255,255,.13)}
+.gates button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.gates i{position:relative;height:.8rem}
+.gates i::before,.gates i::after{content:"";position:absolute;top:0;height:100%;width:32%;background:var(--coral);border-radius:2px;transition:width .55s cubic-bezier(.3,1.4,.4,1),background .4s}
+.gates i::before{left:0}.gates i::after{right:0}
+.gates [aria-pressed=true]{background:rgba(134,232,195,.16)}
+.gates [aria-pressed=true] i::before,.gates [aria-pressed=true] i::after{width:50.5%;background:var(--jade)}
+#cityState{font-weight:600;color:var(--jade);min-height:1.5em}
+
+/* door */
+#door{height:400vh}
+.doorword{display:inline-flex;perspective:7em;font-family:var(--show);font-weight:860;font-size:min(13vw,32vh);line-height:1.05;--o:0;position:relative;margin:.04em 0}
+.doorword::before{content:"";position:absolute;inset:-6% 22%;background:radial-gradient(closest-side,#fff0cf,#ffb75a 45%,transparent);opacity:calc(var(--o)*.95);transform:scaleX(calc(.1 + var(--o)*1.25))}
+.doorword b{position:relative;font-weight:inherit;display:block}
+.doorword b:first-child{transform-origin:0 50%;transform:rotateY(calc(var(--o)*58deg))}
+.doorword b:last-child{transform-origin:100% 50%;transform:rotateY(calc(var(--o)*-58deg))}
+
+/* rebuild */
+#rebuild{height:300vh}
+.stones{display:flex;justify-content:center;font-family:var(--show);font-weight:880;font-size:min(17.5vw,38vh);line-height:1;color:var(--stone);cursor:grab;user-select:none;-webkit-user-select:none}
+.stones b{display:block;font-weight:inherit;will-change:transform;text-shadow:.008em .008em 0 #c9ab7d,.016em .018em 0 #b08f62,.024em .028em 0 #8d6e49,.032em .038em 0 #6a5036,.06em .09em .12em rgba(0,0,0,.6)}
+#rebuild .beat{max-width:none;width:100%}
+#rebuild h2{margin-bottom:.2rem}
+#rebuild p{max-width:38rem;margin-inline:auto}
+
+/* passage */
+#passage{height:760vh}
+#passage .stage{perspective:900px;place-items:center;text-align:center}
+.line{grid-area:1/1;font:780 clamp(2rem,6vw,6rem)/1 var(--show);max-width:15ch;opacity:0;will-change:transform,opacity;text-wrap:balance}
+.line.key{color:var(--amber)}
+.cap{grid-area:1/1;align-self:end;max-width:36rem;padding-bottom:2vh}
+
+/* garden */
+#garden{height:420vh}
+#garden h2{font-size:clamp(2.4rem,7vw,7rem);margin-bottom:1rem}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@media (max-width:820px),(max-aspect-ratio:1/1){
+  #scrimSide{background:linear-gradient(0deg,rgba(3,12,17,.95),rgba(3,12,17,.8) 38%,transparent 68%)}
+  .beat,.beat.base{align-self:end;max-width:none;padding-bottom:4vh}
+  .elastic{font-size:min(26vw,24vh)}
+  .gapword{font-size:min(30vw,22vh)}
+  .doorword{font-size:min(28vw,20vh)}
+  #walls{grid-template-columns:1fr;padding-block:5vh 9vh}
+  #city{grid-row:1;height:92vw;max-height:60vh}
+  .gates{max-width:none}
+  .hold{margin-top:1.1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .w,.in .w,.elastic span,.gates i::before,.gates i::after{transition-duration:.01s;transition-delay:0s;transform:none}
+}
+
+/* NurulQuran navigation, language switch, audio rings, WhatsApp share & footer */
+.nq-portal-back{position:fixed;top:1rem;left:var(--pad);z-index:10;display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .86rem;border-radius:999px;background:rgba(6,20,26,.62);border:1px solid rgba(238,244,239,.2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--text);text-decoration:none;font:500 .82rem/1 var(--read);letter-spacing:.02em;transition:background .2s,border-color .2s,transform .2s}
+.nq-portal-back:hover{background:rgba(6,20,26,.82);border-color:rgba(255,185,98,.5);transform:translateY(-1px)}
+.nq-lang-switch{position:fixed;top:1rem;right:var(--pad);z-index:10;display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:rgba(6,20,26,.62);border:1px solid rgba(238,244,239,.2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.nq-lang-btn{font:500 .78rem/1 var(--read);letter-spacing:.02em;color:var(--text);background:transparent;border:0;border-radius:999px;padding:.36rem .72rem;cursor:pointer;opacity:.82;transition:background .22s,color .22s,opacity .22s;-webkit-tap-highlight-color:transparent}
+.nq-lang-btn:hover{opacity:1}
+.nq-lang-btn.is-active{background:var(--amber);color:#06141a;font-weight:640;opacity:1}
+
+.nq-ayah-meta{display:inline-flex;align-items:center;gap:.38em;white-space:nowrap;vertical-align:middle;margin-left:.25em}
+.nq-ayah-meta.block-ref{margin-left:0;margin-top:1.3rem}
+.nq-ayah-meta .ref{margin-top:0;display:inline}
+.btn-audio-ring{position:relative;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;min-width:28px;min-height:28px;border-radius:50%;border:none;background:rgba(6,20,26,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);cursor:pointer;padding:0;flex-shrink:0;vertical-align:middle;transition:transform .2s ease,background .2s ease;-webkit-tap-highlight-color:transparent}
+.btn-audio-ring:hover{transform:scale(1.1);background:rgba(6,20,26,.78)}
+.btn-audio-ring:active{transform:scale(.94)}
+.btn-audio-ring:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.audio-ring-svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none}
+.audio-ring-bg{fill:none;stroke:rgba(238,244,239,.28);stroke-width:3}
+.audio-ring-fill{fill:none;stroke:#e53935;stroke-width:3;stroke-linecap:round;stroke-dasharray:113.097;stroke-dashoffset:113.097;transition:stroke-dashoffset .15s linear,stroke .25s ease}
+.btn-audio-ring.is-playing .audio-ring-fill{stroke:#43a047}
+.audio-ring-icon{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;color:#e53935;transition:color .25s ease}
+.btn-audio-ring.is-playing .audio-ring-icon{color:#43a047}
+.audio-ring-icon .icon-play{display:block;margin-left:1px}
+.audio-ring-icon .icon-pause{display:none}
+.btn-audio-ring.is-playing .audio-ring-icon .icon-play{display:none}
+.btn-audio-ring.is-playing .audio-ring-icon .icon-pause{display:block}
+
+/* WhatsApp Share Button */
+.whatsapp-share-btn{display:inline-flex;align-items:center;justify-content:center;gap:.75rem;padding:.95rem 2rem;border-radius:999px;background:#25D366;color:#052e16;font:700 clamp(1rem,.95rem + .3vw,1.15rem)/1.2 var(--read);letter-spacing:.02em;text-decoration:none;box-shadow:0 12px 32px rgba(37,211,102,.32);transition:transform .25s ease,background .25s ease,box-shadow .25s ease;cursor:pointer;border:none;margin-top:1.6rem}
+.whatsapp-share-btn:hover{background:#2fe671;transform:translateY(-3px) scale(1.03);box-shadow:0 16px 40px rgba(37,211,102,.45)}
+.whatsapp-share-btn:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.whatsapp-share-btn svg{width:24px;height:24px;fill:currentColor;flex-shrink:0}
+
+/* Close Footer */
+#garden .beat.base{padding-bottom:calc(3vh + 4.4rem)}
+.nq-close-footer{grid-area:1/1;align-self:end;justify-self:center;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.45rem 1.2rem;padding:0 var(--pad) 1.4rem;text-align:center;color:var(--soft);font-size:.82rem;opacity:.85;z-index:4;pointer-events:auto}
+.nq-close-footer small{font-size:inherit}
+.nq-version-tag{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.74rem;letter-spacing:.06em;opacity:.72}
+
+@media (max-width:820px),(max-aspect-ratio:1/1){
+  .nq-portal-back{top:.75rem;padding:.32rem .72rem;font-size:.76rem}
+  .nq-lang-switch{top:.75rem;padding:2px}
+  .nq-lang-btn{font-size:.73rem;padding:.31rem .6rem}
+  #garden .beat.base{padding-bottom:calc(4vh + 5rem)}
+  .nq-close-footer{padding-bottom:1.1rem;font-size:.76rem}
+}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="scrim" id="scrimSide"></div>
+<div class="scrim" id="scrimBase"></div>
+
+<a class="nq-portal-back" href="index.html" id="backLink" aria-label="Return to NurulQuran">← NurulQuran</a>
+<div class="nq-lang-switch" role="group" aria-label="Language / Språk">
+  <button type="button" class="nq-lang-btn is-active" data-lang="en" aria-pressed="true">English</button>
+  <button type="button" class="nq-lang-btn" data-lang="no" aria-pressed="false">Norsk</button>
+</div>
+
+<main>
+  <section id="verse">
+    <div class="stage">
+      <div class="beat" data-a="0" data-b=".8">
+        <p class="arabic" lang="ar">وَٱلَّذِينَ هُمْ لِفُرُوجِهِمْ حَٰفِظُونَ</p>
+        <h1>
+          <span class="sr" data-i18n="verseSr">And they who guard their private parts</span>
+          <span aria-hidden="true">
+            <span data-split data-i18n="versePre">And they who</span>
+            <span class="elastic" id="elastic">guard</span>
+            <span data-split data-i18n="versePost">their private parts</span>
+          </span>
+        </h1>
+        <span class="nq-ayah-meta block-ref"><span class="ref" data-i18n="verseRef">Quran 23:5</span><button type="button" class="btn-audio-ring nq-play-btn" data-ayahs="23:5" data-ref="23:5" aria-label="Listen to Quran 23:5 · Qari Nasser Al-Qatami" title="23:5 · Qari Nasser Al-Qatami" aria-pressed="false"><svg class="audio-ring-svg" viewBox="0 0 46 46" aria-hidden="true"><circle class="audio-ring-bg" cx="23" cy="23" r="18"/><circle class="audio-ring-fill" cx="23" cy="23" r="18"/></svg><span class="audio-ring-icon" aria-hidden="true"><svg class="icon-play" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"/></svg><svg class="icon-pause" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><rect x="5" y="4" width="4" height="16" rx="1"/><rect x="15" y="4" width="4" height="16" rx="1"/></svg></span></button></span>
+        <p class="hint" data-i18n="verseHint">Move to light the wall. Scroll to go in.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gap">
+    <div class="stage">
+      <div class="beat" data-a="0" data-b=".36">
+        <p data-split data-i18n="gap1Pre">The Arabic word for private parts comes from a word for</p>
+        <div class="gapword" id="gapword" aria-label="gap"><b>g</b><b>a</b><b>p</b></div>
+        <p data-split data-i18n="gap1Post">An opening in a wall.</p>
+      </div>
+      <div class="beat" data-a=".38" data-b=".66">
+        <h2 data-split data-i18n="gap2H">The sky has none.</h2>
+        <p><span data-split data-i18n="gap2P">Quran 50:6 uses the same word. Look up, it says. Allah built the sky without a gap.</span> <span class="nq-ayah-meta"><span class="ref">50:6</span><button type="button" class="btn-audio-ring nq-play-btn" data-ayahs="50:6" data-ref="50:6" aria-label="Listen to Quran 50:6 · Qari Nasser Al-Qatami" title="50:6 · Qari Nasser Al-Qatami" aria-pressed="false"><svg class="audio-ring-svg" viewBox="0 0 46 46" aria-hidden="true"><circle class="audio-ring-bg" cx="23" cy="23" r="18"/><circle class="audio-ring-fill" cx="23" cy="23" r="18"/></svg><span class="audio-ring-icon" aria-hidden="true"><svg class="icon-play" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"/></svg><svg class="icon-pause" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><rect x="5" y="4" width="4" height="16" rx="1"/><rect x="15" y="4" width="4" height="16" rx="1"/></svg></span></button></span></p>
+      </div>
+      <div class="beat" data-a=".68" data-b="1.1">
+        <h2 data-split data-i18n="gap3H">A wall is lost at its gap.</h2>
+        <p data-split data-i18n="gap3P">So that is where the guard stands.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="flame">
+    <div class="stage">
+      <div class="beat" data-a="0" data-b="1.1">
+        <h2 data-split data-i18n="flameH">It calls them guards.</h2>
+        <p data-split data-i18n="flameP">Not people who guarded once. People who keep guarding.</p>
+        <button class="hold" id="hold" type="button" data-i18n="holdBtn">Hold to guard</button>
+        <p id="windState" aria-live="polite">The wind is up.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="walls">
+    <div class="copy">
+      <h2 data-i18n="wallsH">Guard early.</h2>
+      <p><span data-i18n="wallsP1">Quran 24:30 names the eyes first, then the private parts.</span> <span class="nq-ayah-meta"><span class="ref">24:30</span><button type="button" class="btn-audio-ring nq-play-btn" data-ayahs="24:30" data-ref="24:30" aria-label="Listen to Quran 24:30 · Qari Nasser Al-Qatami" title="24:30 · Qari Nasser Al-Qatami" aria-pressed="false"><svg class="audio-ring-svg" viewBox="0 0 46 46" aria-hidden="true"><circle class="audio-ring-bg" cx="23" cy="23" r="18"/><circle class="audio-ring-fill" cx="23" cy="23" r="18"/></svg><span class="audio-ring-icon" aria-hidden="true"><svg class="icon-play" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"/></svg><svg class="icon-pause" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><rect x="5" y="4" width="4" height="16" rx="1"/><rect x="15" y="4" width="4" height="16" rx="1"/></svg></span></button></span></p>
+      <p><span data-i18n="wallsP2">Quran 17:32 says not to go near sex outside marriage. Distance is the first wall.</span> <span class="nq-ayah-meta"><span class="ref">17:32</span><button type="button" class="btn-audio-ring nq-play-btn" data-ayahs="17:32" data-ref="17:32" aria-label="Listen to Quran 17:32 · Qari Nasser Al-Qatami" title="17:32 · Qari Nasser Al-Qatami" aria-pressed="false"><svg class="audio-ring-svg" viewBox="0 0 46 46" aria-hidden="true"><circle class="audio-ring-bg" cx="23" cy="23" r="18"/><circle class="audio-ring-fill" cx="23" cy="23" r="18"/></svg><span class="audio-ring-icon" aria-hidden="true"><svg class="icon-play" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"/></svg><svg class="icon-pause" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><rect x="5" y="4" width="4" height="16" rx="1"/><rect x="15" y="4" width="4" height="16" rx="1"/></svg></span></button></span></p>
+      <div class="gates" id="gates" role="group" aria-label="Close each gap">
+        <button type="button" aria-pressed="false"><i></i><span data-i18n="gate0">What you watch</span></button>
+        <button type="button" aria-pressed="false"><i></i><span data-i18n="gate1">What you replay</span></button>
+        <button type="button" aria-pressed="false"><i></i><span data-i18n="gate2">Who you message</span></button>
+        <button type="button" aria-pressed="false"><i></i><span data-i18n="gate3">Where you are alone</span></button>
+      </div>
+      <p id="cityState" aria-live="polite">Close each gap.</p>
+    </div>
+    <canvas id="city" role="img" aria-label="Four ring walls around a lit garden. Embers enter through open gaps."></canvas>
+  </section>
+
+  <section id="door">
+    <div class="stage">
+      <div class="beat" data-a="0" data-b=".3">
+        <h2 data-split data-i18n="door1H">Desire is not the enemy.</h2>
+        <p data-split data-i18n="door1P">Allah made it. He also gave it a place.</p>
+      </div>
+      <div class="beat" data-a=".32" data-b=".7">
+        <p data-split data-i18n="door2Pre">This wall has a</p>
+        <div class="doorword" id="doorword" aria-label="door"><b>do</b><b>or</b></div>
+        <p><span data-split data-i18n="door2P">It is marriage. “Except with their spouses…” says the next verse. There, “they are not to be blamed.”</span> <span class="nq-ayah-meta"><span class="ref">23:6</span><button type="button" class="btn-audio-ring nq-play-btn" data-ayahs="23:6" data-ref="23:6" aria-label="Listen to Quran 23:6 · Qari Nasser Al-Qatami" title="23:6 · Qari Nasser Al-Qatami" aria-pressed="false"><svg class="audio-ring-svg" viewBox="0 0 46 46" aria-hidden="true"><circle class="audio-ring-bg" cx="23" cy="23" r="18"/><circle class="audio-ring-fill" cx="23" cy="23" r="18"/></svg><span class="audio-ring-icon" aria-hidden="true"><svg class="icon-play" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"/></svg><svg class="icon-pause" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><rect x="5" y="4" width="4" height="16" rx="1"/><rect x="15" y="4" width="4" height="16" rx="1"/></svg></span></button></span></p>
+      </div>
+      <div class="beat" data-a=".72" data-b="1.1">
+        <h2 data-split data-i18n="door3H">Go in by the door.</h2>
+        <p><span data-split data-i18n="door3P">Quran 23:7 says whoever looks beyond it has crossed the line.</span> <span class="nq-ayah-meta"><span class="ref">23:7</span><button type="button" class="btn-audio-ring nq-play-btn" data-ayahs="23:7" data-ref="23:7" aria-label="Listen to Quran 23:7 · Qari Nasser Al-Qatami" title="23:7 · Qari Nasser Al-Qatami" aria-pressed="false"><svg class="audio-ring-svg" viewBox="0 0 46 46" aria-hidden="true"><circle class="audio-ring-bg" cx="23" cy="23" r="18"/><circle class="audio-ring-fill" cx="23" cy="23" r="18"/></svg><span class="audio-ring-icon" aria-hidden="true"><svg class="icon-play" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"/></svg><svg class="icon-pause" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><rect x="5" y="4" width="4" height="16" rx="1"/><rect x="15" y="4" width="4" height="16" rx="1"/></svg></span></button></span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="rebuild">
+    <div class="stage">
+      <div class="beat base" data-a="0" data-b="1.1">
+        <h2 data-split data-i18n="rebuildH">Did your wall fall?</h2>
+        <div class="stones" id="stones" aria-label="Rebuild"></div>
+        <p><span data-split data-i18n="rebuildP">“Do not lose hope in the mercy of Allah. Allah forgives all sins.”</span> <span class="nq-ayah-meta"><span class="ref" data-i18n="rebuildRef">Quran 39:53</span><button type="button" class="btn-audio-ring nq-play-btn" data-ayahs="39:53" data-ref="39:53" aria-label="Listen to Quran 39:53 · Qari Nasser Al-Qatami" title="39:53 · Qari Nasser Al-Qatami" aria-pressed="false"><svg class="audio-ring-svg" viewBox="0 0 46 46" aria-hidden="true"><circle class="audio-ring-bg" cx="23" cy="23" r="18"/><circle class="audio-ring-fill" cx="23" cy="23" r="18"/></svg><span class="audio-ring-icon" aria-hidden="true"><svg class="icon-play" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"/></svg><svg class="icon-pause" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><rect x="5" y="4" width="4" height="16" rx="1"/><rect x="15" y="4" width="4" height="16" rx="1"/></svg></span></button></span></p>
+        <p class="hint" data-i18n="rebuildHint">Push the letters. They stand again.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="passage">
+    <div class="stage">
+      <p class="line" data-i18n="line0">These people succeed.</p>
+      <p class="line" data-i18n="line1">They are humble in prayer.</p>
+      <p class="line" data-i18n="line2">They turn from idle talk.</p>
+      <p class="line" data-i18n="line3">They give what is due.</p>
+      <p class="line key" data-i18n="line4">They guard their private parts.</p>
+      <p class="line" data-i18n="line5">They keep trusts and promises.</p>
+      <p class="line" data-i18n="line6">They keep up their prayers.</p>
+      <p class="cap soft"><span data-i18n="passageCap">Quran 23:1–9. Prayer opens the list and closes it.</span> <span class="nq-ayah-meta"><span class="ref">23:1–9</span><button type="button" class="btn-audio-ring nq-play-btn" data-ayahs="23:1,23:2,23:3,23:4,23:5,23:6,23:7,23:8,23:9" data-ref="23:1–9" aria-label="Listen to Quran 23:1–9 · Qari Nasser Al-Qatami" title="23:1–9 · Qari Nasser Al-Qatami" aria-pressed="false"><svg class="audio-ring-svg" viewBox="0 0 46 46" aria-hidden="true"><circle class="audio-ring-bg" cx="23" cy="23" r="18"/><circle class="audio-ring-fill" cx="23" cy="23" r="18"/></svg><span class="audio-ring-icon" aria-hidden="true"><svg class="icon-play" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"/></svg><svg class="icon-pause" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><rect x="5" y="4" width="4" height="16" rx="1"/><rect x="15" y="4" width="4" height="16" rx="1"/></svg></span></button></span></p>
+    </div>
+  </section>
+
+  <section id="garden">
+    <div class="stage">
+      <div class="beat base" data-a=".56" data-b="1.1">
+        <h2 data-split data-i18n="gardenH">Guard the gate. Inherit the garden.</h2>
+        <p><span data-split data-i18n="gardenP">Quran 23:10–11 promises them the highest garden, for ever.</span> <span class="nq-ayah-meta"><span class="ref">23:10–11</span><button type="button" class="btn-audio-ring nq-play-btn" data-ayahs="23:10,23:11" data-ref="23:10–11" aria-label="Listen to Quran 23:10–11 · Qari Nasser Al-Qatami" title="23:10–11 · Qari Nasser Al-Qatami" aria-pressed="false"><svg class="audio-ring-svg" viewBox="0 0 46 46" aria-hidden="true"><circle class="audio-ring-bg" cx="23" cy="23" r="18"/><circle class="audio-ring-fill" cx="23" cy="23" r="18"/></svg><span class="audio-ring-icon" aria-hidden="true"><svg class="icon-play" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"/></svg><svg class="icon-pause" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><rect x="5" y="4" width="4" height="16" rx="1"/><rect x="15" y="4" width="4" height="16" rx="1"/></svg></span></button></span></p>
+        <a class="whatsapp-share-btn" id="waShareBtn" href="https://api.whatsapp.com/send?text=%E2%80%9CAnd%20they%20who%20guard%20their%20private%20parts.%E2%80%9D%20(Qur%27an%2023%3A5)%0Ahttps%3A%2F%2Fsigns.nurulquran.com%2FGaurdZina.html" target="_blank" rel="noopener" aria-label="Share on WhatsApp">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          <span id="waShareLabel">Share on WhatsApp</span>
+        </a>
+      </div>
+      <footer class="nq-close-footer">
+        <small data-i18n="closeSmall">Verses are given by meaning, in plain English.</small>
+        <span class="nq-version-tag">v1.0.92 (updated 2026-12-30 22:02)</span>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<script id="common" type="x-shader">
+precision highp float;
+uniform vec2 uRes,uShift;
+uniform float uTime;
+float h21(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(h21(i),h21(i+vec2(1.,0.)),f.x),mix(h21(i+vec2(0.,1.)),h21(i+vec2(1.,1.)),f.x),f.y);}
+float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*ns(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}
+float arch(vec2 p,float w,float h){p.x=abs(p.x);float c=w*.55;return p.y<h?p.x-w:length(vec2(p.x+c,p.y-h))-(w+c);}
+vec3 film(vec3 c){c=max(c,0.);c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);return pow(clamp(c,0.,1.),vec3(.4545));}
+</script>
+
+<script id="gateFrag" type="x-shader">
+uniform float uDoor,uDawn,uExp,uFov;
+uniform vec3 uCam,uLook,uLamp;
+const float W=1.3;
+const float H=2.5;
+const vec3 SUN=vec3(0.,3.1,9.);
+float gC,gS;
+
+vec3 leaf(vec3 p){vec2 q=vec2(abs(p.x)-W,p.z-.1);return vec3(gC*q.x-gS*q.y+W,p.y,gS*q.x+gC*q.y);}
+float star(vec2 u){u=abs(fract(u)-.5);return min(max(u.x,u.y),(u.x+u.y)*.7071)-.354;}
+float lattice(vec2 p){
+  float d=star(p/.52);
+  float bar=max(1.-smoothstep(.03,.055,abs(d)),1.-smoothstep(.02,.04,abs(d+.15)));
+  return (1.-bar)*(1.-smoothstep(-.16,-.13,arch(p,W,H)))*step(.75,p.y)*step(.09,abs(p.x));
+}
+
+vec2 map(vec3 p){
+  vec2 r=vec2(p.y,2.);
+  float wall=max(abs(p.z+.475)-.525,p.y-6.4);
+  float hole=min(arch(p.xy,W,H),min(max(arch(p.xy,W+.3,H),p.z+.45),max(arch(p.xy,W+.6,H),p.z+.75)));
+  wall=max(wall,-hole);
+  vec2 b=abs(p.xy-vec2(0.,2.6))-vec2(2.6,2.85);
+  float fr=abs(length(max(b,0.))+min(max(b.x,b.y),0.))-.13;
+  wall=min(wall,max(fr,abs(p.z+1.)-.1));
+  float mx=abs(mod(p.x,1.)-.5),mz=abs(p.z+.75)-.25;
+  wall=min(wall,max(max(mx-.34,abs(p.y-6.55)-.2),mz));
+  wall=min(wall,max(max(mx-.17,abs(p.y-6.85)-.2),mz));
+  float tr=length(vec2(abs(p.x)-7.4,p.z+.3));
+  wall=min(wall,max(tr-1.7,p.y-8.2));
+  wall=min(wall,max(tr-1.86,abs(p.y-7.6)-.22));
+  if(wall<r.x)r=vec2(wall,1.);
+
+  vec3 l=leaf(p);
+  float d=max(max(arch(l.xy,W-.015,H),abs(l.z)-.06),.012-l.x);
+  if(d<r.x)r=vec2(d,4.);
+
+  vec3 q=vec3(abs(p.x)-3.3,p.y-3.1,p.z+1.5);
+  float dia=(abs(q.x)+abs(q.z))*.7071;
+  d=max(dia-.13,abs(q.y)-.22);
+  if(d<r.x)r=vec2(d,3.);
+  d=max(dia+(q.y-.22)*.6-.18,.22-q.y)*.8;
+  d=min(d,max(dia-.16,abs(q.y+.24)-.03));
+  d=min(d,max(max(abs(q.x)-.02,abs(q.y-.54)-.02),abs(q.z-.25)-.27));
+  if(d<r.x)r=vec2(d,8.);
+
+  if(p.z>.9){
+    float zz=p.z-2.6,id=max(floor(zz/3.4),0.),z=zz-3.4*id-1.7,ax=abs(p.x);
+    float hh=h21(vec2(id,step(0.,p.x)+2.));
+    vec3 c=vec3(ax-3.6,(p.y-2.8-hh*.6)*.26,z);
+    d=(length(c)-.66-.14*ns(vec2((c.x+c.z)*8.,p.y*6.)))*.8;
+    if(d<r.x)r=vec2(d,5.);
+    c=vec3(ax-6.8,p.y-2.9-hh,z);
+    d=(length(c)-1.2-.4*ns(c.xy*3.2+c.z*2.3))*.7;
+    if(d<r.x)r=vec2(d,7.);
+    d=max(length(c.xz)-.12,p.y-2.6);
+    if(d<r.x)r=vec2(d,8.);
+    d=length(max(abs(vec2(ax-2.05,p.y-.18))-vec2(.2,.26),0.))-.05-.07*ns(vec2(p.z*7.,p.y*7.+ax*5.));
+    d=max(d,1.6-p.z)*.8;
+    if(d<r.x)r=vec2(d,6.);
+    d=max(max(abs(p.z-34.)-.4,p.y-5.4),ax-3.4);
+    d=max(d,-arch(p.xy,1.6,2.3));
+    if(d<r.x)r=vec2(d,1.);
+  }else r.x=min(r.x,1.5-p.z);
+  return r;
+}
+
+vec2 march(vec3 ro,vec3 rd,float tm,int n){
+  float t=.02,m=0.;
+  for(int i=0;i<110;i++){
+    if(i>=n)break;
+    vec2 h=map(ro+rd*t);m=h.y;
+    if(h.x<.0011*t+.0006)break;
+    t+=h.x*.92;
+    if(t>tm)break;
+  }
+  if(t>tm)m=0.;
+  return vec2(t,m);
+}
+vec3 nor(vec3 p,float t){
+  float e=.0012+.0006*t;vec2 k=vec2(1.,-1.);
+  return normalize(k.xyy*map(p+k.xyy*e).x+k.yyx*map(p+k.yyx*e).x+k.yxy*map(p+k.yxy*e).x+k.xxx*map(p+k.xxx*e).x);
+}
+float shadow(vec3 ro,vec3 rd){
+  float r=1.,t=.06;
+  for(int i=0;i<18;i++){float h=map(ro+rd*t).x;r=min(r,9.*h/t);t+=clamp(h,.08,.75);if(r<.01||t>10.)break;}
+  return clamp(r,0.,1.);
+}
+float ao(vec3 p,vec3 n){
+  float o=0.,s=1.;
+  for(int i=1;i<4;i++){float h=.09*float(i);o+=(h-map(p+n*h).x)*s;s*=.6;}
+  return clamp(1.-2.2*o,0.,1.);
+}
+float blocks(vec2 u,out vec2 id){
+  float r=floor(u.y/.5);u.x+=mod(r,2.)*.45+h21(vec2(r,3.))*.2;
+  id=vec2(floor(u.x/.9),r);
+  vec2 f=vec2(mod(u.x,.9),mod(u.y,.5));vec2 e=min(f,vec2(.9,.5)-f);
+  return smoothstep(0.,.03,min(e.x,e.y));
+}
+float relief(vec2 u,float c){
+  if(c>.5)return .02*smoothstep(.02,.06,abs(star(u/.46)));
+  vec2 id;float b=blocks(u,id);
+  return b*.018+fbm(u*6.)*.022+h21(id)*.01*b;
+}
+float beam(vec3 s,float fine){
+  float k=(.1-SUN.z)/(min(s.z,0.)-SUN.z);
+  vec2 q=SUN.xy+(s.xy-SUN.xy)*k;
+  float a=1.-smoothstep(-.06,.02,arch(q,W,H));
+  float w=W*(1.-gC);
+  float o=1.-smoothstep(w-.03,w+.03,abs(q.x));
+  float lt=.16;
+  if(fine>.5)lt=lattice(q)*.5;
+  return a*mix(lt,1.,o)*exp(.065*min(s.z,0.));
+}
+vec3 sky(vec3 rd,float dn){
+  float y=max(rd.y,0.);
+  vec3 n=mix(vec3(.035,.085,.11),vec3(.004,.014,.034),pow(y,.45));
+  float cl=fbm(vec2(rd.x/(y+.18)*1.3+uTime*.012,1.6/(y+.18)));
+  n+=vec3(.03,.055,.07)*smoothstep(.45,.85,cl);
+  vec2 g=rd.xy/(abs(rd.z)+.3)*46.;vec2 id=floor(g);float h=h21(id);
+  vec2 f=fract(g)-.5-(vec2(h21(id+3.),h21(id+7.))-.5)*.6;
+  n+=step(.86,h)*(1.-smoothstep(0.,.11,length(f)))*(.4+.6*sin(uTime*1.6+h*90.))*(1.-smoothstep(.45,.7,cl))*vec3(.8,.93,1.);
+  vec3 d=mix(vec3(1.25,.82,.5),vec3(.95,.55,.46),smoothstep(0.,.22,y));
+  d=mix(d,vec3(.22,.46,.58),smoothstep(.12,.75,y));
+  d+=vec3(1.,.62,.3)*pow(max(dot(rd,normalize(vec3(.12,.12,1.))),0.),22.)*.9;
+  d=mix(d,vec3(1.2,.78,.64),smoothstep(.45,.9,cl)*.55);
+  return mix(n,d,dn);
+}
+float through(vec3 ro,vec3 rd){
+  if(ro.z>.1||rd.z<=0.)return uDawn;
+  vec3 q=ro+rd*((.1-ro.z)/rd.z);
+  return arch(q.xy,W,H)<0.?1.:uDawn;
+}
+
+vec3 shade(vec3 p,vec3 rd,float t,float m,float dn,bool hi){
+  if(m>2.5&&m<3.5){
+    vec3 q=vec3(abs(p.x)-3.3,p.y-3.1,p.z+1.5);
+    float s=star(vec2(q.x-q.z,q.y)*4.);
+    return vec3(1.,.55,.2)*mix(.5,3.6,smoothstep(.02,.06,abs(s)));
+  }
+  vec3 n=nor(p,t),al=vec3(.4),em=vec3(0.);
+  float gloss=0.;
+  bool inside=p.z>.12;
+  if(inside)dn=1.;
+  if(m<1.5){
+    bool tw=length(vec2(abs(p.x)-7.4,p.z+.3))<1.95;
+    bool f=abs(n.z)>.6;
+    vec2 u=f?p.xy:p.zy;
+    vec3 T=f?vec3(1.,0.,0.):vec3(0.,0.,1.);
+    if(tw){u=vec2(atan(p.z+.3,abs(p.x)-7.4)*1.7,p.y);T=normalize(vec3(-n.z,0.,n.x)+1e-4);}
+    float c=0.;
+    if(!inside&&f&&!tw&&abs(p.x)<2.45&&p.y<5.3&&arch(p.xy,W+.6,H)>.07)c=1.;
+    float e=.003+.0012*t,h0=relief(u,c);
+    vec2 g=vec2(relief(u+vec2(e,0.),c)-h0,relief(u+vec2(0.,e),c)-h0)/e;
+    n=normalize(n-(T*g.x+vec3(0.,1.,0.)*g.y)*1.15);
+    if(c>.5){
+      float s=star(u/.46);vec2 id=floor(u/.46);
+      vec3 tile=s<0.?mix(vec3(.03,.27,.29),vec3(.05,.40,.35),h21(id)):vec3(.50,.36,.20);
+      if(s<-.17)tile=vec3(.62,.50,.34);
+      al=mix(vec3(.60,.50,.37),tile,smoothstep(.02,.05,abs(s)))*(.75+.4*ns(u*14.));
+      gloss=.8;
+    }else{
+      vec2 id;float b=blocks(u,id);
+      al=mix(vec3(.42,.32,.23),vec3(.64,.51,.37),h21(id))*(.55+.8*fbm(u*3.))*mix(.4,1.,b);
+      al*=mix(.6,1.,smoothstep(0.,1.1,p.y+.5*ns(u*2.)));
+    }
+  }else if(m<2.5){
+    if(inside){
+      float ax=abs(p.x);
+      if(ax<1.75){vec2 id;float b=blocks(p.zx*1.2,id);al=mix(vec3(.5,.42,.34),vec3(.7,.6,.48),h21(id))*mix(.5,1.,b);}
+      else{
+        al=mix(vec3(.05,.15,.05),vec3(.16,.30,.09),fbm(p.xz*5.));
+        vec2 g=p.xz*5.;vec2 id=floor(g);float h=h21(id);
+        float fl=1.-smoothstep(.12,.2,length(fract(g)-.5-(h-.5)*.4));
+        al=mix(al,mix(vec3(.95,.35,.36),vec3(1.,.9,.7),step(.5,fract(h*7.))),fl*step(.66,h));
+      }
+    }else al=vec3(.10,.09,.08);
+  }else if(m<4.5){
+    vec3 l=leaf(p);
+    float lt=lattice(l.xy);
+    al=vec3(.26,.135,.065)*(.5+.9*ns(vec2(l.x*26.,l.y*1.6)));
+    vec2 g=vec2(l.x,l.y)/.17;
+    float stud=1.-smoothstep(.16,.26,length(fract(g)-.5));
+    if(l.y<.72){al=mix(al,vec3(.8,.52,.2),stud);gloss=stud;}
+    em=vec3(1.35,.78,.32)*lt*(.8+.5*ns(vec2(l.y*1.4-uTime*.3,l.x*2.)))*(1.-.6*uDoor);
+  }else if(m<5.5)al=mix(vec3(.025,.10,.06),vec3(.12,.27,.12),ns(vec2((p.x+p.z)*9.,p.y*8.)));
+  else if(m<6.5){
+    al=mix(vec3(.04,.14,.05),vec3(.14,.30,.10),ns(p.zy*13.));
+    float f=ns(vec2(p.z*11.,p.y*11.+p.x*6.));
+    al=mix(al,vec3(1.,.88,.78),smoothstep(.74,.82,f));
+  }else if(m<7.5)al=mix(vec3(.75,.27,.32),vec3(1.,.76,.70),ns(p.xy*7.+p.z*5.));
+  else al=vec3(.07,.055,.045);
+
+  vec3 kd=normalize(inside?vec3(.62,.5,.22):vec3(-.62,.55,-.5));
+  vec3 kc=mix(vec3(.17,.33,.45),vec3(1.9,1.25,.74),dn);
+  float df=max(dot(n,kd),0.),sh=1.;
+  if(hi&&df>.01)sh=shadow(p+n*.025,kd);
+  float oc=hi?ao(p,n):.8;
+  vec3 amb=mix(vec3(.028,.055,.08),vec3(.42,.40,.44),dn)*(.7+.3*n.y);
+  vec3 c=al*(kc*df*sh+amb*oc);
+  if(inside)c+=al*vec3(.5,.32,.14)*pow(1.-max(dot(n,-rd),0.),3.);
+  vec3 L;float d2;
+  if(!inside){
+    float fk=.86+.14*sin(uTime*9.+p.x)*sin(uTime*5.3);
+    L=vec3(p.x<0.?-3.3:3.3,3.05,-1.62)-p;d2=dot(L,L);L=normalize(L);
+    c+=al*vec3(1.,.5,.18)*2.7*fk*max(dot(n,L),0.)/(.35+d2)*oc;
+    c+=gloss*vec3(1.,.6,.25)*pow(max(dot(reflect(rd,n),L),0.),26.)/(1.+d2);
+    L=normalize(SUN-p);
+    c+=al*vec3(1.,.68,.35)*2.4*beam(p,1.)*max(dot(n,L),0.);
+  }
+  L=uLamp-p;d2=dot(L,L);L=normalize(L);
+  c+=al*vec3(.55,1.,.82)*1.7*max(dot(n,L),0.)/(.3+d2*1.1)*oc;
+  c+=gloss*vec3(.5,1.,.85)*pow(max(dot(reflect(rd,n),L),0.),30.)/(1.+d2);
+  return c+em;
+}
+vec3 haze(vec3 c,float t,float z,float dn){
+  if(z>.12)return mix(c,vec3(1.15,.80,.58),1.-exp(-max(t-3.,0.)*.026));
+  return mix(c,mix(vec3(.03,.07,.09),vec3(1.,.72,.54),uDawn),1.-exp(-t*.014));
+}
+float wave(vec2 w){
+  float d=length(w-uLamp.xz);
+  return ns(w*1.8+uTime*.35)*.5+ns(w*4.6-uTime*.5)*.2+.10*sin(d*15.-uTime*5.)*exp(-d*1.5);
+}
+
+void main(){
+  gC=cos(uDoor*1.75);gS=sin(uDoor*1.75);
+  vec2 uv=(2.*gl_FragCoord.xy-uRes)/uRes.y,sc=uv;uv-=uShift;
+  vec3 ro=uCam,f=normalize(uLook-ro),r=normalize(cross(vec3(0.,1.,0.),f)),u=cross(f,r);
+  vec3 rd=normalize(uv.x*r+uv.y*u+uFov*f);
+  float dn=through(ro,rd);
+  vec2 h=march(ro,rd,62.,110);
+  float t=h.x;vec3 col;
+  if(h.y<.5){col=sky(rd,dn);t=62.;}
+  else{
+    vec3 p=ro+rd*t;
+    bool water=h.y>1.5&&h.y<2.5&&(p.z<.05||abs(p.x)<.75);
+    if(water){
+      float e=.02+.004*t,w0=wave(p.xz),k=.055/(1.+t*.09);
+      vec3 n=normalize(vec3(-(wave(p.xz+vec2(e,0.))-w0)/e*k,1.,-(wave(p.xz+vec2(0.,e))-w0)/e*k));
+      vec3 rr=reflect(rd,n);rr.y=abs(rr.y)+.001;
+      vec3 q=p+vec3(0.,.012,0.);
+      float d2=through(q,rr);
+      vec2 g=march(q,rr,40.,54);
+      vec3 rc;
+      if(g.y<.5)rc=sky(rr,d2);
+      else{vec3 b=q+rr*g.x;rc=haze(shade(b,rr,g.x+t,g.y,d2,false),g.x,b.z,d2);}
+      float fr=mix(.16,1.,pow(1.-max(dot(n,-rd),0.),3.));
+      vec2 id;float bl=blocks(p.xz*.7,id);
+      vec3 base=mix(vec3(.05,.055,.055),vec3(.11,.10,.09),h21(id))*mix(.5,1.,bl);
+      if(p.z<.05)base*=vec3(.12,.25,.32)+vec3(1.,.66,.33)*6.*beam(p,1.);
+      else base=vec3(.05,.22,.21);
+      col=base*(1.-fr)+rc*fr;
+    }else col=shade(p,rd,t,h.y,dn,true);
+    col=haze(col,t,p.z,dn);
+  }
+
+  float vol=0.,jit=h21(gl_FragCoord.xy+fract(uTime)*61.),far=min(t,17.);
+  for(int i=0;i<14;i++){
+    vec3 s=ro+rd*far*(float(i)+jit)/14.;
+    if(s.z<.05)vol+=beam(s,0.)*(.45+.9*ns(s.xy*1.4+vec2(uTime*.12,s.z)));
+  }
+  vol*=far/14.*.055*(1.-uDawn*.8);
+  col+=vec3(1.,.66,.33)*vol;
+
+  for(int i=0;i<2;i++){
+    vec3 l=vec3(i==0?-3.3:3.3,3.1,-1.5);
+    float b=dot(l-ro,rd);
+    if(b>0.&&b<t+.4){float d=length(ro+rd*b-l);col+=vec3(1.,.48,.15)*.016/(d*d+.03);}
+  }
+  float lb=dot(uLamp-ro,rd);
+  if(lb>0.&&lb<t+.2){float d=length(ro+rd*lb-uLamp);col+=vec3(.5,1.,.8)*.0028/(d*d+.0016);}
+
+  float mt=0.;
+  for(int i=0;i<3;i++){
+    float k=float(i);
+    vec2 g=sc*(3.+k*2.2)+vec2(uTime*(.05+.03*k)+k*7.,-uTime*.07);
+    vec2 id=floor(g);float q=h21(id+k*11.);
+    vec2 o=(vec2(q,h21(id+5.))-.5)*.7;
+    mt+=(1.-smoothstep(0.,.035,length(fract(g)-.5-o)))*(.5+.5*sin(uTime*(1.+q)+q*40.))*step(.45,q);
+  }
+  col+=vec3(1.,.82,.55)*mt*(vol*1.8+uDawn*.35);
+
+  col*=uExp*(1.-.17*dot(sc*vec2(.55,.8),sc*vec2(.55,.8)));
+  col=film(col*1.25);
+  gl_FragColor=vec4(col+(jit-.5)/180.,1.);
+}
+</script>
+
+<script id="flameFrag" type="x-shader">
+uniform float uWind,uGuard,uLife,uScale;
+void main(){
+  vec2 uv=((2.*gl_FragCoord.xy-uRes)/uRes.y-uShift)*uScale;
+  vec2 p=uv+vec2(0.,.26);
+  float g=uGuard,t=uTime,b=uWind*(1.-g);
+  vec2 a=vec2(p.x,p.y+.30);
+  float gd=max(arch(a,.44,.66),-a.y);
+  float up=1.-smoothstep(g*1.55-.18,g*1.55,a.y);
+
+  vec3 c=mix(vec3(.008,.024,.034),vec3(.02,.05,.065),smoothstep(1.2,-1.,uv.y)*0.+.5-.35*uv.y);
+  c=max(c,vec3(.004,.012,.018));
+
+  vec2 w=p;
+  w.y-=g*.32*exp(-max(gd,0.)*3.)*sign(p.y-.3);
+  float dir=uWind<0.?-1.:1.;
+  float st=fbm(vec2(w.x*.9-dir*t*2.7,w.y*8.+ns(w*2.2)*1.6));
+  float s2=fbm(vec2(w.x*1.8-dir*t*4.1,w.y*17.));
+  float wind=pow(max(st-.42,0.)*2.5,2.)+.5*pow(max(s2-.5,0.)*2.6,2.);
+  wind*=mix(1.,smoothstep(0.,.06,gd),g)*(.35+.65*abs(uWind));
+  c+=vec3(.20,.46,.56)*wind;
+
+  float r=length(p-vec2(b*.14,.27));
+  c+=vec3(1.,.43,.13)*(.05/(r*r+.13)+.17*exp(-r*1.7))*uLife;
+
+  float cx=p.x/.155,top=-.055+.012*cos(p.x*30.);
+  float body=(1.-smoothstep(.96,1.,abs(cx)))*(1.-smoothstep(top-.008,top+.004,p.y));
+  float nz=sqrt(max(1.-cx*cx,0.));
+  float drip=ns(vec2(p.x*26.,p.y*3.));
+  vec3 wax=vec3(.92,.77,.60)*(.05+.42*exp((p.y+.05)*2.6)*uLife)*(.3+.7*nz)*(.86+.24*drip);
+  wax+=vec3(1.,.36,.08)*.75*exp((p.y+.05)*6.)*uLife;
+  c=mix(c,wax,body);
+
+  float y=p.y/(.66*(.5+.5*uLife)),yy=clamp(y,0.,1.);
+  float fx=p.x-b*.46*yy*yy-(fbm(vec2(p.x*2.4+3.,p.y*2.7-t*2.3))-.47)*.32*yy*(1.-.78*g);
+  float wd=.24*pow(yy+.02,.42)*pow(1.-yy,.74)+.004,d=abs(fx)/wd;
+  float in1=smoothstep(-.03,.05,y)*(1.-smoothstep(.93,1.,y));
+  float outer=(1.-smoothstep(.3,1.,d))*in1;
+  float core=(1.-smoothstep(0.,.8,d))*smoothstep(.06,.34,y)*(1.-smoothstep(.5,.98,y));
+  c+=vec3(1.5,.55,.10)*outer*(.7+.6*yy);
+  c+=vec3(1.6,1.15,.62)*core*1.5;
+  c+=vec3(.10,.28,1.)*(1.-smoothstep(.4,1.15,d))*smoothstep(-.06,.02,y)*(1.-smoothstep(.04,.24,y))*.8;
+  float wick=(1.-smoothstep(.006,.011,abs(p.x-.12*max(p.y,0.)*b)))*smoothstep(-.07,-.05,p.y)*(1.-smoothstep(.05,.07,p.y));
+  c=mix(c,vec3(.05,.02,.01),wick*.9);
+
+  for(int i=0;i<7;i++){
+    float k=float(i),q=fract(t*(.35+.05*k)+k*.37);
+    vec2 e=vec2(b*q*(.8+.2*k)+sin(k*9.+q*7.)*.06,.3+q*.7+sin(k*4.)*.1);
+    c+=vec3(1.,.4,.1)*(1.-q)*abs(b)*.00022/(dot(p-e,p-e)+.00008);
+  }
+
+  float ins=1.-smoothstep(-.004,.004,gd);
+  float rim=exp(-abs(gd)*85.)*.75+ins*exp(gd*9.)*.16;
+  float hl=ins*(exp(-pow((p.x+.31)*34.,2.))*.32+exp(-pow((p.x-.35)*60.,2.))*.18)*smoothstep(-.25,.1,p.y);
+  c+=up*(vec3(.45,.95,.80)*rim+vec3(.85,1.,.94)*hl+vec3(1.,.5,.18)*rim*.6*uLife);
+  float foot=(1.-smoothstep(.0,.012,abs(a.y)-.018))*(1.-smoothstep(.46,.475,abs(p.x)));
+  c=mix(c,vec3(.75,.46,.18)*(.35+.65*uLife*exp(-abs(p.x)*2.)),foot*up);
+
+  c=film(c*1.3);
+  gl_FragColor=vec4(c+(h21(gl_FragCoord.xy+fract(t))-.5)/160.,1.);
+}
+</script>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), mix=(a,b,t)=>a+(b-a)*t, ease=t=>t*t*(3-2*t);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let vw=innerWidth, vh=innerHeight;
+const wide=()=>vw>820&&vw>vh;
+
+/* ---------- i18n (English / Norsk) ---------- */
+const I18N = {
+  en: {
+    docTitle: "Guard | Quran 23:5",
+    backLabel: "Return to NurulQuran",
+    verseSr: "And they who guard their private parts",
+    versePre: "And they who",
+    elastic: "guard",
+    versePost: "their private parts",
+    verseRef: "Quran 23:5",
+    verseHint: "Move to light the wall. Scroll to go in.",
+    gap1Pre: "The Arabic word for private parts comes from a word for",
+    gap1Post: "An opening in a wall.",
+    gap2H: "The sky has none.",
+    gap2P: "Quran 50:6 uses the same word. Look up, it says. Allah built the sky without a gap.",
+    gap3H: "A wall is lost at its gap.",
+    gap3P: "So that is where the guard stands.",
+    flameH: "It calls them guards.",
+    flameP: "Not people who guarded once. People who keep guarding.",
+    holdBtn: "Hold to guard",
+    windUp: "The wind is up.",
+    windStand: "The flame stands up.",
+    windSteady: "Steady. Stay with it.",
+    windReturn: "Let go, and the wind returns.",
+    wallsH: "Guard early.",
+    wallsP1: "Quran 24:30 names the eyes first, then the private parts.",
+    wallsP2: "Quran 17:32 says not to go near sex outside marriage. Distance is the first wall.",
+    gatesAria: "Close each gap",
+    gate0: "What you watch",
+    gate1: "What you replay",
+    gate2: "Who you message",
+    gate3: "Where you are alone",
+    cityAria: "Four ring walls around a lit garden. Embers enter through open gaps.",
+    cityAllOpen: "Close each gap.",
+    cityOpenOne: "1 still open.",
+    cityOpenMany: n => `${n} still open.`,
+    cityClosed: "Nothing gets through.",
+    door1H: "Desire is not the enemy.",
+    door1P: "Allah made it. He also gave it a place.",
+    door2Pre: "This wall has a",
+    doorParts: ["do", "or"],
+    doorLabel: "door",
+    door2P: "It is marriage. “Except with their spouses…” says the next verse. There, “they are not to be blamed.”",
+    door3H: "Go in by the door.",
+    door3P: "Quran 23:7 says whoever looks beyond it has crossed the line.",
+    rebuildH: "Did your wall fall?",
+    stonesWord: "rebuild",
+    stonesLabel: "Rebuild",
+    rebuildP: "“Do not lose hope in the mercy of Allah. Allah forgives all sins.”",
+    rebuildRef: "Quran 39:53",
+    rebuildHint: "Push the letters. They stand again.",
+    line0: "These people succeed.",
+    line1: "They are humble in prayer.",
+    line2: "They turn from idle talk.",
+    line3: "They give what is due.",
+    line4: "They guard their private parts.",
+    line5: "They keep trusts and promises.",
+    line6: "They keep up their prayers.",
+    passageCap: "Quran 23:1–9. Prayer opens the list and closes it.",
+    gardenH: "Guard the gate. Inherit the garden.",
+    gardenP: "Quran 23:10–11 promises them the highest garden, for ever.",
+    waLabel: "Share on WhatsApp",
+    waText: "“And they who guard their private parts.” (Qur'an 23:5)\nhttps://signs.nurulquran.com/GaurdZina.html",
+    closeSmall: "Verses are given by meaning, in plain English.",
+    listenPrefix: "Listen to Quran",
+    reciter: "Qari Nasser Al-Qatami"
+  },
+  no: {
+    docTitle: "Vokt | Koranen 23:5",
+    backLabel: "Tilbake til NurulQuran",
+    verseSr: "Og de som vokter sin kyskhet",
+    versePre: "Og de som",
+    elastic: "vokter",
+    versePost: "sin kyskhet",
+    verseRef: "Koranen 23:5",
+    verseHint: "Beveg for å lyse opp muren. Rull for å gå inn.",
+    gap1Pre: "Det arabiske ordet for kyskhet kommer fra et ord for",
+    gap1Post: "En åpning i en mur.",
+    gap2H: "Himmelen har ingen.",
+    gap2P: "Koranen 50:6 bruker det samme ordet. Se opp, sier den. Allah bygde himmelen uten et eneste gap.",
+    gap3H: "En mur tapes ved sitt gap.",
+    gap3P: "Så det er der vakten står.",
+    flameH: "Den kaller dem voktere.",
+    flameP: "Ikke folk som voktet én gang. Folk som fortsetter å vokte.",
+    holdBtn: "Hold for å vokte",
+    windUp: "Vinden tar seg opp.",
+    windStand: "Flammen reiser seg.",
+    windSteady: "Stødig. Hold ut.",
+    windReturn: "Slipp taket, og vinden kommer tilbake.",
+    wallsH: "Vokt tidlig.",
+    wallsP1: "Koranen 24:30 nevner øynene først, deretter kyskheten.",
+    wallsP2: "Koranen 17:32 sier at man ikke skal nærme seg sex utenfor ekteskapet. Avstand er den første muren.",
+    gatesAria: "Lukk hvert gap",
+    gate0: "Hva du ser på",
+    gate1: "Hva du spiller av på nytt",
+    gate2: "Hvem du skriver til",
+    gate3: "Hvor du er alene",
+    cityAria: "Fire ringmurer rundt en opplyst hage. Glør kommer inn gjennom åpne gap.",
+    cityAllOpen: "Lukk hvert gap.",
+    cityOpenOne: "1 fortsatt åpen.",
+    cityOpenMany: n => `${n} fortsatt åpne.`,
+    cityClosed: "Ingenting slipper gjennom.",
+    door1H: "Begjær er ikke fienden.",
+    door1P: "Allah skapte det. Han ga det også en plass.",
+    door2Pre: "Denne muren har en",
+    doorParts: ["d", "ør"],
+    doorLabel: "dør",
+    door2P: "Det er ekteskapet. «Bortsett fra sine ektefeller …» sier neste vers. Der «kan de ikke klandres.»",
+    door3H: "Gå inn gjennom døren.",
+    door3P: "Koranen 23:7 sier at den som søker utover dette, har gått over grensen.",
+    rebuildH: "Falt muren din?",
+    stonesWord: "gjenreis",
+    stonesLabel: "Gjenreis",
+    rebuildP: "«Mist ikke håpet om Allahs barmhjertighet. Allah tilgir alle synder.»",
+    rebuildRef: "Koranen 39:53",
+    rebuildHint: "Dytt bokstavene. De reiser seg igjen.",
+    line0: "Disse lykkes.",
+    line1: "De er ydmyke i bønnen.",
+    line2: "De vender seg bort fra tomt snakk.",
+    line3: "De gir det som tilkommer.",
+    line4: "De vokter sin kyskhet.",
+    line5: "De holder betroelser og løfter.",
+    line6: "De tar vare på sine bønner.",
+    passageCap: "Koranen 23:1–9. Bønnen åpner listen og avslutter den.",
+    gardenH: "Vokt porten. Arv hagen.",
+    gardenP: "Koranen 23:10–11 lover dem den høyeste hagen, for alltid.",
+    waLabel: "Del på WhatsApp",
+    waText: "«Og de som vokter sin kyskhet.» (Koranen 23:5)\nhttps://signs.nurulquran.com/GaurdZina.html?lang=no",
+    closeSmall: "Versene er gjengitt etter betydning, på enkelt norsk.",
+    listenPrefix: "Lytt til Koranen",
+    reciter: "Qari Nasser Al-Qatami"
+  }
+};
+const LANG_KEY = 'nq-gaurdzina-lang';
+const urlLang = new URLSearchParams(location.search).get('lang');
+let curLang = (urlLang === 'no' || urlLang === 'en') ? urlLang : (localStorage.getItem(LANG_KEY) === 'no' ? 'no' : 'en');
+
+/* ---------- kinetic text setup ---------- */
+function splitWords(el){
+  const words=el.textContent.trim().split(/\s+/).filter(Boolean);
+  el.textContent='';
+  words.forEach((w,i)=>{
+    const s=document.createElement('span');
+    s.className='w'; s.style.setProperty('--i',i); s.textContent=w;
+    el.append(s,' ');
+  });
+}
+$$('[data-split]').forEach(splitWords);
+const letters=(el,tag)=>{
+  const t=el.textContent.trim(); el.textContent='';
+  return [...t].map((c,i)=>{const s=document.createElement(tag);s.textContent=c;s.style.setProperty('--i',i);el.append(s);return s;});
+};
+const elastic=$('#elastic'); let eLet=letters(elastic,'span'), eW=eLet.map(()=>100);
+
+const stonesEl=$('#stones');
+const fall=[[-.5,.62,-74],[.35,.7,48],[-.3,.66,112],[.12,.72,-38],[.45,.64,86],[-.2,.7,-104],[.4,.66,63],[-.36,.68,-82]];
+let stones=[];
+function buildStones(word){
+  stonesEl.textContent=word;
+  stones=letters(stonesEl,'b').map((el,i)=>({el,f:fall[i%fall.length],x:0,y:0,r:0,vx:0,vy:0,vr:0}));
+}
+buildStones(I18N.en.stonesWord);
+
+/* ---------- audio players (Qari Nasser Al-Qatami) ---------- */
+const CIRC=113.097;
+let activeAudio=null, activeAudioBtn=null, audioQueue=[], audioIdx=0;
+function stopAudio(resetBtn=true){
+  if(activeAudio){
+    activeAudio.pause();
+    activeAudio.ontimeupdate=null;
+    activeAudio.onended=null;
+    activeAudio.onerror=null;
+    activeAudio=null;
+  }
+  if(resetBtn&&activeAudioBtn){
+    activeAudioBtn.classList.remove('is-playing');
+    activeAudioBtn.setAttribute('aria-pressed','false');
+    const rf=activeAudioBtn.querySelector('.audio-ring-fill');
+    if(rf)rf.style.strokeDashoffset=CIRC;
+    activeAudioBtn=null;
+  }
+}
+function ayahUrl(spec){
+  const [s,a]=spec.split(':').map(n=>String(n).trim().padStart(3,'0'));
+  return `https://everyayah.com/data/Nasser_Alqatami_128kbps/${s}${a}.mp3`;
+}
+function playQueueAt(btn,idx){
+  audioIdx=idx;
+  const rf=btn.querySelector('.audio-ring-fill');
+  const total=audioQueue.length;
+  if(activeAudio){
+    activeAudio.pause();
+    activeAudio.ontimeupdate=null;
+    activeAudio.onended=null;
+    activeAudio.onerror=null;
+  }
+  const a=new Audio(ayahUrl(audioQueue[idx]));
+  a.volume=0.85;
+  activeAudio=a;
+  activeAudioBtn=btn;
+  btn.classList.add('is-playing');
+  btn.setAttribute('aria-pressed','true');
+  a.ontimeupdate=()=>{
+    if(rf&&activeAudio===a){
+      const part=a.duration?a.currentTime/a.duration:0;
+      rf.style.strokeDashoffset=CIRC*(1-(idx+part)/total);
+    }
+  };
+  a.onended=()=>{
+    if(activeAudio!==a)return;
+    if(idx+1<total)playQueueAt(btn,idx+1);
+    else stopAudio(true);
+  };
+  a.onerror=()=>{if(activeAudio===a)stopAudio(true);};
+  a.play().catch(()=>{if(activeAudio===a)stopAudio(true);});
+}
+function updateAudioLabels(){
+  const L=I18N[curLang];
+  $$('.btn-audio-ring').forEach(btn=>{
+    const ref=btn.dataset.ref||'';
+    btn.setAttribute('aria-label',`${L.listenPrefix} ${ref} · ${L.reciter}`);
+    btn.setAttribute('title',`${ref} · ${L.reciter}`);
+  });
+}
+$$('.btn-audio-ring').forEach(btn=>{
+  btn.addEventListener('click',e=>{
+    e.stopPropagation();
+    if(activeAudioBtn===btn&&activeAudio){
+      if(activeAudio.paused){
+        activeAudio.play().then(()=>{
+          btn.classList.add('is-playing');
+          btn.setAttribute('aria-pressed','true');
+        }).catch(()=>stopAudio(true));
+      }else{
+        activeAudio.pause();
+        btn.classList.remove('is-playing');
+        btn.setAttribute('aria-pressed','false');
+      }
+      return;
+    }
+    stopAudio(true);
+    const list=(btn.dataset.ayahs||'').split(',').map(s=>s.trim()).filter(Boolean);
+    if(!list.length)return;
+    audioQueue=list;
+    playQueueAt(btn,0);
+  });
+});
+
+/* ---------- sections and scroll ---------- */
+const ids=['verse','gap','flame','walls','door','rebuild','passage','garden'];
+const sec={}; ids.forEach(id=>sec[id]={el:document.getElementById(id),top:0,h:1,p:0});
+const beats=$$('.beat').map(el=>({el,s:sec[el.closest('section').id],a:+el.dataset.a,b:+el.dataset.b}));
+const lines=$$('.line');
+
+// section, progress, camera xyz, look xyz, door, dawn, exposure, side, side scrim, base scrim
+const keys=[
+ ['verse',0,   -3,1.3,-12.6,  0,3.0,0,   0,0,1.15, 1,1,0],
+ ['verse',1,   -2,1.2,-10.6,  0,2.8,0,   0,0,1.15, 1,1,0],
+ ['gap',.05,   -1.5,1.3,-9.2, 0,2.6,0,  .16,0,1.1, 1,1,0],
+ ['gap',1,      .9,1.4,-7.6,  0,2.5,0,  .36,0,1.1, 1,1,0],
+ ['door',0,    2.4,1.3,-9.8,  0,2.6,0,   0,0,1.1,  1,1,0],
+ ['door',.3,   1.4,1.3,-9.0,  0,2.6,0,  .08,0,1.1, 1,1,0],
+ ['door',.72,  0,1.5,-7.2,    0,2.5,0,   1,0,1.05, 1,1,0],
+ ['door',1,   -.4,1.5,-6.8,   0,2.5,0,   1,0,1.05, 1,1,0],
+ ['rebuild',0,-4.2,1.5,-6.0, -4.5,2.0,-1,1,0,.95,  0,0,.85],
+ ['rebuild',1,-3.0,1.7,-5.2, -3.5,2.2,-1,1,0,.95,  0,0,.85],
+ ['passage',0, 0,1.5,-12.5,   0,2.9,0,  .1,0,.42,  0,0,.4],
+ ['passage',1, 0,1.6,-6.4,    0,2.6,0,  .8,0,.42,  0,0,.4],
+ ['garden',.1, 0,1.7,-4.6,    0,2.4,3,   1,.1,1,   0,0,0],
+ ['garden',.4, 0,1.8,1.4,     0,2.3,12,  1,1,1,    0,0,.1],
+ ['garden',1,  0,2.1,8.4,     0,1.9,24,  1,1,1.05, 0,0,1]
+];
+let keyY=[];
+function measure(){
+  vw=innerWidth; vh=innerHeight;
+  ids.forEach(id=>{const s=sec[id],r=s.el.getBoundingClientRect();s.top=r.top+scrollY;s.h=r.height;});
+  keyY=keys.map(k=>sec[k[0]].top+k[1]*Math.max(sec[k[0]].h-vh,1));
+  city.size(); sizeGL();
+}
+const target=new Array(12).fill(0); let state=null;
+function sample(y){
+  let i=0; while(i<keys.length-2&&y>keyY[i+1])i++;
+  const t=ease(clamp((y-keyY[i])/Math.max(keyY[i+1]-keyY[i],1)));
+  for(let j=0;j<12;j++)target[j]=mix(keys[i][j+2],keys[i+1][j+2],t);
+}
+
+/* ---------- pointer ---------- */
+const ptr={x:.62,y:.45,cx:-999,cy:-999,seen:false};
+addEventListener('pointermove',e=>{ptr.x=e.clientX/vw;ptr.y=e.clientY/vh;ptr.cx=e.clientX;ptr.cy=e.clientY;ptr.seen=true;},{passive:true});
+addEventListener('pointerdown',e=>{ptr.x=e.clientX/vw;ptr.y=e.clientY/vh;ptr.cx=e.clientX;ptr.cy=e.clientY;ptr.seen=true;},{passive:true});
+
+/* ---------- WebGL ---------- */
+const cv=$('#gl'); let gl=null, gate=null, flame=null, scale=.62;
+function program(id){
+  const mk=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;};
+  const p=gl.createProgram();
+  gl.attachShader(p,mk(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+  gl.attachShader(p,mk(gl.FRAGMENT_SHADER,$('#common').textContent+$(id).textContent));
+  gl.bindAttribLocation(p,0,'a'); gl.linkProgram(p);
+  if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));
+  const u={},n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);
+  for(let i=0;i<n;i++){const a=gl.getActiveUniform(p,i);u[a.name]=gl.getUniformLocation(p,a.name);}
+  return {p,u};
+}
+function sizeGL(){
+  if(!gl)return;
+  const w=Math.max(2,Math.round(vw*scale)),h=Math.max(2,Math.round(vh*scale));
+  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
+}
+try{
+  gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'});
+  if(gl){
+    gate=program('#gateFrag'); flame=program('#flameFrag');
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+  }
+}catch(err){console.warn('Scene unavailable:',err);gl=null;}
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();gl=null;});
+
+const FOV=1.9, lamp=[1,2,-2];
+const norm=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l);};
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+function moveLamp(s,shift,t,dt){
+  let px=ptr.x,py=ptr.y;
+  if(!ptr.seen){px=(wide()?.68:.5)+Math.sin(t*.5)*.17;py=.42+Math.sin(t*.83)*.16;}
+  const x=(2*px-1)*vw/vh-shift[0],y=(1-2*py)-shift[1];
+  const ro=s.slice(0,3),f=norm([s[3]-ro[0],s[4]-ro[1],s[5]-ro[2]]),r=norm(cross([0,1,0],f)),u=cross(f,r);
+  const d=norm([0,1,2].map(i=>x*r[i]+y*u[i]+FOV*f[i]));
+  const z=ro[2]<-3.4?-2:ro[2]+2.6, k=clamp((z-ro[2])/Math.max(d[2],.15),.5,16);
+  const q=1-Math.exp(-dt*7);
+  for(let i=0;i<3;i++)lamp[i]=mix(lamp[i],i===1?Math.max(ro[i]+d[i]*k,.18):ro[i]+d[i]*k,q);
+}
+function drawGate(s,t,dt){
+  const sh=wide()?[s[9]*.4*vw/vh,0]:[0,s[9]*.34];
+  moveLamp(s,sh,t,dt);
+  gl.useProgram(gate.p); gl.viewport(0,0,cv.width,cv.height); const u=gate.u;
+  gl.uniform2f(u.uRes,cv.width,cv.height); gl.uniform2f(u.uShift,sh[0],sh[1]); gl.uniform1f(u.uTime,t);
+  gl.uniform3f(u.uCam,s[0],s[1],s[2]); gl.uniform3f(u.uLook,s[3],s[4],s[5]);
+  gl.uniform1f(u.uDoor,s[6]); gl.uniform1f(u.uDawn,s[7]); gl.uniform1f(u.uExp,s[8]);
+  gl.uniform1f(u.uFov,FOV); gl.uniform3f(u.uLamp,lamp[0],lamp[1],lamp[2]);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+}
+
+/* ---------- flame interaction ---------- */
+const hold=$('#hold'), windState=$('#windState');
+const fl={held:false,guard:0,life:.8,time:0,once:false,msg:''};
+const say=(el,o,m)=>{if(o.msg!==m){o.msg=m;el.textContent=m;}};
+const grip=v=>{fl.held=v;hold.classList.toggle('on',v);if(v){fl.once=true;fl.time=0;}};
+hold.addEventListener('pointerdown',e=>{hold.setPointerCapture?.(e.pointerId);grip(true);});
+['pointerup','pointercancel','lostpointercapture','blur'].forEach(n=>hold.addEventListener(n,()=>grip(false)));
+hold.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')){e.preventDefault();if(!e.repeat)grip(true);}});
+hold.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();grip(false);}});
+hold.addEventListener('contextmenu',e=>e.preventDefault());
+function drawFlame(t,dt){
+  fl.guard+=((fl.held?1:0)-fl.guard)*(1-Math.exp(-dt*(fl.held?4.2:3)));
+  if(fl.held)fl.time+=dt;
+  const wind=clamp(.62+.42*Math.sin(t*1.3)+.3*Math.sin(t*3.1+1)+.16*Math.sin(t*7.3),-.2,1.3);
+  const life=mix(clamp(1-.52*Math.abs(wind),.3,1),1.08,fl.guard);
+  fl.life+=(life-fl.life)*(1-Math.exp(-dt*5));
+  const L=I18N[curLang];
+  say(windState,fl,fl.held?(fl.time>3?L.windSteady:L.windStand):(fl.once?L.windReturn:L.windUp));
+  if(!gl)return;
+  gl.useProgram(flame.p); gl.viewport(0,0,cv.width,cv.height); const u=flame.u, w=wide();
+  gl.uniform2f(u.uRes,cv.width,cv.height); gl.uniform2f(u.uShift,w?.42*vw/vh:0,w?-.12:.42);
+  gl.uniform1f(u.uTime,t); gl.uniform1f(u.uWind,wind); gl.uniform1f(u.uGuard,fl.guard);
+  gl.uniform1f(u.uLife,fl.life); gl.uniform1f(u.uScale,w?1:1.75);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+}
+
+/* ---------- ring city ---------- */
+const city=(()=>{
+  const el=$('#city'),c=el.getContext('2d'),btn=$$('#gates button'),out=$('#cityState'),T=.56,TAU=Math.PI*2,o={msg:'Close each gap.'};
+  let w=1,h=1,S=1,cx=0,cy=0,light=.75,hover=-1,shake=0;
+  const rings=[.94,.745,.55,.36].map((r,i)=>({r,on:false,k:0,gap:[.75,2.6,5.2,1.7][i],spin:[.028,-.04,.052,-.07][i],
+    half:.12/r,n:Math.round(r*58),tone:Array.from({length:80},()=>Math.random()),flash:0}));
+  const parts=Array.from({length:calm?60:150},()=>spawn({},true));
+  function spawn(p,any){p.r=1.12+Math.random()*(any?.7:.35);p.a=Math.random()*TAU;p.v=.12+Math.random()*.13;p.out=0;p.s=.6+Math.random();p.life=0;return p;}
+  const diff=(a,b)=>{let d=(a-b)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;return d;};
+  const px=(r,a)=>cx+Math.cos(a)*r*S, py=(r,a,z=0)=>cy+Math.sin(a)*r*S*T-z*S;
+  const rgb=(r,g,b)=>`rgb(${r|0},${g|0},${b|0})`;
+  function quad(col,...q){c.fillStyle=c.strokeStyle=col;c.beginPath();c.moveTo(q[0],q[1]);for(let i=2;i<q.length;i+=2)c.lineTo(q[i],q[i+1]);c.closePath();c.fill();c.stroke();}
+  function block(R,a1,a2,z,tone,hot){
+    const r1=R.r-.021,r2=R.r+.021,m=(a1+a2)/2,wm=clamp(light,.1,1.4)*.3/R.r,t=.72+tone*.4,f=R.flash,hi=hot?26:0;
+    const jade=R.k*28;
+    if(Math.cos(a1)<0)quad(rgb(74*t+f*90,58*t,70*t),px(r1,a1),py(r1,a1),px(r2,a1),py(r2,a1),px(r2,a1),py(r2,a1,z),px(r1,a1),py(r1,a1,z));
+    if(Math.cos(a2)>0)quad(rgb(74*t+f*90,58*t,70*t),px(r1,a2),py(r1,a2),px(r2,a2),py(r2,a2),px(r2,a2),py(r2,a2,z),px(r1,a2),py(r1,a2,z));
+    if(Math.sin(m)>0)quad(rgb(84*t+f*120+hi,68*t+hi+jade*.4,86*t+hi),px(r2,a1),py(r2,a1),px(r2,a2),py(r2,a2),px(r2,a2),py(r2,a2,z),px(r2,a1),py(r2,a1,z));
+    else quad(rgb((78+190*wm)*t+hi,(58+130*wm)*t+hi+jade*.4,(62+62*wm)*t+hi),px(r1,a1),py(r1,a1),px(r1,a2),py(r1,a2),px(r1,a2),py(r1,a2,z),px(r1,a1),py(r1,a1,z));
+    quad(rgb((142+62*wm)*t+f*90+hi,(122+46*wm)*t+hi+jade,(118+14*wm)*t+hi+jade*.6),px(r1,a1),py(r1,a1,z),px(r2,a1),py(r2,a1,z),px(r2,a2),py(r2,a2,z),px(r1,a2),py(r1,a2,z));
+  }
+  function tree(x,y,s){
+    const X=cx+x*S,Y=cy+y*S*T,hh=s*S,g=c.createLinearGradient(X-hh*.2,0,X+hh*.2,0),l=clamp(light,.2,1.3);
+    g.addColorStop(0,rgb(60*l,170*l,120*l));g.addColorStop(1,rgb(14,62,52));c.fillStyle=g;
+    c.beginPath();c.moveTo(X,Y-hh);c.bezierCurveTo(X+hh*.3,Y-hh*.4,X+hh*.22,Y,X,Y);c.bezierCurveTo(X-hh*.22,Y,X-hh*.3,Y-hh*.4,X,Y-hh);c.fill();
+  }
+  const trees=Array.from({length:11},(_,i)=>{const a=i*2.4,r=.05+.17*Math.sqrt(i/11);return [Math.cos(a)*r,Math.sin(a)*r,.12+.05*((i*7)%5)/5];}).sort((a,b)=>a[1]-b[1]);
+  function updateCityMsg(){
+    const L=I18N[curLang];
+    const n=rings.filter(r=>!r.on).length;
+    say(out,o,n?(n===4?L.cityAllOpen:(n===1?L.cityOpenOne:L.cityOpenMany(n))):L.cityClosed);
+  }
+  function set(i,v){
+    rings[i].on=v;btn[i].setAttribute('aria-pressed',v);
+    updateCityMsg();
+  }
+  btn.forEach((b,i)=>b.addEventListener('click',()=>set(i,!rings[i].on)));
+  const pick=e=>{const b=el.getBoundingClientRect(),x=(e.clientX-b.left-cx)/S,y=(e.clientY-b.top-cy)/S/T,r=Math.hypot(x,y);
+    let k=-1,m=.1;rings.forEach((R,i)=>{const d=Math.abs(R.r-r);if(d<m){m=d;k=i;}});return k;};
+  el.addEventListener('pointermove',e=>{hover=pick(e);});
+  el.addEventListener('pointerleave',()=>{hover=-1;});
+  el.addEventListener('click',e=>{const k=pick(e);if(k>=0)set(k,!rings[k].on);});
+  return {
+    updateMsg: updateCityMsg,
+    size(){const b=el.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);w=b.width;h=b.height;el.width=w*d;el.height=h*d;c.setTransform(d,0,0,d,0,0);S=Math.min(w*.49,h*.46/T*.86);cx=w/2;cy=h*.53;},
+    draw(t,dt){
+      c.clearRect(0,0,w,h);
+      const all=rings.every(r=>r.on);
+      light+=((all?1.35:.8)-light)*dt*.7;shake*=.9;
+      c.save();c.translate(Math.sin(t*60)*shake,0);
+      c.save();c.translate(cx,cy);c.scale(1,T);
+      let g=c.createRadialGradient(0,0,0,0,0,S*1.12);
+      g.addColorStop(0,`rgba(255,214,140,${.75*clamp(light)})`);g.addColorStop(.2,`rgba(120,214,165,${.42*clamp(light,0,1.3)})`);
+      g.addColorStop(.55,`rgba(120,80,110,.26)`);g.addColorStop(1,'rgba(30,18,40,0)');
+      c.fillStyle=g;c.beginPath();c.arc(0,0,S*1.12,0,TAU);c.fill();c.restore();
+
+      const list=[];
+      rings.forEach((R,i)=>{
+        if(!calm)R.gap+=R.spin*dt;
+        R.k+=((R.on?1:0)-R.k)*(1-Math.exp(-dt*4.5));R.flash*=.92;
+        const full=.088,span=TAU-R.half*2,da=span/R.n;
+        for(let j=0;j<R.n;j++){const a1=R.gap+R.half+j*da,a2=a1+da*.965;
+          list.push([Math.sin((a1+a2)/2)*R.r,0,R,a1,a2,full*(j%2?1:.86),R.tone[j%80],hover===i]);}
+        for(let j=0;j<3;j++){const z=full*ease(clamp(R.k*1.5-j*.22));if(z<.003)continue;
+          const d=R.half*2/3,a1=R.gap-R.half+j*d;list.push([Math.sin(a1+d/2)*R.r,0,R,a1,a1+d*.97,z,R.tone[70+j],hover===i]);}
+      });
+      parts.forEach(p=>{
+        p.life=Math.min(1,p.life+dt*1.5);
+        const x0=px(p.r,p.a),y0=py(p.r,p.a,.03);
+        if(p.out>0){p.out-=dt;p.r+=dt*.5*p.out;if(p.out<=0)spawn(p);}
+        else{
+          const R=rings.find(q=>q.r+.028<=p.r+1e-4);
+          if(R){
+            const d=diff(R.gap,p.a);
+            p.a+=Math.sign(d)*Math.min(Math.abs(d),dt*.55/Math.max(p.r,.3));
+            const nr=p.r-p.v*dt;
+            if(nr<=R.r+.03){
+              if(R.k>.5){if(Math.random()<dt*2.4){p.out=1;R.flash=Math.min(1,R.flash+.22);}else p.r=R.r+.031;}
+              else if(Math.abs(d)<R.half*.75)p.r=R.r-.03;
+              else p.r=R.r+.031;
+            }else p.r=nr;
+          }else{p.r-=p.v*dt*1.3;p.a+=dt*.6;if(p.r<.09){light=Math.max(.16,light-.055);shake=Math.min(3,shake+.7);spawn(p);}}
+        }
+        list.push([Math.sin(p.a)*p.r,1,p,x0,y0]);
+      });
+      list.push([0,2]);
+      list.sort((a,b)=>a[0]-b[0]);
+      c.lineWidth=.6;c.lineJoin='round';
+      for(const q of list){
+        if(q[1]===0)block(q[2],q[3],q[4],q[5],q[6],q[7]);
+        else if(q[1]===1){
+          const p=q[2],x=px(p.r,p.a),y=py(p.r,p.a,.03),a=p.life*(p.out>0?p.out:1);
+          c.globalCompositeOperation='lighter';
+          c.fillStyle=`rgba(255,72,48,${.2*a})`;c.beginPath();c.arc(x,y,p.s*S*.018,0,TAU);c.fill();
+          c.fillStyle=`rgba(255,170,130,${.95*a})`;c.beginPath();c.arc(x,y,p.s*S*.0052+.4,0,TAU);c.fill();
+          c.strokeStyle=`rgba(255,96,66,${.5*a})`;c.beginPath();c.moveTo(x,y);c.lineTo(x-(x-q[3])*9,y-(y-q[4])*9);c.stroke();
+          c.globalCompositeOperation='source-over';c.lineWidth=.6;
+        }else{
+          trees.forEach(k=>tree(k[0],k[1],k[2]));
+          c.globalCompositeOperation='lighter';
+          const R=S*(.3+.16*light+.01*Math.sin(t*2)),g2=c.createRadialGradient(cx,cy-S*.06,0,cx,cy-S*.06,R);
+          g2.addColorStop(0,`rgba(255,232,176,${.62*clamp(light,0,1.3)})`);g2.addColorStop(.35,`rgba(150,232,180,${.2*light})`);g2.addColorStop(1,'rgba(80,200,160,0)');
+          c.fillStyle=g2;c.fillRect(cx-R,cy-S*.06-R,R*2,R*2);c.globalCompositeOperation='source-over';
+        }
+      }
+      c.restore();
+    }
+  };
+})();
+
+/* ---------- per-frame type motion ---------- */
+function typeMotion(t,dt){
+  if(sec.verse.p<1&&!calm){
+    const b=eLet.map(l=>{const r=l.getBoundingClientRect();return r.left+r.width/2;}),r=elastic.getBoundingClientRect();
+    const near=ptr.cy>r.top-140&&ptr.cy<r.bottom+140;
+    const mx=near?ptr.cx:r.left+r.width*(.5+.48*Math.sin(t*.9));
+    const q=b.map(x=>.55+1.5*Math.exp(-Math.pow((x-mx)/(r.width*.2),2))),m=q.reduce((a,v)=>a+v,0)/q.length;
+    q.forEach((v,i)=>{eW[i]+=(clamp(100*v/m,50,150)-eW[i])*(1-Math.exp(-dt*7));eLet[i].style.fontVariationSettings=`"wdth" ${eW[i].toFixed(1)}`;});
+  }
+  $('#gapword').style.setProperty('--g',ease(clamp(sec.gap.p/.2)).toFixed(3));
+  $('#doorword').style.setProperty('--o',ease(clamp((sec.door.p-.38)/.24)).toFixed(3));
+
+  const P=sec.rebuild.p, size=parseFloat(getComputedStyle(stonesEl).fontSize);
+  if(sec.rebuild.live)stones.forEach((s,i)=>{
+    const k=1-ease(clamp((P-.12-i*.055)/.3)),tx=s.f[0]*k*size,ty=s.f[1]*k*size*.55,tr=s.f[2]*k;
+    if(calm){s.x=tx;s.y=ty;s.r=tr;}
+    else{
+      const r=s.el.getBoundingClientRect(),dx=r.left+r.width/2-ptr.cx,dy=r.top+r.height/2-ptr.cy,d=Math.hypot(dx,dy);
+      if(d<size*.42){const f=(1-d/(size*.42))*dt*size*26;s.vx+=dx/(d+1)*f;s.vy+=dy/(d+1)*f;s.vr+=dx/(d+1)*dt*1500;}
+      const st=46,dm=Math.exp(-dt*6.2);
+      s.vx=(s.vx+(tx-s.x)*st*dt)*dm;s.vy=(s.vy+(ty-s.y)*st*dt)*dm;s.vr=(s.vr+(tr-s.r)*st*dt)*dm;
+      s.x+=s.vx*dt;s.y+=s.vy*dt;s.r+=s.vr*dt;
+    }
+    s.el.style.transform=`translate(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px) rotate(${s.r.toFixed(1)}deg)`;
+  });
+
+  if(sec.passage.live){
+    const q=sec.passage.p*(lines.length-.35);
+    lines.forEach((l,i)=>{
+      const u=q-i-.35, o=u<0?clamp(1+u*2.4):clamp(1-(u-.32)*3.4);
+      l.style.opacity=o.toFixed(3);l.style.visibility=o>.01?'visible':'hidden';
+      const z=u<0?u*1500:(u<.32?u*160:51+(u-.32)*1500);
+      l.style.transform=calm?'none':`translateZ(${Math.min(z,780).toFixed(0)}px) rotateX(${(u<0?u*-34:0).toFixed(1)}deg)`;
+      l.style.fontVariationSettings=`"wdth" ${clamp(100+Math.min(u,0)*90,50,100).toFixed(0)}`;
+    });
+  }
+}
+
+/* ---------- loop ---------- */
+let last=performance.now(),clock=0,acc=0,frames=0;
+const sL=$('#scrimSide'),sB=$('#scrimBase');
+function frame(now){
+  const raw=(now-last)/1000;last=now;const dt=Math.min(raw,.05);clock+=dt*(calm?.25:1);
+  const y=scrollY;
+  ids.forEach(id=>{const s=sec[id];s.p=clamp((y-s.top)/Math.max(s.h-vh,1));s.live=y+vh>s.top&&y<s.top+s.h;});
+  beats.forEach(b=>{const enter=y+vh*.55>b.s.top&&y+vh*.35<b.s.top+b.s.h;b.el.classList.toggle('in',enter&&b.s.p>=b.a&&b.s.p<=b.b);});
+  sample(y);
+  if(!state)state=target.slice();
+  const q=1-Math.exp(-dt*(calm?30:5));
+  for(let i=0;i<12;i++)state[i]+=(target[i]-state[i])*q;
+
+  const mid=y+vh/2,F=sec.flame,inF=mid>F.top&&mid<F.top+F.h;
+  const covered=y>=sec.walls.top&&y+vh<=sec.walls.top+sec.walls.h;
+  cv.style.opacity=clamp(Math.abs(mid-F.top)/(vh*.42)).toFixed(3);
+  sL.style.opacity=(inF?.85:state[10]).toFixed(3);sB.style.opacity=(inF?0:state[11]).toFixed(3);
+  if(!covered){
+    if(inF)drawFlame(clock,dt);
+    else if(gl)drawGate(state,clock,dt);
+    // keep motion smooth by adjusting render size
+    if(gl&&raw<.25){acc+=raw;if(++frames>=40){const ms=acc/frames*1000,max=Math.min(devicePixelRatio||1,1.4);
+      if(ms>25&&scale>.28){scale=Math.max(.28,scale*.84);sizeGL();}
+      else if(ms<17.5&&scale<max&&!inF){scale=Math.min(max,scale*1.06);sizeGL();}
+      acc=0;frames=0;}}
+  }
+  if(sec.walls.live)city.draw(clock,dt);
+  typeMotion(clock,dt);
+  requestAnimationFrame(frame);
+}
+/* ---------- language switcher ---------- */
+function setLanguage(lang,persist=true){
+  if(!I18N[lang])lang='en';
+  curLang=lang;
+  if(persist)try{localStorage.setItem(LANG_KEY,lang);}catch(_){}
+  const L=I18N[lang];
+  document.documentElement.lang=lang;
+  document.title=L.docTitle;
+  const backLink=$('#backLink');
+  if(backLink)backLink.setAttribute('aria-label',L.backLabel);
+  $$('.nq-lang-btn').forEach(b=>{
+    const on=b.dataset.lang===lang;
+    b.classList.toggle('is-active',on);
+    b.setAttribute('aria-pressed',on?'true':'false');
+  });
+  $$('[data-i18n]').forEach(el=>{
+    const k=el.dataset.i18n;
+    if(L[k]===undefined)return;
+    el.textContent=L[k];
+    if(el.hasAttribute('data-split'))splitWords(el);
+  });
+  elastic.textContent=L.elastic;
+  eLet=letters(elastic,'span');
+  eW=eLet.map(()=>100);
+  const dw=$('#doorword');
+  dw.setAttribute('aria-label',L.doorLabel);
+  dw.innerHTML=`<b>${L.doorParts[0]}</b><b>${L.doorParts[1]}</b>`;
+  stonesEl.setAttribute('aria-label',L.stonesLabel);
+  buildStones(L.stonesWord);
+  $('#gates').setAttribute('aria-label',L.gatesAria);
+  $('#city').setAttribute('aria-label',L.cityAria);
+  const wa=$('#waShareBtn'), waLbl=$('#waShareLabel');
+  if(wa){
+    wa.href=`https://api.whatsapp.com/send?text=${encodeURIComponent(L.waText)}`;
+    wa.setAttribute('aria-label',L.waLabel);
+  }
+  if(waLbl)waLbl.textContent=L.waLabel;
+  updateAudioLabels();
+  fl.msg='';
+  city.updateMsg();
+  measure();
+}
+$$('.nq-lang-btn').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.lang,true)));
+
+addEventListener('resize',measure);
+addEventListener('load',measure);
+document.fonts?.ready.then(measure);
+setLanguage(curLang,false);
+measure();
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
