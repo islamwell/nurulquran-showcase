@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sent down, came down: Qur’an 17:105</title>
+<meta name="description" content="An interactive look at Qur’an 17:105 and the two Arabic words for sending down.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@100..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:slnt,wght,FLAR,VOLM@-12..0,100..900,0..100,0..100&display=swap">
+<style>
+:root{
+  --ink:#fff5e4; --soft:#efe4ee; --whole:#ffd07a; --stage:#8df2cf;
+  --m:clamp(1.25rem,6vw,6.5rem);
+  --shade:0 0 1.2em rgba(10,8,40,.55),0 0 .25em rgba(10,8,40,.45);
+}
+*{box-sizing:border-box;margin:0}
+html{background:#17124a;color:var(--ink);font-family:"Commissioner","Optima","Candara",sans-serif;
+  font-size:clamp(16px,.5vw + 13.6px,21px);line-height:1.5;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{overflow-x:clip;touch-action:pan-y}
+body.nogl{background:linear-gradient(#0e0b38,#3b2370 30%,#b0506a 48%,#17506a 62%,#0f3b33) fixed}
+canvas{position:fixed;inset:0;width:100%;height:100lvh;display:block;z-index:0}
+main{position:relative;z-index:1;text-shadow:var(--shade)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+section{position:relative;min-height:100svh;padding:var(--m)}
+.pin{padding:0}
+.stick{position:sticky;top:0;height:100svh;min-height:33rem;padding:clamp(1.5rem,7vh,5rem) var(--m);display:grid;align-content:center}
+.gap{height:55vh}
+p{max-width:34em;text-wrap:pretty}
+h2,.d{font-weight:620;font-variation-settings:"FLAR" 100,"VOLM" 100;line-height:1.02;letter-spacing:-.012em;text-wrap:balance}
+h2{font-size:clamp(2.7rem,min(8vw,15vh),7.6rem)}
+.ar{font-family:"Amiri Quran","Amiri","Scheherazade New",serif;font-weight:400;line-height:1.9;letter-spacing:0}
+.gold{color:var(--whole)} .mint{color:var(--stage)}
+.cite{font-size:.92rem;color:var(--soft)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-shadow:inherit;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--whole);outline-offset:6px;border-radius:4px}
+
+/* kinetic type */
+.k .u{display:inline-block;will-change:transform}
+.k .wd{display:inline-block;white-space:nowrap}
+.js .k .u{opacity:0}
+.js .k.in .u{animation:drop 1.05s both;animation-delay:calc(var(--i)*var(--gap,0ms) + var(--d,0ms))}
+@keyframes drop{
+  0%{opacity:0;transform:translateY(-62vh) scaleY(1.5);font-weight:180;animation-timing-function:cubic-bezier(.55,.02,.9,.55)}
+  25%{opacity:1}
+  58%{transform:translateY(0) scaleY(1.06);font-weight:300;animation-timing-function:ease-out}
+  70%{transform:translateY(.05em) scale(1.03,.86);font-weight:820}
+  100%{opacity:1;transform:none}
+}
+.js .r{opacity:0;transform:translateY(-1.6rem);transition:opacity .8s var(--d,.2s),transform 1s var(--d,.2s) cubic-bezier(.2,.9,.25,1)}
+.js .r.in{opacity:1;transform:none}
+
+/* hero */
+#hero{display:flex;flex-direction:column;justify-content:space-between;min-height:max(100svh,34rem);padding-block:clamp(3.6rem,8vh,5rem) clamp(1.5rem,5vh,3.5rem)}
+.part{max-width:min(78vw,62rem);width:fit-content}
+.part .ar{font-size:clamp(2.9rem,min(13vw,15.5vh),8.6rem);line-height:1.75;width:fit-content;white-space:nowrap}
+.part .d{font-size:clamp(1.45rem,min(5vw,5.6vh),3.1rem)}
+.part.glow .ar{animation:glow 1.8s}
+@keyframes glow{25%{color:#fff;text-shadow:0 0 .12em #fff,0 0 .5em var(--whole),0 0 1.1em #ff9d6b}}
+#hero .cite{margin-top:1rem}
+
+/* verse */
+#verse,#end{display:grid;align-content:center;justify-items:center;text-align:center}
+.ayah{font-size:clamp(2.1rem,min(7.4vw,11vh),5.3rem);max-width:15.5em;line-height:2}
+.ayah button{padding:0 .1em;line-height:inherit;transition:color .4s,opacity .4s,text-shadow .4s;opacity:.72}
+.ayah button:hover{opacity:1}
+.ayah button[aria-pressed=true]{opacity:1;color:var(--whole);text-shadow:0 0 .5em rgba(255,170,90,.75),var(--shade)}
+#verse .cite{margin-bottom:.5rem;font-size:1rem}
+.mean{min-height:9.5rem;margin-top:1.4rem;display:grid;justify-items:center;align-content:start;gap:.8rem}
+.mean .d{font-size:clamp(1.9rem,5vw,4rem);max-width:none}
+.mean p:last-child{font-size:1.12rem;max-width:30em}
+
+/* forms */
+#forms{display:grid;align-content:center;gap:1.2rem}
+#forms>*{max-width:min(100%,40rem)}
+#forms h2{font-size:clamp(2.1rem,min(4.8vw,8vh),4.2rem)}
+.fstage{position:relative;height:clamp(9.5rem,34vh,19rem)}
+.fw{position:absolute;left:0;top:50%;margin-top:-.95em;font-size:clamp(5.4rem,min(23vw,25vh),13rem);line-height:1.9;white-space:nowrap;padding-inline:.06em}
+.fw i{font-style:normal}
+.fw.m1 i{color:var(--whole)} .fw.m2 i{color:var(--stage)}
+.fw.m0{animation:f0 1.25s both}
+.fw.m1{animation:f1 1.15s both}
+.fw.m2{animation:f2 .85s both;animation-delay:calc(var(--i)*240ms)}
+.fw.m2:not(:last-child){--o:.2}
+@keyframes f0{0%{opacity:0;transform:translateY(-55vh);animation-timing-function:cubic-bezier(.55,0,.95,.6)}30%{opacity:1}72%{transform:none}84%{transform:translateY(-.05em)}100%{transform:none}}
+@keyframes f1{0%{opacity:0;transform:translateY(-70vh) scale(1.35);animation-timing-function:cubic-bezier(.6,0,.95,.5)}30%{opacity:1}60%{transform:none;text-shadow:0 0 0 #fff}68%{transform:scale(1.06,.84);text-shadow:0 0 .4em #fff,0 0 1em var(--whole)}100%{transform:none}}
+@keyframes f2{0%{opacity:0;transform:translateY(-55vh);animation-timing-function:cubic-bezier(.55,0,.95,.6)}40%{opacity:1}72%{transform:none;opacity:1;text-shadow:0 0 .4em var(--stage)}100%{opacity:var(--o,1);transform:none}}
+.ftext{min-height:6.4rem}
+.ftext .d{font-size:1.65rem;margin-bottom:.35rem}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.6rem,2vw,1.6rem)}
+.tabs button{text-align:left;padding:.5rem 0 .4rem;border-top:2px solid rgba(255,245,228,.4);transition:border-color .3s,opacity .3s;opacity:.8;line-height:1.3;font-size:.95rem}
+.tabs button:hover{opacity:1}
+.tabs .ar{display:block;font-size:1.9rem;line-height:1.75}
+.tabs button[aria-pressed=true]{opacity:1;border-color:var(--c);box-shadow:0 -6px 18px -8px var(--c)}
+
+/* whole and stages */
+#whole{height:300vh} #stages{height:560vh}
+#whole .stick>*,#stages .top{max-width:min(100%,33rem)}
+.stick h2+.ar{font-size:clamp(2.6rem,min(6vw,10vh),5.2rem);line-height:1.7}
+#whole p+p{margin-top:.9rem}
+.quote .ar{display:block;font-size:1.75rem;line-height:2}
+#stages .stick{align-content:space-between}
+#stages .top{max-width:min(100%,38rem)}
+#stages h2{white-space:nowrap}
+.yr{display:grid;grid-template-columns:auto 1fr;gap:0 1.2rem;align-items:center;margin-top:1.1rem;min-height:6.6rem}
+.num{font-size:clamp(4rem,min(9vw,15vh),7.5rem);min-width:1.25em;color:var(--stage);font-variant-numeric:tabular-nums;line-height:1}
+.num span{display:inline-block}
+.js .num span{animation:num .5s both}
+@keyframes num{0%{opacity:0;transform:translateY(-.9em) scaleY(1.4);font-weight:200}60%{opacity:1;transform:translateY(.04em) scaleY(.9);font-weight:800}100%{transform:none}}
+.cap .d{font-size:clamp(1.2rem,2.3vw,1.75rem);line-height:1.18}
+.cap .cite{margin-top:.35rem}
+.dial{display:grid;gap:.1rem;max-width:44rem}
+input[type=range]{appearance:none;-webkit-appearance:none;background:none;width:100%;height:48px;cursor:grab;margin:0;touch-action:pan-y}
+input[type=range]:active{cursor:grabbing}
+#year::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--stage) var(--f,0%),rgba(255,245,228,.5) var(--f,0%))}
+#year::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--stage) var(--f,0%),rgba(255,245,228,.5) var(--f,0%))}
+#year::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,var(--stage) 60%,#38b795);box-shadow:0 0 22px 4px rgba(141,242,207,.65)}
+#year::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,var(--stage) 60%,#38b795);box-shadow:0 0 22px 4px rgba(141,242,207,.65)}
+.ends{display:flex;justify-content:space-between;gap:1rem}
+
+/* compare */
+#compare{display:grid;align-content:center;gap:1.6rem;min-height:120svh}
+#compare h2{font-size:clamp(2.2rem,min(5.4vw,9vh),4.8rem)}
+table{border-collapse:collapse;width:min(100%,60rem);table-layout:fixed}
+th,td{text-align:left;vertical-align:top;padding:.55rem 1rem .55rem 0;font-weight:400;font-size:clamp(1.05rem,2.1vw,1.5rem);line-height:1.3}
+td{border-top:1px solid rgba(255,245,228,.28)}
+th button{font-size:clamp(3.2rem,min(11vw,17vh),8rem);line-height:1.6;padding:0 .06em}
+td .ar{display:block;font-size:1.3em;line-height:1.8}
+.js .c{display:block;opacity:0}
+.js .c.go{animation:cell .95s both;animation-delay:var(--dl,0ms)}
+@keyframes cell{0%{opacity:0;transform:translateY(-55vh);animation-timing-function:cubic-bezier(.55,0,.92,.6)}30%{opacity:1}64%{transform:none}74%{transform:translateY(.12em) scaleY(.92)}100%{opacity:1;transform:none}}
+.notes{display:grid;gap:.8rem;max-width:40rem}
+
+/* truth */
+#truth{height:190vh}
+#truth .stick{align-content:start;gap:1.1rem;padding-top:clamp(2.5rem,13vh,8rem)}
+#truth .stick>*{max-width:min(100%,37rem)}
+#truth h2{font-size:clamp(2.4rem,min(6vw,11vh),5.6rem)}
+#truth h2 .k{display:block}
+.try{font-size:1.15rem;color:var(--whole)}
+#held{font-size:clamp(1.35rem,2.6vw,2rem);min-height:2.5em;line-height:1.2}
+
+/* news and warning */
+#msg{height:220vh;--s:50%}
+#msg .stick{padding:0;display:block;overflow:clip}
+.mtop{position:absolute;inset:clamp(1.2rem,6vh,4rem) var(--m) auto;display:grid;justify-items:center;text-align:center;z-index:2}
+.mtop .ar{font-size:clamp(1.75rem,min(6vw,9vh),4.2rem);line-height:1.9;max-width:none}
+.mtop .d{font-size:clamp(1.15rem,2.5vw,1.9rem);max-width:26em;line-height:1.2}
+.side{position:absolute;inset:0;padding:clamp(13.5rem,37vh,21rem) var(--m) 0;pointer-events:none}
+.side>div{width:calc(50% - 1.4rem)}
+.side .d{font-size:clamp(1.8rem,min(6.4vw,11vh),5.4rem)}
+.side p{margin-top:.7rem;max-width:21em}
+.warn{clip-path:inset(0 calc(100% - var(--s)) 0 0)}
+.news{clip-path:inset(0 0 0 var(--s))}
+.news>div{margin-left:auto}
+.line{position:absolute;top:clamp(12.5rem,34vh,19rem);bottom:0;left:var(--s);width:2px;margin-left:-1px;background:linear-gradient(transparent,#fff 18%,#ffe0a0 70%,transparent);box-shadow:0 0 18px 2px rgba(255,220,160,.6);pointer-events:none}
+#split{position:absolute;left:0;bottom:0;height:44%;width:100%}
+#split::-webkit-slider-runnable-track{height:56px;background:none}
+#split::-moz-range-track{height:56px;background:none}
+#split::-webkit-slider-thumb{-webkit-appearance:none;width:56px;height:56px;border-radius:50%;background:linear-gradient(90deg,#33455c 50%,#ffc163 50%);border:3px solid #fff;box-shadow:0 0 30px rgba(255,220,160,.7)}
+#split::-moz-range-thumb{width:50px;height:50px;border-radius:50%;background:linear-gradient(90deg,#33455c 50%,#ffc163 50%);border:3px solid #fff;box-shadow:0 0 30px rgba(255,220,160,.7)}
+
+/* end */
+#end{gap:1.4rem;align-content:start;padding-top:clamp(3rem,11vh,8rem);min-height:110svh}
+#end .ayah{line-height:1.95}
+#end .d{font-size:clamp(1.35rem,3vw,2.5rem);max-width:25em;line-height:1.2}
+#end a{color:inherit;text-underline-offset:.3em;padding:.7rem}
+
+@media (max-aspect-ratio:1/1){
+  #whole .stick{align-content:end;padding-bottom:5vh}
+  #whole .stick h2+.ar{font-size:2.2rem;line-height:1.6}
+  .quote .ar{font-size:1.5rem}
+  #stages .stick{padding-top:19svh}
+  #stages h2+.ar{font-size:2.2rem;line-height:1.6}
+  #forms>*,#truth .stick>*{max-width:78vw}
+  .tabs .ar{font-size:1.6rem}
+  .tabs button{font-size:.86rem}
+}
+@media (max-height:620px){.stick{padding-block:1.2rem}.yr{margin-top:.4rem}}
+@media (prefers-reduced-motion:reduce){
+  .js .k .u,.js .r,.js .c{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+  .fw,.num span,.part.glow .ar{animation:none!important}
+  .fw.m2:not(:last-child){display:none}
+}
+
+/* NurulQuran navigation, small flag toggle, audio rings, WhatsApp share & footer */
+.nq-portal-back{position:fixed;top:.9rem;left:var(--m);z-index:10;display:inline-flex;align-items:center;gap:.35rem;padding:.38rem .82rem;border-radius:999px;background:rgba(23,18,74,.68);border:1px solid rgba(255,245,228,.24);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);text-decoration:none;font:500 .78rem/1 system-ui,-apple-system,sans-serif;letter-spacing:.02em;text-shadow:none;transition:background .2s,border-color .2s,transform .2s}
+.nq-portal-back:hover{background:rgba(23,18,74,.9);border-color:rgba(255,208,122,.58);transform:translateY(-1px)}
+.nq-lang-flag-btn{position:fixed;top:.9rem;right:var(--m);z-index:10;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border-radius:50%;background:rgba(23,18,74,.68);border:1px solid rgba(255,245,228,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.3);text-shadow:none;transition:transform .2s ease,background .2s ease,border-color .2s ease;-webkit-tap-highlight-color:transparent}
+.nq-lang-flag-btn:hover{background:rgba(23,18,74,.92);border-color:rgba(255,208,122,.65);transform:scale(1.1)}
+.nq-lang-flag-btn:active{transform:scale(.94)}
+.nq-lang-flag-btn:focus-visible{outline:2px solid var(--whole);outline-offset:3px}
+.nq-lang-flag-btn .nq-flag-svg{width:20px;height:20px;border-radius:50%;overflow:hidden;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.24)}
+
+.nq-ayah-meta{display:inline-flex;align-items:center;gap:.38em;white-space:nowrap;vertical-align:middle;margin-inline-start:.35em}
+.nq-cite-row{display:inline-flex;align-items:center;gap:.45em;flex-wrap:wrap}
+.btn-audio-ring{position:relative;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;min-width:28px;min-height:28px;border-radius:50%;border:none;background:rgba(23,18,74,.58);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);cursor:pointer;padding:0;flex-shrink:0;vertical-align:middle;text-shadow:none;transition:transform .2s ease,background .2s ease;-webkit-tap-highlight-color:transparent}
+.btn-audio-ring:hover{transform:scale(1.1);background:rgba(23,18,74,.86)}
+.btn-audio-ring:active{transform:scale(.94)}
+.btn-audio-ring:focus-visible{outline:2px solid var(--whole);outline-offset:3px}
+.audio-ring-svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none}
+.audio-ring-bg{fill:none;stroke:rgba(255,245,228,.32);stroke-width:3}
+.audio-ring-fill{fill:none;stroke:#e53935;stroke-width:3;stroke-linecap:round;stroke-dasharray:113.097;stroke-dashoffset:113.097;transition:stroke-dashoffset .15s linear,stroke .25s ease}
+.btn-audio-ring.is-playing .audio-ring-fill{stroke:#43a047}
+.audio-ring-icon{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;color:#e53935;transition:color .25s ease}
+.btn-audio-ring.is-playing .audio-ring-icon{color:#43a047}
+.audio-ring-icon .icon-play{display:block;margin-left:1px}
+.audio-ring-icon .icon-pause{display:none}
+.btn-audio-ring.is-playing .audio-ring-icon .icon-play{display:none}
+.btn-audio-ring.is-playing .audio-ring-icon .icon-pause{display:block}
+
+/* WhatsApp Share & Footer */
+.nq-end-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.9rem 1.5rem;margin-top:.5rem}
+.whatsapp-share-btn{display:inline-flex;align-items:center;justify-content:center;gap:.65rem;padding:.76rem 1.6rem;border-radius:999px;background:#25D366;color:#052e16;font:700 .95rem/1.2 system-ui,-apple-system,sans-serif;letter-spacing:.01em;text-decoration:none;text-shadow:none;box-shadow:0 10px 26px rgba(37,211,102,.32);transition:transform .25s ease,background .25s ease,box-shadow .25s ease;cursor:pointer;border:none}
+.whatsapp-share-btn:hover{background:#2fe671;transform:translateY(-2px) scale(1.03);box-shadow:0 14px 32px rgba(37,211,102,.42)}
+.whatsapp-share-btn:focus-visible{outline:3px solid var(--whole);outline-offset:3px}
+.whatsapp-share-btn svg{width:21px;height:21px;fill:currentColor;flex-shrink:0}
+.nq-close-footer{width:min(100%,52rem);margin-top:3rem;padding-top:1.1rem;border-top:1px solid rgba(255,245,228,.22);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem 1.4rem;font-size:.82rem;color:var(--soft);text-align:left}
+.nq-version-tag{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.73rem;letter-spacing:.06em;opacity:.78}
+
+/* Urdu typography & RTL (keep #msg .stick LTR for physical storm/sun split) */
+html[lang="ur"]{font-family:"Noto Naskh Arabic","Amiri Quran",serif}
+html[lang="ur"] #hero,html[lang="ur"] #verse .mean,html[lang="ur"] #forms,html[lang="ur"] #whole .stick,html[lang="ur"] #stages .stick,html[lang="ur"] #compare,html[lang="ur"] #truth .stick,html[lang="ur"] #end,html[lang="ur"] .mtop,html[lang="ur"] .side>div{direction:rtl}
+html[lang="ur"] h2,html[lang="ur"] .d{line-height:1.4;letter-spacing:0}
+html[lang="ur"] th,html[lang="ur"] td,html[lang="ur"] .tabs button,html[lang="ur"] .nq-close-footer{text-align:right}
+html[lang="ur"] th,html[lang="ur"] td{padding:.55rem 0 .55rem 1rem}
+html[lang="ur"] #msg .stick{direction:ltr}
+html[lang="ur"] #stages h2{white-space:normal}
+
+@media (max-width:760px){
+  .nq-portal-back{top:.72rem;padding:.32rem .72rem;font-size:.74rem}
+  .nq-lang-flag-btn{top:.72rem;width:32px;height:32px}
+  .nq-lang-flag-btn .nq-flag-svg{width:19px;height:19px}
+  .nq-close-footer{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<a class="nq-portal-back" id="backLink" href="index.html" aria-label="Return to NurulQuran">← NurulQuran</a>
+<button type="button" class="nq-lang-flag-btn" id="langToggle" aria-label="English — click for Norsk" title="English — click for Norsk"></button>
+<main>
+
+<section id="hero">
+  <h1 class="sr" id="heroSr">Qur’an 17:105 and the meaning of being sent down</h1>
+  <div class="part" id="pa">
+    <p class="ar k" lang="ar" dir="rtl" data-k="whole">وَبِالْحَقِّ أَنزَلْنَاهُ</p>
+    <p class="d k" id="paD" data-k="words" style="--d:350ms">With the truth We sent it down</p>
+  </div>
+  <div class="part" id="pb">
+    <p class="ar k" lang="ar" dir="rtl" data-k="whole">وَبِالْحَقِّ نَزَلَ</p>
+    <p class="d k" id="pbD" data-k="words" style="--d:200ms">and with the truth it came down.</p>
+    <p class="cite nq-cite-row"><span id="heroCite">Qur’an 17:105</span><button type="button" class="btn-audio-ring nq-play-btn" data-ayahs="17:105" data-ref="17:105" aria-label="Listen to Qur’an 17:105 · Qari Nasser Al-Qatami" title="17:105 · Qari Nasser Al-Qatami" aria-pressed="false"><svg class="audio-ring-svg" viewBox="0 0 46 46" aria-hidden="true"><circle class="audio-ring-bg" cx="23" cy="23" r="18"/><circle class="audio-ring-fill" cx="23" cy="23" r="18"/></svg><span class="audio-ring-icon" aria-hidden="true"><svg class="icon-play" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"/></svg><svg class="icon-pause" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><rect x="5" y="4" width="4" height="16" rx="1"/><rect x="15" y="4" width="4" height="16" rx="1"/></svg></span></button></p>
+  </div>
+</section>
+
+<section id="verse">
+  <p class="cite r" id="verseTip">Tap each word.</p>
+  <p class="ayah ar" lang="ar" dir="rtl" id="words"></p>
+  <div class="mean" aria-live="polite"><p class="d k" id="mw"></p><p id="my"></p></div>
+</section>
+
+<section id="forms">
+  <h2 class="k" id="formsH" data-k="words">Three letters, one idea: coming down</h2>
+  <div class="fstage" id="fstage" aria-hidden="true"></div>
+  <div class="ftext" aria-live="polite"><p class="d" id="ft"></p><p id="fp"></p></div>
+  <div class="tabs" id="tabs">
+    <button aria-pressed="true" style="--c:#fff5e4"><span class="ar" lang="ar" dir="rtl">نَزَلَ</span><span class="tlabel">It came down</span></button>
+    <button aria-pressed="false" style="--c:var(--whole)"><span class="ar" lang="ar" dir="rtl">أَنزَلَ</span><span class="tlabel">He sent it down</span></button>
+    <button aria-pressed="false" style="--c:var(--stage)"><span class="ar" lang="ar" dir="rtl">نَزَّلَ</span><span class="tlabel">He sent it down in stages</span></button>
+  </div>
+</section>
+
+<section id="whole" class="pin"><div class="stick">
+  <h2 class="k gold" id="wholeH" data-k="whole">All at once</h2>
+  <p class="ar gold r" lang="ar" dir="rtl" style="width:fit-content">إِنزَال</p>
+  <p class="r" id="wholeP1">Each light is one ayah. There are 6,236. Watch them move as one.</p>
+  <p class="r" id="wholeP2" style="--d:.35s">An early report says the whole Qur’an came down to the lowest heaven on the Night of Decree. Allah uses the same verb for that night:</p>
+  <p class="quote r" style="--d:.5s"><span class="ar" lang="ar" dir="rtl" style="width:fit-content">إِنَّا أَنزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ</span><span id="wholeQ">“We sent it down on the Night of Decree.”</span> <span class="nq-ayah-meta"><span class="cite">97:1</span><button type="button" class="btn-audio-ring nq-play-btn" data-ayahs="97:1" data-ref="97:1" aria-label="Listen to Qur’an 97:1 · Qari Nasser Al-Qatami" title="97:1 · Qari Nasser Al-Qatami" aria-pressed="false"><svg class="audio-ring-svg" viewBox="0 0 46 46" aria-hidden="true"><circle class="audio-ring-bg" cx="23" cy="23" r="18"/><circle class="audio-ring-fill" cx="23" cy="23" r="18"/></svg><span class="audio-ring-icon" aria-hidden="true"><svg class="icon-play" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"/></svg><svg class="icon-pause" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><rect x="5" y="4" width="4" height="16" rx="1"/><rect x="15" y="4" width="4" height="16" rx="1"/></svg></span></button></span></p>
+</div></section>
+
+<div class="gap"></div>
+
+<section id="stages" class="pin"><div class="stick">
+  <div class="top">
+    <h2 class="k mint" id="stagesH" data-k="stage">Piece by piece</h2>
+    <p class="ar mint r" lang="ar" dir="rtl" style="width:fit-content">تَنزِيل</p>
+    <p class="r" id="stagesP">Then it came to the Prophet ﷺ over about 23 years.</p>
+    <div class="yr"><div class="num d" id="num" aria-hidden="true"><span>0</span></div>
+      <div class="cap"><p class="d" id="cq"></p><p class="cite" id="cr"></p></div></div>
+  </div>
+  <div class="dial">
+    <label class="sr" for="year" id="yearLabel">Year of revelation</label>
+    <input id="year" type="range" min="0" max="23" step="0.1" value="0">
+    <div class="ends cite"><span id="dialL">Scroll or drag through the years</span><span id="dialR">Timing is approximate</span></div>
+  </div>
+</div></section>
+
+<section id="compare">
+  <h2 class="k" id="compareH" data-k="words">Two words, side by side</h2>
+  <table id="tbl">
+    <thead><tr>
+      <th scope="col"><span class="c"><button class="ar gold" lang="ar" dir="rtl" id="th0" aria-label="Replay: sent down whole">إِنزَال</button></span></th>
+      <th scope="col"><span class="c"><button class="ar mint" lang="ar" dir="rtl" id="th1" aria-label="Replay: sent down in stages">تَنزِيل</button></span></th>
+    </tr></thead>
+    <tbody>
+      <tr><td><span class="c" id="tr00">Sent down whole</span></td><td><span class="c" id="tr01">Sent down in stages</span></td></tr>
+      <tr><td><span class="c" id="tr10">To the lowest heaven</span></td><td><span class="c" id="tr11">To the Prophet ﷺ</span></td></tr>
+      <tr><td><span class="c" id="tr20">On one night</span></td><td><span class="c" id="tr21">Over about 23 years</span></td></tr>
+      <tr><td><span class="c"><span class="ar gold" lang="ar" dir="rtl" style="width:fit-content">أَنزَلْنَاهُ</span><span class="nq-ayah-meta" style="margin-inline-start:0"><span>17:105</span><button type="button" class="btn-audio-ring nq-play-btn" data-ayahs="17:105" data-ref="17:105" aria-label="Listen to Qur’an 17:105 · Qari Nasser Al-Qatami" title="17:105 · Qari Nasser Al-Qatami" aria-pressed="false"><svg class="audio-ring-svg" viewBox="0 0 46 46" aria-hidden="true"><circle class="audio-ring-bg" cx="23" cy="23" r="18"/><circle class="audio-ring-fill" cx="23" cy="23" r="18"/></svg><span class="audio-ring-icon" aria-hidden="true"><svg class="icon-play" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"/></svg><svg class="icon-pause" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><rect x="5" y="4" width="4" height="16" rx="1"/><rect x="15" y="4" width="4" height="16" rx="1"/></svg></span></button></span></span></td><td><span class="c"><span class="ar mint" lang="ar" dir="rtl" style="width:fit-content">نَزَّلْنَاهُ تَنزِيلًا</span><span class="nq-ayah-meta" style="margin-inline-start:0"><span>17:106</span><button type="button" class="btn-audio-ring nq-play-btn" data-ayahs="17:106" data-ref="17:106" aria-label="Listen to Qur’an 17:106 · Qari Nasser Al-Qatami" title="17:106 · Qari Nasser Al-Qatami" aria-pressed="false"><svg class="audio-ring-svg" viewBox="0 0 46 46" aria-hidden="true"><circle class="audio-ring-bg" cx="23" cy="23" r="18"/><circle class="audio-ring-fill" cx="23" cy="23" r="18"/></svg><span class="audio-ring-icon" aria-hidden="true"><svg class="icon-play" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"/></svg><svg class="icon-pause" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><rect x="5" y="4" width="4" height="16" rx="1"/><rect x="15" y="4" width="4" height="16" rx="1"/></svg></span></button></span></span></td></tr>
+    </tbody>
+  </table>
+  <div class="notes">
+    <p class="r" id="cmpN1">Tap a big word to drop its column again.</p>
+    <p class="r" id="cmpN2">Ayah 105 uses the first verb. Ayah 106, right after it, uses the second. Read together: one complete message, delivered in stages.</p>
+    <p class="r cite" id="cmpN3">This is the usual pattern, not a fixed rule. In 25:32 the second verb appears with the words “all at once.”</p>
+  </div>
+</section>
+
+<section id="truth" class="pin"><div class="stick">
+  <h2><span class="k gold" id="truthH1" data-k="whole">True when sent.</span><span class="k" id="truthH2" data-k="whole" style="--d:650ms">True on arrival.</span></h2>
+  <p class="r" id="truthP">The ayah says “with the truth” twice because there are two moments: the sending and the arrival. Nothing was added, lost, or changed in between.</p>
+  <p class="try r" id="truthTry" style="--d:.5s">Drag across the light. Try to bend it.</p>
+  <p class="d k" id="held"></p>
+</div></section>
+
+<section id="msg" class="pin"><div class="stick">
+  <div class="mtop">
+    <p class="ar r" lang="ar" dir="rtl">وَمَا أَرْسَلْنَاكَ إِلَّا مُبَشِّرًا وَنَذِيرًا</p>
+    <p class="d r" id="msgQ">“And We sent you only to give good news and to warn.”</p>
+  </div>
+  <div class="side warn"><div><p class="d" id="lw">Warning</p><p id="warnP">Said early, out of care, while there is still time to turn back.</p></div></div>
+  <div class="side news"><div><p class="d" id="ln">Good news</p><p id="newsP">The Arabic word is tied to the word for skin. It is news so good that it shows on you.</p></div></div>
+  <div class="line"></div>
+  <label class="sr" for="split" id="splitLabel">Move between warning and good news</label>
+  <input id="split" type="range" min="0" max="100" step="0.5" value="50">
+</div></section>
+
+<section id="end">
+  <p class="ayah ar r" lang="ar" dir="rtl">وَبِالْحَقِّ أَنزَلْنَاهُ وَبِالْحَقِّ نَزَلَ ۗ وَمَا أَرْسَلْنَاكَ إِلَّا مُبَشِّرًا وَنَذِيرًا</p>
+  <p class="d r" id="endTrans">With the truth We sent it down, and with the truth it came down. And We sent you only to give good news and to warn.</p>
+  <p class="d k gold" id="endReached" data-k="stage" style="--gap:45ms">Now it has reached you.</p>
+  <div class="nq-end-actions r">
+    <a class="whatsapp-share-btn" id="waShareBtn" href="https://api.whatsapp.com/send?text=%E2%80%9CWith%20the%20truth%20We%20sent%20it%20down%2C%20and%20with%20the%20truth%20it%20came%20down.%E2%80%9D%20(Qur%27an%2017%3A105)%0Ahttps%3A%2F%2Fsigns.nurulquran.com%2Fanzalna.html" target="_blank" rel="noopener" aria-label="Share on WhatsApp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      <span id="waShareLabel">Share on WhatsApp</span>
+    </a>
+    <span class="nq-ayah-meta" style="margin:0"><span class="cite">17:105</span><button type="button" class="btn-audio-ring nq-play-btn" data-ayahs="17:105" data-ref="17:105" aria-label="Listen to Qur’an 17:105 · Qari Nasser Al-Qatami" title="17:105 · Qari Nasser Al-Qatami" aria-pressed="false"><svg class="audio-ring-svg" viewBox="0 0 46 46" aria-hidden="true"><circle class="audio-ring-bg" cx="23" cy="23" r="18"/><circle class="audio-ring-fill" cx="23" cy="23" r="18"/></svg><span class="audio-ring-icon" aria-hidden="true"><svg class="icon-play" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"/></svg><svg class="icon-pause" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><rect x="5" y="4" width="4" height="16" rx="1"/><rect x="15" y="4" width="4" height="16" rx="1"/></svg></span></button></span>
+    <a href="#hero" id="backTop">Back to the top</a>
+  </div>
+  <footer class="nq-close-footer">
+    <small id="closeSmall">Verses are given by meaning, in plain English.</small>
+    <span class="nq-version-tag">v1.0.95 (updated 2026-12-30 23:57)</span>
+  </footer>
+</section>
+</main>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement; root.classList.add('js');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), rnd=Math.random;
+const again=(el,c)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
+
+/* ---------- i18n (EN → NO → FR → UR) ---------- */
+const LANG_ORDER=['en','no','fr','ur'];
+const FLAG_SVGS={
+  en:`<svg class="nq-flag-svg" viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="#012169"/><path d="M0 0L60 60M60 0L0 60" stroke="#fff" stroke-width="10"/><path d="M0 0L60 60M60 0L0 60" stroke="#C8102E" stroke-width="5"/><path d="M30 0V60M0 30H60" stroke="#fff" stroke-width="16"/><path d="M30 0V60M0 30H60" stroke="#C8102E" stroke-width="9"/></svg>`,
+  no:`<svg class="nq-flag-svg" viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="#BA0C2F"/><path d="M22 0V60M0 30H60" stroke="#fff" stroke-width="15"/><path d="M22 0V60M0 30H60" stroke="#00205B" stroke-width="8"/></svg>`,
+  fr:`<svg class="nq-flag-svg" viewBox="0 0 60 60" aria-hidden="true"><rect width="20" height="60" fill="#002654"/><rect x="20" width="20" height="60" fill="#fff"/><rect x="40" width="20" height="60" fill="#CE1126"/></svg>`,
+  ur:`<svg class="nq-flag-svg" viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="#01411C"/><rect width="16" height="60" fill="#fff"/><circle cx="38" cy="30" r="13" fill="#fff"/><circle cx="42" cy="27" r="11" fill="#01411C"/><path d="M44 21l1.8 4.4 4.7.3-3.6 3 1.1 4.6-4-2.5-4 2.5 1.1-4.6-3.6-3 4.7-.3z" fill="#fff"/></svg>`
+};
+const I18N={
+  en:{
+    toggleAria:'English — click for Norsk',
+    docTitle:'Sent down, came down: Qur’an 17:105',backLabel:'Return to NurulQuran',
+    heroSr:'Qur’an 17:105 and the meaning of being sent down',
+    paD:'With the truth We sent it down',pbD:'and with the truth it came down.',heroCite:'Qur’an 17:105',
+    verseTip:'Tap each word.',
+    words:[
+      ['And with the truth','These words come before the verb. Arabic does that for stress: with the truth, and nothing else.'],
+      ['We sent it down','Allah is the doer. “It” is the Qur’an. This is the sending.'],
+      ['and with the truth','Said a second time. True when it was sent, true when it arrived.'],
+      ['it came down','Now the Qur’an itself is the subject. This is the arrival.'],
+      ['And We did not send you','“You” is the Prophet ﷺ. The verb changes too. The Book is sent down. A messenger is sent out with a task.'],
+      ['except','“Not, except” limits his task to the two words that follow.'],
+      ['to give good news','For everyone who accepts the truth.'],
+      ['and to warn','For everyone who turns away, while there is still time to come back.']
+    ],
+    formsH:'Three letters, one idea: coming down',
+    forms:[
+      ['It came down','The plain verb. The thing itself comes down. This is the verb in the second half of the ayah.'],
+      ['He sent it down','One letter is added at the front. Now someone sends it, and the sending is seen as one whole act. This is the verb in the first half.'],
+      ['He sent it down, again and again','The middle letter is doubled, and so is the action. It keeps happening, part after part. This is the verb in the next ayah, 17:106.']
+    ],
+    tabs:['It came down','He sent it down','He sent it down in stages'],
+    wholeH:'All at once',
+    wholeP1:'Each light is one ayah. There are 6,236. Watch them move as one.',
+    wholeP2:'An early report says the whole Qur’an came down to the lowest heaven on the Night of Decree. Allah uses the same verb for that night:',
+    wholeQ:'“We sent it down on the Night of Decree.”',
+    stagesH:'Piece by piece',
+    stagesP:'Then it came to the Prophet ﷺ over about 23 years.',
+    yearLabel:'Year of revelation',yearText:n=>`Year ${n} of 23`,
+    dialL:'Scroll or drag through the years',dialR:'Timing is approximate',
+    caps:[
+      [0,'Dry ground.','Move forward to let the first piece fall.'],
+      [1,'“Read, in the name of your Lord.”','96:1. The first words to arrive.'],
+      [3,'“Your Lord has not left you.”','93:3. Comfort when he needed it.'],
+      [7,'“So that We may strengthen your heart with it.”','25:32. The reason Allah gives for sending it in stages.'],
+      [14,'“The sin in them is greater than the benefit.”','2:219, on wine and gambling. First, a reason to think.'],
+      [17,'“Do not come near prayer while drunk.”','4:43. Then, a limit.'],
+      [20,'“So avoid it.”','5:90. Then the full ban, once people were ready.'],
+      [23,'“Today I have completed your religion for you.”','5:3. Among the last to arrive.']
+    ],
+    compareH:'Two words, side by side',
+    th0Aria:'Replay: sent down whole',th1Aria:'Replay: sent down in stages',
+    rows:[['Sent down whole','Sent down in stages'],['To the lowest heaven','To the Prophet ﷺ'],['On one night','Over about 23 years']],
+    cmpN1:'Tap a big word to drop its column again.',
+    cmpN2:'Ayah 105 uses the first verb. Ayah 106, right after it, uses the second. Read together: one complete message, delivered in stages.',
+    cmpN3:'This is the usual pattern, not a fixed rule. In 25:32 the second verb appears with the words “all at once.”',
+    truthH1:'True when sent.',truthH2:'True on arrival.',
+    truthP:'The ayah says “with the truth” twice because there are two moments: the sending and the arrival. Nothing was added, lost, or changed in between.',
+    truthTry:'Drag across the light. Try to bend it.',
+    heldText:'The dust moved. The grass moved. The light did not.',
+    heldNoGL:'The light did not move.',
+    msgQ:'“And We sent you only to give good news and to warn.”',
+    warnTitle:'Warning',warnP:'Said early, out of care, while there is still time to turn back.',
+    newsTitle:'Good news',newsP:'The Arabic word is tied to the word for skin. It is news so good that it shows on you.',
+    splitLabel:'Move between warning and good news',
+    endTrans:'With the truth We sent it down, and with the truth it came down. And We sent you only to give good news and to warn.',
+    endReached:'Now it has reached you.',backTop:'Back to the top',
+    waLabel:'Share on WhatsApp',
+    waText:"“With the truth We sent it down, and with the truth it came down.” (Qur'an 17:105)\nhttps://signs.nurulquran.com/anzalna.html",
+    closeSmall:'Verses are given by meaning, in plain English.',
+    listenPrefix:'Listen to Qur’an',reciter:'Qari Nasser Al-Qatami'
+  },
+  no:{
+    toggleAria:'Norsk — klikk for Français',
+    docTitle:'Sendt ned, kom ned: Koranen 17:105',backLabel:'Tilbake til NurulQuran',
+    heroSr:'Koranen 17:105 og betydningen av å bli sendt ned',
+    paD:'Med sannheten sendte Vi den ned',pbD:'og med sannheten kom den ned.',heroCite:'Koranen 17:105',
+    verseTip:'Trykk på hvert ord.',
+    words:[
+      ['Og med sannheten','Disse ordene kommer før verbet. Arabisk gjør det for å legge trykk: med sannheten, og ingenting annet.'],
+      ['sendte Vi den ned','Allah er den som handler. «Den» er Koranen. Dette er utsendelsen.'],
+      ['og med sannheten','Sagt en gang til. Sann da den ble sendt, sann da den kom frem.'],
+      ['kom den ned','Nå er selve Koranen subjektet. Dette er ankomsten.'],
+      ['Og Vi sendte deg ikke','«Deg» er Profeten ﷺ. Verbet skifter også. Boken sendes ned. Et sendebud sendes ut med et oppdrag.'],
+      ['unntatt','«Ikke, unntatt» begrenser oppdraget hans til de to ordene som følger.'],
+      ['for å bringe godt budskap','Til alle som tar imot sannheten.'],
+      ['og for å advare','Til alle som vender seg bort, mens det fortsatt er tid til å vende tilbake.']
+    ],
+    formsH:'Tre bokstaver, én idé: å komme ned',
+    forms:[
+      ['Den kom ned','Det enkle verbet. Tingen selv kommer ned. Dette er verbet i andre halvdel av verset.'],
+      ['Han sendte den ned','Én bokstav legges til foran. Nå er det noen som sender den, og sendingen ses som én hel handling. Dette er verbet i første halvdel.'],
+      ['Han sendte den ned, igjen og igjen','Den midterste bokstaven dobles, og det gjør handlingen også. Den skjer om igjen, del etter del. Dette er verbet i neste vers, 17:106.']
+    ],
+    tabs:['Den kom ned','Han sendte den ned','Han sendte den ned i etapper'],
+    wholeH:'Alt på én gang',
+    wholeP1:'Hvert lys er ett vers. Det er 6 236 av dem. Se dem bevege seg som én.',
+    wholeP2:'En tidlig beretning sier at hele Koranen kom ned til den laveste himmelen på Skjebnenatten. Allah bruker det samme verbet om den natten:',
+    wholeQ:'«Vi sendte den ned i Skjebnenatten.»',
+    stagesH:'Bit for bit',
+    stagesP:'Så kom den til Profeten ﷺ over omtrent 23 år.',
+    yearLabel:'År for åpenbaring',yearText:n=>`År ${n} av 23`,
+    dialL:'Rull eller dra gjennom årene',dialR:'Tidsangivelsen er omtrentlig',
+    caps:[
+      [0,'Tørr jord.','Gå videre for å la den første delen falle.'],
+      [1,'«Les, i din Herres navn.»','96:1. De første ordene som kom ned.'],
+      [3,'«Din Herre har ikke forlatt deg.»','93:3. Trøst da han trengte det.'],
+      [7,'«For at Vi kan styrke hjertet ditt med den.»','25:32. Grunnen Allah gir for å sende den i etapper.'],
+      [14,'«Synden i dem er større enn nytten.»','2:219, om vin og pengespill. Først en grunn til å tenke.'],
+      [17,'«Nærm dere ikke bønnen mens dere er beruset.»','4:43. Så en grense.'],
+      [20,'«Så hold dere unna det.»','5:90. Så det fulle forbudet, da folk var klare.'],
+      [23,'«I dag har Jeg fullført deres religion for dere.»','5:3. Blant de siste ordene som kom.']
+    ],
+    compareH:'To ord, side om side',
+    th0Aria:'Spill av på nytt: sendt ned hel',th1Aria:'Spill av på nytt: sendt ned i etapper',
+    rows:[['Sendt ned hel','Sendt ned i etapper'],['Til den laveste himmelen','Til Profeten ﷺ'],['På én natt','Over omtrent 23 år']],
+    cmpN1:'Trykk på et stort ord for å slippe kolonnen ned igjen.',
+    cmpN2:'Vers 105 bruker det første verbet. Vers 106, rett etter, bruker det andre. Lest sammen: ett komplett budskap, levert i etapper.',
+    cmpN3:'Dette er det vanlige mønsteret, ikke en fast regel. I 25:32 opptrer det andre verbet sammen med ordene «alt på én gang».',
+    truthH1:'Sann da den ble sendt.',truthH2:'Sann ved ankomst.',
+    truthP:'Verset sier «med sannheten» to ganger fordi det er to øyeblikk: sendingen og ankomsten. Ingenting ble lagt til, mistet eller endret imellom.',
+    truthTry:'Dra over lyset. Prøv å bøye det.',
+    heldText:'Støvet rørte seg. Gresset rørte seg. Lyset gjorde det ikke.',
+    heldNoGL:'Lyset rørte seg ikke.',
+    msgQ:'«Og Vi sendte deg bare for å bringe godt budskap og for å advare.»',
+    warnTitle:'Advarsel',warnP:'Sagt tidlig, av omsorg, mens det fortsatt er tid til å snu.',
+    newsTitle:'Godt budskap',newsP:'Det arabiske ordet er knyttet til ordet for hud. Det er nyheter så gode at det synes på deg.',
+    splitLabel:'Flytt mellom advarsel og godt budskap',
+    endTrans:'Med sannheten sendte Vi den ned, og med sannheten kom den ned. Og Vi sendte deg bare for å bringe godt budskap og for å advare.',
+    endReached:'Nå har den nådd deg.',backTop:'Tilbake til toppen',
+    waLabel:'Del på WhatsApp',
+    waText:'«Med sannheten sendte Vi den ned, og med sannheten kom den ned.» (Koranen 17:105)\nhttps://signs.nurulquran.com/anzalna.html?lang=no',
+    closeSmall:'Versene er gjengitt etter betydning, på enkelt norsk.',
+    listenPrefix:'Lytt til Koranen',reciter:'Qari Nasser Al-Qatami'
+  },
+  fr:{
+    toggleAria:'Français — cliquer pour اردو',
+    docTitle:'Envoyé, descendu : Coran 17:105',backLabel:'Retour à NurulQuran',
+    heroSr:'Coran 17:105 et le sens de la descente de la révélation',
+    paD:'C’est avec la vérité que Nous l’avons fait descendre',pbD:'et avec la vérité il est descendu.',heroCite:'Coran 17:105',
+    verseTip:'Touche chaque mot.',
+    words:[
+      ['Et avec la vérité','Ces mots sont placés avant le verbe. L’arabe procède ainsi pour insister : avec la vérité, et rien d’autre.'],
+      ['Nous l’avons fait descendre','Allah est Celui qui agit. « Le » désigne le Coran. C’est l’envoi.'],
+      ['et avec la vérité','Répété une seconde fois. Vrai lorsqu’il fut envoyé, vrai lorsqu’il est arrivé.'],
+      ['il est descendu','Désormais, le Coran lui-même est le sujet. C’est l’arrivée.'],
+      ['Et Nous ne t’avons envoyé','« Tu » est le Prophète ﷺ. Le verbe change aussi. Le Livre est fait descendre ; un messager est envoyé en mission.'],
+      ['si ce n’est','« Ne… que » limite sa mission aux deux mots qui suivent.'],
+      ['comme annonciateur de bonne nouvelle','Pour quiconque accueille la vérité.'],
+      ['et avertisseur','Pour quiconque s’en détourne, tant qu’il est encore temps de revenir.']
+    ],
+    formsH:'Trois lettres, une idée : descendre',
+    forms:[
+      ['Il est descendu','Le verbe simple. La chose elle-même descend. C’est le verbe de la seconde moitié du verset.'],
+      ['Il l’a fait descendre','Une lettre est ajoutée au début. Désormais quelqu’un l’envoie, vu comme un seul acte complet. C’est le verbe de la première moitié.'],
+      ['Il l’a fait descendre par étapes','La lettre du milieu est doublée, et l’action aussi. Elle se répète, partie après partie. C’est le verbe du verset suivant, 17:106.']
+    ],
+    tabs:['Il est descendu','Il l’a fait descendre','Il l’a fait descendre par étapes'],
+    wholeH:'Tout à la fois',
+    wholeP1:'Chaque lumière est un verset. Il y en a 6 236. Regarde-les bouger d’un seul bloc.',
+    wholeP2:'Un récit ancien rapporte que tout le Coran est descendu au ciel le plus bas lors de la Nuit du Destin. Allah emploie le même verbe pour cette nuit :',
+    wholeQ:'« Nous l’avons fait descendre durant la Nuit du Destin. »',
+    stagesH:'Petit à petit',
+    stagesP:'Puis il est venu au Prophète ﷺ sur environ 23 ans.',
+    yearLabel:'Année de la révélation',yearText:n=>`Année ${n} sur 23`,
+    dialL:'Fais défiler ou glisse à travers les années',dialR:'Chronologie approximative',
+    caps:[
+      [0,'Terre sèche.','Avance pour laisser tomber le premier fragment.'],
+      [1,'« Lis, au nom de ton Seigneur. »','96:1. Les premiers mots révélés.'],
+      [3,'« Ton Seigneur ne t’a pas abandonné. »','93:3. Un réconfort quand il en avait besoin.'],
+      [7,'« Afin d’affermir ainsi ton cœur. »','25:32. La raison qu’Allah donne pour la révélation par étapes.'],
+      [14,'« Le péché qu’ils comportent est plus grand que leur utilité. »','2:219, sur le vin et le jeu. D’abord, une raison de réfléchir.'],
+      [17,'« N’approchez pas de la prière en état d’ivresse. »','4:43. Ensuite, une limite.'],
+      [20,'« Écartez-vous-en donc. »','5:90. Enfin, l’interdiction complète, une fois les cœurs prêts.'],
+      [23,'« Aujourd’hui, J’ai parachevé votre religion. »','5:3. Parmi les derniers versets révélés.']
+    ],
+    compareH:'Deux mots, côte à côte',
+    th0Aria:'Rejouer : descendu en entier',th1Aria:'Rejouer : descendu par étapes',
+    rows:[['Descendu en entier','Descendu par étapes'],['Au ciel le plus bas','Au Prophète ﷺ'],['En une seule nuit','Sur environ 23 ans']],
+    cmpN1:'Touche un grand mot pour faire retomber sa colonne.',
+    cmpN2:'Le verset 105 emploie le premier verbe. Le verset 106, juste après, emploie le second. Lus ensemble : un message complet, livré par étapes.',
+    cmpN3:'C’est le schéma habituel, pas une règle absolue. En 25:32, le second verbe apparaît avec les mots « tout d’un coup ».',
+    truthH1:'Vrai à l’envoi.',truthH2:'Vrai à l’arrivée.',
+    truthP:'Le verset dit « avec la vérité » deux fois parce qu’il y a deux instants : l’envoi et l’arrivée. Rien n’a été ajouté, perdu ni modifié entre les deux.',
+    truthTry:'Glisse à travers la lumière. Essaie de la plier.',
+    heldText:'La poussière a bougé. L’herbe a bougé. La lumière, non.',
+    heldNoGL:'La lumière n’a pas bougé.',
+    msgQ:'« Et Nous ne t’avons envoyé que comme annonciateur et avertisseur. »',
+    warnTitle:'Avertissement',warnP:'Dit tôt, par sollicitude, tant qu’il est encore temps de revenir.',
+    newsTitle:'Bonne nouvelle',newsP:'Le mot arabe est lié au mot pour la peau. C’est une nouvelle si bonne qu’elle se lit sur toi.',
+    splitLabel:'Glisser entre avertissement et bonne nouvelle',
+    endTrans:'C’est avec la vérité que Nous l’avons fait descendre, et avec la vérité il est descendu. Et Nous ne t’avons envoyé que comme annonciateur et avertisseur.',
+    endReached:'Maintenant, il t’est parvenu.',backTop:'Retour en haut',
+    waLabel:'Partager sur WhatsApp',
+    waText:'« C’est avec la vérité que Nous l’avons fait descendre, et avec la vérité il est descendu. » (Coran 17:105)\nhttps://signs.nurulquran.com/anzalna.html?lang=fr',
+    closeSmall:'Versets rendus selon leur sens, en français simple.',
+    listenPrefix:'Écouter le Coran',reciter:'Qari Nasser Al-Qatami'
+  },
+  ur:{
+    toggleAria:'اردو — انگریزی کے لیے کلک کریں',
+    docTitle:'اتارا گیا، اتر آیا: قرآن 17:105',backLabel:'نورالقرآن پر واپس جائیں',
+    heroSr:'قرآن 17:105 اور نازل ہونے کا مفہوم',
+    paD:'اور حق کے ساتھ ہم نے اسے اتارا',pbD:'اور حق کے ساتھ وہ اتر آیا۔',heroCite:'قرآن 17:105',
+    verseTip:'ہر لفظ کو چھوئیں۔',
+    words:[
+      ['اور حق کے ساتھ','یہ الفاظ فعل سے پہلے آئے ہیں۔ عربی میں یہ زور کے لیے ہوتا ہے: صرف اور صرف حق کے ساتھ۔'],
+      ['ہم نے اسے اتارا','فاعل اللہ ہے، اور «اسے» سے مراد قرآن ہے۔ یہ نازل کرنے کا لمحہ ہے۔'],
+      ['اور حق کے ساتھ','دوسری بار دہرایا گیا۔ بھیجے جانے کے وقت بھی حق، پہنچنے کے وقت بھی حق۔'],
+      ['وہ اتر آیا','اب خود قرآن فاعل ہے۔ یہ پہنچنے اور اترنے کا لمحہ ہے۔'],
+      ['اور ہم نے آپ کو نہیں بھیجا','«آپ» سے مراد نبی اکرم ﷺ ہیں۔ فعل بھی بدل گیا۔ کتاب اتاری جاتی ہے اور رسول مشن دے کر بھیجا جاتا ہے۔'],
+      ['مگر','«نہیں، مگر» آپ ﷺ کی ذمہ داری کو اگلے دو الفاظ میں سمو دیتا ہے۔'],
+      ['خوشخبری دینے والا','ہر اس شخص کے لیے جو حق کو قبول کرے۔'],
+      ['اور ڈرانے والا','ہر اس شخص کے لیے جو منہ موڑے، جبکہ واپسی کا وقت باقی ہے۔']
+    ],
+    formsH:'تین حروف، ایک خیال: نیچے آنا',
+    forms:[
+      ['وہ اتر آیا','سادہ فعل۔ چیز خود نیچے اترتی ہے۔ یہی فعل آیت کے دوسرے حصے میں ہے۔'],
+      ['اس نے اسے اتارا','شروع میں ایک حرف کا اضافہ۔ اب کوئی اور اسے اتارتا ہے، ایک مکمل عمل کے طور پر۔ یہی فعل آیت کے پہلے حصے میں ہے۔'],
+      ['اس نے اسے تدریجاً اتارا','درمیانی حرف دوگنا ہوا تو عمل بھی بار بار ہونے لگا — حصّہ بہ حصّہ۔ یہی فعل اگلی آیت 17:106 میں ہے۔']
+    ],
+    tabs:['وہ اتر آیا','اس نے اسے اتارا','اس نے تدریجاً اتارا'],
+    wholeH:'یکبارگی',
+    wholeP1:'ہر روشنی ایک آیت ہے۔ کل 6,236 آیات ہیں۔ انہیں ایک ساتھ حرکت کرتے دیکھیں۔',
+    wholeP2:'ایک قدیم روایت کے مطابق پورا قرآن شبِ قدر میں آسمانِ دنیا پر اتارا گیا۔ اللہ اسی رات کے لیے یہی فعل استعمال کرتا ہے:',
+    wholeQ:'«بے شک ہم نے اسے شبِ قدر میں اتارا۔»',
+    stagesH:'تھوڑا تھوڑا کر کے',
+    stagesP:'پھر تقریباً 23 برس میں یہ نبی اکرم ﷺ پر اترتا رہا۔',
+    yearLabel:'نزول کا سال',yearText:n=>`23 میں سے سال ${n}`,
+    dialL:'سالوں میں اسکرول کریں یا کھینچیں',dialR:'ترتیب تقریباً ہے',
+    caps:[
+      [0,'خشک زمین۔','پہلے حصے کو اترنے دینے کے لیے آگے بڑھیں۔'],
+      [1,'«پڑھیے اپنے رب کے نام سے۔»','96:1۔ سب سے پہلے اترنے والے الفاظ۔'],
+      [3,'«آپ کے رب نے آپ کو نہیں چھوڑا۔»','93:3۔ جب آپ کو تسلی کی ضرورت تھی۔'],
+      [7,'«تاکہ ہم اس کے ذریعے آپ کے دل کو مضبوط کریں۔»','25:32۔ وہ سبب جو اللہ نے تدریجی نزول کا بیان فرمایا۔'],
+      [14,'«ان دونوں میں بڑا گناہ ہے، اگرچہ فائدہ بھی ہے۔»','2:219، شراب اور جوئے کے بارے میں۔ پہلے سوچنے کی دعوت۔'],
+      [17,'«نشے کی حالت میں نماز کے قریب نہ جاؤ۔»','4:43۔ پھر ایک حد۔'],
+      [20,'«بس ان سے بچو۔»','5:90۔ پھر مکمل پابندی، جب دل تیار ہو گئے۔'],
+      [23,'«آج میں نے تمہارے لیے تمہارا دین مکمل کر دیا۔»','5:3۔ آخری آیات میں سے ایک۔']
+    ],
+    compareH:'دو الفاظ، آمنے سامنے',
+    th0Aria:'دوبارہ دیکھیں: ایک ساتھ نازل ہونا',th1Aria:'دوبارہ دیکھیں: تدریجاً نازل ہونا',
+    rows:[['مکمل طور پر اتارا گیا','تدریجاً اتارا گیا'],['آسمانِ دنیا پر','نبی اکرم ﷺ پر'],['ایک ہی رات میں','تقریباً 23 برس میں']],
+    cmpN1:'کالم دوبارہ گرانے کے لیے بڑے لفظ پر ٹیپ کریں۔',
+    cmpN2:'آیت 105 پہلا فعل لاتی ہے اور آیت 106 ٹھیک اس کے بعد دوسرا۔ ایک ساتھ پڑھیں: ایک مکمل پیغام، مرحلہ وار دیا گیا۔',
+    cmpN3:'یہ عام اسلوب ہے، قطعی قاعدہ نہیں۔ 25:32 میں دوسرا فعل «ایک ہی بار میں» کے الفاظ کے ساتھ آیا ہے۔',
+    truthH1:'بھیجتے وقت حق۔',truthH2:'پہنچتے وقت حق۔',
+    truthP:'آیت میں «حق کے ساتھ» دو بار آیا کیونکہ دو لمحے ہیں: بھیجنا اور پہنچنا۔ درمیان میں کچھ بڑھایا، گھٹایا یا بدلا نہیں گیا۔',
+    truthTry:'روشنی کے آر پار ہاتھ پھیر کر دیکھیں۔ کیا یہ مڑتی ہے؟',
+    heldText:'دھول ہل گئی۔ گھاس جھک گئی۔ روشنی اپنی جگہ سے نہ ہلی۔',
+    heldNoGL:'روشنی اپنی جگہ سے نہ ہلی۔',
+    msgQ:'«اور ہم نے آپ کو نہیں بھیجا مگر خوشخبری دینے والا اور ڈرانے والا بنا کر۔»',
+    warnTitle:'انذار (ڈرانا)',warnP:'وقت رہتے خیرخواہی کے ساتھ کہا جاتا ہے، جب واپسی کی گنجائش باقی ہو۔',
+    newsTitle:'بشارت (خوشخبری)',newsP:'عربی لفظ جلد (بشرہ) سے جڑا ہے۔ ایسی خوشخبری جس کا اثر چہرے پر جھلک اٹھے۔',
+    splitLabel:'انذار اور خوشخبری کے درمیان کھینچیں',
+    endTrans:'اور حق کے ساتھ ہم نے اسے اتارا، اور حق کے ساتھ وہ اتر آیا۔ اور ہم نے آپ کو نہیں بھیجا مگر خوشخبری دینے والا اور ڈرانے والا بنا کر۔',
+    endReached:'اب یہ آپ تک پہنچ چکا ہے۔',backTop:'اوپر واپس جائیں',
+    waLabel:'واٹس ایپ پر شیئر کریں',
+    waText:'«اور حق کے ساتھ ہم نے اسے اتارا، اور حق کے ساتھ وہ اتر آیا۔» (قرآن 17:105)\nhttps://signs.nurulquran.com/anzalna.html?lang=ur',
+    closeSmall:'آیات کا مفہوم آسان اردو میں دیا گیا ہے۔',
+    listenPrefix:'قرآن سنیں',reciter:'قاری ناصر القطامی'
+  }
+};
+const LANG_KEY='nq-anzalna-lang';
+const urlLang=new URLSearchParams(location.search).get('lang');
+let curLang=LANG_ORDER.includes(urlLang)?urlLang:(LANG_ORDER.includes(localStorage.getItem(LANG_KEY))?localStorage.getItem(LANG_KEY):'en');
+
+/* ---------- kinetic type (script-safe for Urdu) ---------- */
+function kin(el,text,mode){
+  el.textContent='';
+  const sr=document.createElement('span');sr.className='sr';sr.textContent=text;el.append(sr);
+  const v=document.createElement('span');v.setAttribute('aria-hidden','true');el.append(v);
+  const unit=(t,i)=>{const s=document.createElement('span');s.className='u';s.style.setProperty('--i',i);s.textContent=t;return s};
+  const effMode=(curLang==='ur'&&mode==='stage')?'words':mode;
+  if(effMode==='whole'){v.append(unit(text,0));return}
+  let i=0;
+  text.split(' ').forEach((w,n)=>{
+    if(n)v.append(' ');
+    if(effMode==='words'){v.append(unit(w,i++));return}
+    const wd=document.createElement('span');wd.className='wd';
+    [...w].forEach(c=>wd.append(unit(c,i++)));v.append(wd);
+  });
+  if(!el.style.getPropertyValue('--gap'))el.style.setProperty('--gap',effMode==='words'?'80ms':'115ms');
+}
+$$('[data-k]').forEach(e=>kin(e,e.textContent.trim(),e.dataset.k));
+const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+$$('.k,.r').forEach(e=>{if(!e.closest('#hero')&&e.id!=='mw'&&e.id!=='held')io.observe(e)});
+
+/* ---------- audio players (Qari Nasser Al-Qatami) ---------- */
+const CIRC=113.097;
+let activeAudio=null,activeAudioBtn=null,audioQueue=[],audioIdx=0;
+function stopAudio(resetBtn=true){
+  if(activeAudio){
+    activeAudio.pause();
+    activeAudio.ontimeupdate=null;
+    activeAudio.onended=null;
+    activeAudio.onerror=null;
+    activeAudio=null;
+  }
+  if(resetBtn&&activeAudioBtn){
+    activeAudioBtn.classList.remove('is-playing');
+    activeAudioBtn.setAttribute('aria-pressed','false');
+    const rf=activeAudioBtn.querySelector('.audio-ring-fill');
+    if(rf)rf.style.strokeDashoffset=CIRC;
+    activeAudioBtn=null;
+  }
+}
+function ayahUrl(spec){
+  const [s,a]=spec.split(':').map(n=>String(n).trim().padStart(3,'0'));
+  return `https://everyayah.com/data/Nasser_Alqatami_128kbps/${s}${a}.mp3`;
+}
+function playQueueAt(btn,idx){
+  audioIdx=idx;
+  const rf=btn.querySelector('.audio-ring-fill');
+  const total=audioQueue.length;
+  if(activeAudio){
+    activeAudio.pause();
+    activeAudio.ontimeupdate=null;
+    activeAudio.onended=null;
+    activeAudio.onerror=null;
+  }
+  const a=new Audio(ayahUrl(audioQueue[idx]));
+  a.volume=0.85;
+  activeAudio=a;
+  activeAudioBtn=btn;
+  btn.classList.add('is-playing');
+  btn.setAttribute('aria-pressed','true');
+  a.ontimeupdate=()=>{
+    if(rf&&activeAudio===a){
+      const part=a.duration?a.currentTime/a.duration:0;
+      rf.style.strokeDashoffset=CIRC*(1-(idx+part)/total);
+    }
+  };
+  a.onended=()=>{
+    if(activeAudio!==a)return;
+    if(idx+1<total)playQueueAt(btn,idx+1);
+    else stopAudio(true);
+  };
+  a.onerror=()=>{if(activeAudio===a)stopAudio(true);};
+  a.play().catch(()=>{if(activeAudio===a)stopAudio(true);});
+}
+function updateAudioLabels(){
+  const L=I18N[curLang];
+  $$('.btn-audio-ring').forEach(btn=>{
+    const ref=btn.dataset.ref||'';
+    btn.setAttribute('aria-label',`${L.listenPrefix} ${ref} · ${L.reciter}`);
+    btn.setAttribute('title',`${ref} · ${L.reciter}`);
+  });
+}
+$$('.btn-audio-ring').forEach(btn=>{
+  btn.addEventListener('click',e=>{
+    e.stopPropagation();
+    if(activeAudioBtn===btn&&activeAudio){
+      if(activeAudio.paused){
+        activeAudio.play().then(()=>{
+          btn.classList.add('is-playing');
+          btn.setAttribute('aria-pressed','true');
+        }).catch(()=>stopAudio(true));
+      }else{
+        activeAudio.pause();
+        btn.classList.remove('is-playing');
+        btn.setAttribute('aria-pressed','false');
+      }
+      return;
+    }
+    stopAudio(true);
+    const list=(btn.dataset.ayahs||'').split(',').map(s=>s.trim()).filter(Boolean);
+    if(!list.length)return;
+    audioQueue=list;
+    playQueueAt(btn,0);
+  });
+});
+
+/* ---------- verse ---------- */
+const WORDS_AR=['وَبِالْحَقِّ','أَنزَلْنَاهُ','وَبِالْحَقِّ','نَزَلَ ۗ','وَمَا أَرْسَلْنَاكَ','إِلَّا','مُبَشِّرًا','وَنَذِيرًا'];
+const wbox=$('#words'); let curWordIdx=1;
+function pick(i,play=true){
+  curWordIdx=i;
+  const buttons=$$('button',wbox);
+  buttons.forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
+  const w=I18N[curLang].words[i];
+  kin($('#mw'),w[0],'words');$('#my').textContent=w[1];
+  if(play)again($('#mw'),'in');
+  else $('#mw').classList.add('in');
+}
+WORDS_AR.forEach((ar,i)=>{const b=document.createElement('button');b.textContent=ar;b.onclick=()=>pick(i);wbox.append(b);wbox.append(' ')});
+pick(1);
+
+/* ---------- light pulses that travel down the beam ---------- */
+const pulses=[];let clock=0;
+const pulse=(size,dur,delay=0,land)=>pulses.push({t:clock+delay,dur,size,land});
+
+/* ---------- three forms ---------- */
+const FORMS_AR=['نَزَلَ','<i>أَ</i>نزَلَ','نَ\u200d<i>\u200dزَّ</i>لَ'];
+let form=0;
+function playForm(i,withPulse=true){
+  form=i;const st=$('#fstage');st.textContent='';
+  const n=i===2?6:1;
+  for(let k=0;k<n;k++){const s=document.createElement('span');s.className='fw ar m'+i;s.lang='ar';s.dir='rtl';s.style.setProperty('--i',k);s.innerHTML=FORMS_AR[i];st.append(s);
+    if(withPulse)pulse([.75,1.9,.55][i],[1,.85,.65][i],k*.24)}
+  const f=I18N[curLang].forms[i];
+  $('#ft').textContent=f[0];$('#fp').textContent=f[1];
+  $$('#tabs button').forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
+}
+$$('#tabs button').forEach((b,i)=>b.onclick=()=>playForm(i,true));
+playForm(0,true);
+new IntersectionObserver(e=>{if(e[0].isIntersecting)playForm(form,true)},{threshold:.6}).observe($('#fstage'));
+
+/* ---------- comparison ---------- */
+const col=n=>$$('#tbl tr').map(r=>r.children[n].firstElementChild);
+function dropCol(n){col(n).forEach((c,i)=>{c.style.setProperty('--dl',n?i*420+'ms':'0ms');again(c,'go')})}
+$$('#tbl th button').forEach((b,n)=>b.onclick=()=>dropCol(n));
+let seen=false;
+new IntersectionObserver(e=>{const on=e[0].isIntersecting;if(on&&!seen){dropCol(0);setTimeout(()=>dropCol(1),700)}seen=on},{threshold:.25}).observe($('#tbl'));
+
+/* ---------- years ---------- */
+const yearIn=$('#year'),stagesEl=$('#stages');let years=0,shown=-1,capI=-1;
+function setYears(y){
+  years=y;yearIn.value=y;yearIn.style.setProperty('--f',y/23*100+'%');
+  const n=Math.floor(y+.001);
+  if(n!==shown){shown=n;$('#num').innerHTML='<span>'+n+'</span>';yearIn.setAttribute('aria-valuetext',I18N[curLang].yearText(n))}
+  const caps=I18N[curLang].caps;
+  let c=0;caps.forEach((x,i)=>{if(n>=x[0])c=i});
+  if(c!==capI){capI=c;$('#cq').textContent=caps[c][1];$('#cr').textContent=caps[c][2]}
+}
+yearIn.addEventListener('input',()=>{
+  const v=+yearIn.value;
+  scrollTo({top:stagesEl.offsetTop+(.05+.85*v/23)*(stagesEl.offsetHeight-innerHeight),behavior:'instant'});
+});
+
+/* ---------- good news and warning ---------- */
+const splitIn=$('#split'),msg=$('#msg');let split=.5;
+function setSplit(){
+  const v=splitIn.value/100;split=(v*(innerWidth-56)+28)/innerWidth;
+  msg.style.setProperty('--s',split*100+'%');
+  $('#lw').style.fontWeight=Math.round(220+640*v);$('#ln').style.fontWeight=Math.round(860-640*v);
+}
+splitIn.addEventListener('input',setSplit);setSplit();
+
+/* ---------- pointer ---------- */
+const ptr={x:.5,y:.5,sx:.5,sy:.5,v:0};let crossed=0,heldOn=false,truthTime=0;
+const beamX=()=>innerWidth>innerHeight?.74:.89;
+addEventListener('pointermove',e=>{
+  const nx=e.clientX/innerWidth,ny=1-e.clientY/innerHeight,b=beamX();
+  ptr.v=clamp(ptr.v+(nx-ptr.x)*9,-1.6,1.6);
+  if((nx-b)*(ptr.x-b)<0&&inTruth())crossed++;
+  ptr.x=nx;ptr.y=ny;
+},{passive:true});
+const truthEl=$('#truth');
+const inTruth=()=>{const r=truthEl.getBoundingClientRect();return r.top<innerHeight*.3&&r.bottom>innerHeight*.6};
+
+/* ---------- scene keyframes ---------- */
+let KEYS=[];
+function buildKeys(){
+  const vh=innerHeight,wide=innerWidth>vh;
+  const at=(id,f)=>{const e=$(id);return e.offsetTop+f*Math.max(0,e.offsetHeight-vh)};
+  const rx=wide?.5:0,rs=wide?Math.min(2.25,1.55*innerWidth/vh):1.2;
+  let p={alt:27.5,pitch:-.02,day:.02,beam:1,land:.2,form:0,rx,ry:wide?1.8:2.5,rs,tilt:.35,ra:.8,la:0,storm:0,cov:.40,sl:.4,sb:0,st:0};
+  KEYS=[];const add=(y,o)=>{p={...p,...o};KEYS.push([y,p])};
+  add(0,{});
+  add(at('#verse',0),{alt:26.6,pitch:.2,day:.07,beam:0,sl:0,sb:.3});
+  add(at('#forms',0),{alt:25.6,pitch:.04,day:.13,beam:1,sl:wide?.55:.4,sb:.35});
+  add(at('#whole',0),{alt:25,pitch:.08,day:.19,beam:0,ra:1,sb:wide?.2:.8});
+  add(at('#whole',.32),{form:1,ry:wide?1.9:2.5});
+  add(at('#whole',1),{ry:wide?-.35:1.35,alt:23.2,day:.25,tilt:.55});
+  add(at('#stages',0)-vh*.45,{alt:9,pitch:.1,day:.38,ry:wide?2.2:3.1,tilt:.95,cov:.47,sb:.2});
+  add(at('#stages',0),{alt:2.3,pitch:.17,day:.42,ry:wide?2.75:3.35,tilt:1.12,la:1,cov:.53,sl:wide?.62:.3,sb:.35,st:.3});
+  add(at('#stages',1),{day:.6});
+  add(at('#compare',0),{pitch:.36,ra:0,la:.8,sl:.35,st:.62,sb:.3,day:.62});
+  add(at('#truth',0),{pitch:.18,beam:1,land:.2,day:.7,sl:.6,st:.42,sb:0});
+  add(at('#truth',1),{});
+  add(at('#msg',0)+vh*.05,{storm:1,beam:0,day:.84,sl:0,st:.55,la:.35});
+  add(at('#msg',1),{});
+  add(at('#end',0),{storm:0,day:.95,pitch:.3,st:.6,la:.7});
+}
+function target(y){
+  let i=0;while(i<KEYS.length-2&&y>KEYS[i+1][0])i++;
+  const [a,A]=KEYS[i],[b,B]=KEYS[i+1];let k=clamp((y-a)/Math.max(1,b-a));k=k*k*(3-2*k);
+  const o={};for(const n in A)o[n]=A[n]+(B[n]-A[n])*k;return o;
+}
+
+/* ---------- language cycler (EN → NO → FR → UR) ---------- */
+const langBtn=$('#langToggle');
+function setLanguage(lang,persist=true){
+  if(!I18N[lang])lang='en';
+  curLang=lang;
+  if(persist)try{localStorage.setItem(LANG_KEY,lang);}catch(_){}
+  const L=I18N[lang];
+  root.lang=lang;
+  document.title=L.docTitle;
+  const backLink=$('#backLink');
+  if(backLink)backLink.setAttribute('aria-label',L.backLabel);
+  if(langBtn){
+    langBtn.innerHTML=FLAG_SVGS[lang];
+    langBtn.setAttribute('aria-label',L.toggleAria);
+    langBtn.setAttribute('title',L.toggleAria);
+  }
+  $('#heroSr').textContent=L.heroSr;
+  const setK=(sel,txt)=>{
+    const el=$(sel);if(!el)return;
+    const wasIn=el.classList.contains('in');
+    kin(el,txt,el.dataset.k||'words');
+    if(wasIn)el.classList.add('in');
+  };
+  setK('#paD',L.paD);
+  setK('#pbD',L.pbD);
+  $('#heroCite').textContent=L.heroCite;
+  $('#verseTip').textContent=L.verseTip;
+  pick(curWordIdx,false);
+  setK('#formsH',L.formsH);
+  $$('#tabs .tlabel').forEach((s,i)=>{if(L.tabs[i])s.textContent=L.tabs[i];});
+  $('#ft').textContent=L.forms[form][0];
+  $('#fp').textContent=L.forms[form][1];
+  setK('#wholeH',L.wholeH);
+  $('#wholeP1').textContent=L.wholeP1;
+  $('#wholeP2').textContent=L.wholeP2;
+  $('#wholeQ').textContent=L.wholeQ;
+  setK('#stagesH',L.stagesH);
+  $('#stagesP').textContent=L.stagesP;
+  $('#yearLabel').textContent=L.yearLabel;
+  $('#dialL').textContent=L.dialL;
+  $('#dialR').textContent=L.dialR;
+  capI=-1;shown=-1;setYears(years);
+  setK('#compareH',L.compareH);
+  $('#th0').setAttribute('aria-label',L.th0Aria);
+  $('#th1').setAttribute('aria-label',L.th1Aria);
+  L.rows.forEach(([a,b],i)=>{$('#tr'+i+'0').textContent=a;$('#tr'+i+'1').textContent=b;});
+  $('#cmpN1').textContent=L.cmpN1;
+  $('#cmpN2').textContent=L.cmpN2;
+  $('#cmpN3').textContent=L.cmpN3;
+  setK('#truthH1',L.truthH1);
+  setK('#truthH2',L.truthH2);
+  $('#truthP').textContent=L.truthP;
+  $('#truthTry').textContent=L.truthTry;
+  if(heldOn){kin($('#held'),L.heldText,'words');$('#held').classList.add('in');}
+  $('#msgQ').textContent=L.msgQ;
+  $('#lw').textContent=L.warnTitle;
+  $('#warnP').textContent=L.warnP;
+  $('#ln').textContent=L.newsTitle;
+  $('#newsP').textContent=L.newsP;
+  $('#splitLabel').textContent=L.splitLabel;
+  $('#endTrans').textContent=L.endTrans;
+  setK('#endReached',L.endReached);
+  $('#backTop').textContent=L.backTop;
+  $('#closeSmall').textContent=L.closeSmall;
+  const wa=$('#waShareBtn'),waLbl=$('#waShareLabel');
+  if(wa){
+    wa.href=`https://api.whatsapp.com/send?text=${encodeURIComponent(L.waText)}`;
+    wa.setAttribute('aria-label',L.waLabel);
+  }
+  if(waLbl)waLbl.textContent=L.waLabel;
+  updateAudioLabels();
+  buildKeys();
+}
+langBtn.addEventListener('click',()=>{
+  const next=LANG_ORDER[(LANG_ORDER.indexOf(curLang)+1)%LANG_ORDER.length];
+  setLanguage(next,true);
+});
+
+/* ---------- WebGL ---------- */
+const cv=$('#gl');
+const gl=cv.getContext('webgl2',{alpha:false,antialias:true,powerPreference:'high-performance'});
+const heroIn=()=>{$$('#hero .k').forEach(e=>e.classList.add('in'))};
+setLanguage(curLang,false);
+if(!gl){document.body.classList.add('nogl');cv.remove();heroIn();buildKeys();
+  addEventListener('scroll',()=>setYears(clamp(((scrollY-stagesEl.offsetTop)/(stagesEl.offsetHeight-innerHeight)-.05)/.85)*23));
+  setYears(0);heldOn=true;kin($('#held'),I18N[curLang].heldNoGL,'words');$('#held').classList.add('in');return}
+
+const HEAD=`#version 300 es
+precision highp float;precision highp sampler3D;
+#define F 1.5
+`;
+const NEAR=`
+float HN(vec2 p){
+  float b=smoothstep(16.,25.,p.y)*(1.-smoothstep(36.,62.,p.y));
+  return .22*sin(p.x*.32+1.)*cos(p.y*.25)+.1*sin(p.x*.7+p.y*.55)-b*(1.7+.45*sin(p.x*.19+.6));
+}`;
+const FULL=`#version 300 es
+void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(p*2.-1.,0.,1.);}`;
+
+const SCENE=HEAD+`
+uniform vec2 uR;uniform float uT,uAlt,uPitch,uDay,uStorm,uSplit,uGrow,uFlash,uCov,uCx;uniform vec3 uSun;uniform sampler3D uN;
+out vec4 o;float gS;
+const float CB=14.,CT=20.5,WL=-.85;
+float n3(vec3 p){return textureLod(uN,p,0.).r;}
+${NEAR}
+float H(vec2 p){
+  float h=HN(p),k=smoothstep(42.,120.,p.y);
+  if(k>0.){float n=n3(vec3(p*.0105,.3));h+=k*(pow(n,1.5)*22.+(n3(vec3(p*.043,.7))-.5)*4.5);}
+  return h;
+}
+vec3 sky(vec3 rd){
+  float y=max(rd.y,0.);
+  vec3 z=mix(vec3(.018,.024,.13),vec3(.025,.15,.31),uDay);
+  vec3 m=mix(vec3(.11,.07,.31),vec3(.09,.33,.46),uDay);
+  vec3 h=mix(vec3(.62,.23,.33),vec3(.98,.62,.34),uDay);
+  vec3 c=mix(h,m,smoothstep(0.,.25,y));
+  c=mix(c,z,smoothstep(.14,.75,y));
+  float s=max(dot(rd,uSun),0.);
+  c+=vec3(1.,.46,.2)*(pow(s,7.)*.17+pow(s,45.)*.32)*(.55+.45*uDay);
+  c+=vec3(1.,.86,.62)*(pow(s,900.)*1.2+smoothstep(.9993,.9997,s)*2.)*smoothstep(.12,.4,uDay);
+  vec3 st=mix(vec3(.19,.215,.25),vec3(.04,.052,.08),smoothstep(0.,.5,y));
+  return mix(c,st+uFlash*vec3(.1,.12,.17),gS);
+}
+float dens(vec3 p,bool hi){
+  float h=(p.y-CB)/(CT-CB);
+  if(h<0.||h>1.)return 0.;
+  vec3 q=p+vec3(uT*.12,0.,uT*.38);
+  float n=.56*n3(q*.028)+.44*n3(q*vec3(.0107,.02,.0107)+.37);
+  if(hi)n+=(n3(q*.113)-.5)*.27;
+  float cov=mix(uCov,.33,gS);
+  return clamp((n-cov-.3*h*h-.3*(1.-smoothstep(0.,.16,h)))*3.6,0.,1.);
+}
+void main(){
+  vec2 uv=(2.*gl_FragCoord.xy-uR)/uR.y;
+  float sx=gl_FragCoord.x/uR.x;
+  gS=uStorm*(1.-smoothstep(-.035,.035,sx-uSplit));
+  float c0=cos(uPitch),s0=sin(uPitch);
+  vec3 rd=normalize(vec3(uv.x,uv.y*c0+F*s0,F*c0-uv.y*s0));
+  if(abs(rd.y)<1e-4)rd.y=1e-4;
+  vec3 ro=vec3(uCx,uAlt,0.);
+  vec3 col=sky(rd);
+  vec3 fogc=sky(normalize(vec3(rd.x,.035,rd.z)));
+  if(rd.y<0.)col=fogc*mix(1.,.45,smoothstep(0.,.5,-rd.y));
+  bool hit=false;
+  vec3 sunC=mix(vec3(.55,.3,.32),vec3(1.5,.98,.56),uDay)*(1.-gS*.88);
+  vec3 amb=mix(vec3(.13,.12,.26),vec3(.27,.36,.46),uDay)*(1.-.5*gS)+uFlash*gS*vec3(.5,.6,.8);
+  if(uAlt<CB+1.&&rd.y<.34){
+    float t=2.,pt=2.;
+    for(int i=0;i<72;i++){
+      vec3 p=ro+rd*t;float d=p.y-max(H(p.xz),WL);
+      if(d<0.){hit=true;break;}
+      pt=t;t+=max(d*.68,.03*t);
+      if(t>210.)break;
+    }
+    if(hit){
+      float a=pt,b=t;
+      for(int i=0;i<6;i++){float m=.5*(a+b);vec3 p=ro+rd*m;if(p.y<max(H(p.xz),WL))b=m;else a=m;}
+      t=.5*(a+b);vec3 p=ro+rd*t;float hh=H(p.xz);vec3 g;
+      if(hh<WL){
+        float w1=n3(vec3(p.x*.09,p.z*.2,uT*.05))-.5,w2=n3(vec3(p.x*.21+.4,p.z*.4,uT*.08))-.5;
+        vec3 n=normalize(vec3((w1+w2)*.07,1.,(w1-w2)*.13));
+        vec3 r=reflect(rd,n);r.y=abs(r.y)+.01;
+        float fr=.2+.8*pow(1.-max(dot(-rd,n),0.),4.);
+        g=mix(vec3(.015,.07,.09),sky(r),fr);
+        g*=mix(.52,1.,smoothstep(.05,.2,r.y));
+        g+=sunC*pow(max(dot(r,uSun),0.),260.)*.9;
+      }else{
+        float e=.015*t+.03;
+        vec3 n=normalize(vec3(hh-H(p.xz+vec2(e,0.)),e,hh-H(p.xz+vec2(0.,e))));
+        float a1=n3(p*.21),a2=n3(vec3(p.xz*.9,.4));
+        vec3 dry=mix(vec3(.17,.10,.065),vec3(.36,.23,.14),a1)*(.72+.5*a2);
+        vec3 grn=mix(vec3(.035,.11,.03),vec3(.14,.25,.06),a1)*(.75+.5*a2);
+        float gm=smoothstep(0.,.35,uGrow*1.4-n3(vec3(p.xz*.05,.2)));
+        vec3 al=mix(dry,grn,gm);
+        float mt=smoothstep(55.,95.,p.z);
+        vec3 rock=mix(vec3(.13,.12,.17),vec3(.28,.23,.23),a1);
+        rock=mix(mix(rock,grn*1.1,gm*.7*(1.-smoothstep(3.,9.,p.y))),rock,smoothstep(.55,.35,.0));
+        rock=mix(rock,vec3(.8,.84,.9),smoothstep(10.,14.5,p.y+a1*3.)*smoothstep(.35,.7,n.y));
+        al=mix(al,rock,mt);
+        g=al*(sunC*(max(dot(n,uSun),0.)*1.5+.12)+amb*(.6+.4*n.y));
+      }
+      col=mix(g,fogc,1.-exp(-pow(t*.0082,1.45)));
+    }
+  }
+  float tr=1.;vec3 acc=vec3(0.);
+  float t0=(CB-ro.y)/rd.y,t1=(CT-ro.y)/rd.y;
+  float ta=max(min(t0,t1),0.),tb=max(t0,t1);
+  if(tb>ta&&ta<150.&&!hit){
+    float len=min(tb-ta,95.);
+    float j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+    float s=max(dot(rd,uSun),0.);
+    vec3 cs=mix(mix(vec3(.085,.065,.24),vec3(.12,.19,.29),uDay),vec3(.035,.043,.065),gS);
+    vec3 ca=mix(mix(vec3(.25,.18,.45),vec3(.30,.39,.48),uDay),vec3(.11,.13,.165),gS)+uFlash*gS*vec3(.35,.42,.6);
+    vec3 cl=mix(vec3(.95,.36,.38),vec3(1.15,.68,.38),uDay)*(.42+1.1*pow(s,7.))*(1.-.95*gS);
+    for(int i=0;i<40;i++){
+      float a=(float(i)+j)/40.,t=ta+len*pow(a,1.4),st=len*1.4*pow(a+.001,.4)/40.;
+      vec3 p=ro+rd*t;float d=dens(p,true);
+      if(d>.01){
+        float l=dens(p+uSun*1.7+vec3(0.,.5,0.),false),h=(p.y-CB)/(CT-CB);
+        float lit=clamp(.42+d*.7-l*1.05,0.,1.);
+        vec3 c=mix(cs,ca,clamp(h*1.5,0.,1.))+cl*lit*(.35+.75*h);
+        c=mix(c,fogc,1.-exp(-t*.0105));
+        float al=1.-exp(-d*st*1.05);
+        acc+=c*al*tr;tr*=1.-al;if(tr<.02)break;
+      }
+    }
+    float fd=1.-smoothstep(85.,150.,ta);
+    acc*=fd;tr=mix(1.,tr,fd);
+  }
+  col=col*tr+acc;
+  o=vec4(sqrt(clamp(col*.8,0.,1.)),hit?0.:tr);
+}`;
+
+const COMP=HEAD+`
+uniform sampler2D uS;uniform sampler3D uN;uniform vec2 uR,uTx;uniform float uT,uDay,uStorm,uSplit,uFlash,uBolt,uSeed,uBeam,uBx,uLand;uniform vec3 uSc;uniform vec2 uP[8];
+out vec4 o;
+float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n3(vec3 p){return textureLod(uN,p,0.).r;}
+void main(){
+  vec2 uv=gl_FragCoord.xy/uR;float asp=uR.x/uR.y;
+  vec4 s=.25*(texture(uS,uv+uTx*vec2(.5,.5))+texture(uS,uv+uTx*vec2(-.5,.5))+texture(uS,uv+uTx*vec2(.5,-.5))+texture(uS,uv-uTx*.5));
+  vec3 c=s.rgb*s.rgb*1.25;
+  float night=pow(1.-uDay,3.);
+  if(night>.02){
+    for(int k=0;k<2;k++){
+      vec2 g=gl_FragCoord.xy/uR.y*(k==0?95.:52.)+float(k)*17.;vec2 id=floor(g),f=fract(g)-.5;
+      float h=h2(id);
+      if(h>.86){vec2 of=(vec2(h2(id+3.1),h2(id+7.7))-.5)*.7;float d=length(f-of);
+        float r=mix(.05,.10,h2(id+1.7));
+        c+=mix(vec3(.75,.85,1.),vec3(1.,.86,.7),h2(id+5.))*(1.-smoothstep(0.,r,d))*(.55+.45*sin(uT*(1.+3.*h2(id))+h*90.))*s.a*night*smoothstep(.35,.9,uv.y);}
+    }
+  }
+  float gs=uStorm*(1.-smoothstep(-.03,.03,uv.x-uSplit));
+  if(gs>.01){
+    for(int k=0;k<3;k++){
+      float fk=float(k);
+      vec2 q=vec2((uv.x*asp+uv.y*.1)*(46.+34.*fk),uv.y*(1.7+fk*.7)+uT*(2.9+fk*.8));
+      float id=floor(q.x);q.y+=h2(vec2(id,fk))*9.;
+      float f=fract(q.y),x=abs(fract(q.x)-.5);
+      c+=vec3(.55,.66,.8)*smoothstep(.0,.35,f)*(1.-smoothstep(.35,.42,f))*(1.-smoothstep(.02,.09,x))*step(.45,h2(vec2(id,floor(q.y))))*.15*gs;
+    }
+    float lx=uBolt+(n3(vec3(uv.y*.7,uSeed,.5))-.5)*.2+(n3(vec3(uv.y*3.1,uSeed,.2))-.5)*.05;
+    float b=.0014/(abs(uv.x-lx)+.0012);
+    c+=vec3(.7,.8,1.)*b*b*uFlash*gs*smoothstep(.35,.39,uv.y);
+  }
+  c*=1.-uSc.x*.68*(1.-smoothstep(.06,.7,uv.x));
+  c*=1.-uSc.y*.72*(1.-smoothstep(.2,.66,uv.y));
+  c*=1.-uSc.z*.66*smoothstep(.34,.72,uv.y);
+  if(uBeam>.005){
+    float bx=(uv.x-uBx)*asp,ax=abs(bx);
+    float du=.55+.75*n3(vec3(bx*3.,uv.y*.7+uT*.11,uT*.02));
+    float m=smoothstep(uLand-.004,uLand+.03,uv.y);
+    float core=exp(-pow(bx/.0032,2.)),mid=exp(-pow(bx/.016,2.));
+    vec3 L=vec3(1.,.96,.86)*core*1.1+vec3(1.,.74,.4)*mid*.5*du+vec3(1.,.5,.32)*exp(-ax*11.)*.26*du+vec3(.8,.4,.5)*exp(-ax*3.6)*.09;
+    c+=L*m*uBeam;
+    float dy=uv.y-uLand,pool=exp(-length(vec2(bx*1.05,dy*4.6))*8.);
+    c+=vec3(1.,.72,.42)*pool*.75*uBeam;
+    for(int i=0;i<8;i++){
+      float z=uP[i].y;if(z<=0.)continue;
+      float q=uP[i].x;
+      if(q<1.){
+        float y=1.08-q*(1.08-uLand),e=uv.y-y;
+        float tail=e>0.?exp(-e*(5./z))*exp(-pow(bx/(.008*z+.004),2.)):0.;
+        float hd=exp(-dot(vec2(bx,e),vec2(bx,e))/(.00045*z*z));
+        c+=(vec3(1.,.93,.78)*(hd*2.2+tail*.9)+vec3(1.,.55,.3)*exp(-length(vec2(bx,e))*13./z)*.5)*uBeam;
+      }else{
+        float k=q-1.,rr=length(vec2(bx,dy*3.4));
+        float ring=exp(-pow((rr-k*.42*z)/(.018+.03*k),2.));
+        c+=vec3(1.,.78,.46)*(ring*.7+exp(-rr*7./z)*1.1)*pow(max(1.-k,0.),2.)*uBeam;
+      }
+    }
+  }
+  c=c/(1.+c*.16);
+  c=pow(max(c,0.),vec3(.8));
+  vec2 v=uv-.5;c*=1.-dot(v,v)*.42;
+  c+=(h2(gl_FragCoord.xy+fract(uT)*61.)-.5)*.022;
+  o=vec4(c,1.);
+}`;
+
+const PROJ=`
+uniform float uAlt,uPitch,uAsp,uCx;
+vec3 view(vec3 w){w-=vec3(uCx,uAlt,0.);float c=cos(uPitch),s=sin(uPitch);return vec3(w.x,w.y*c-w.z*s,w.z*c+w.y*s);}
+vec4 clip(vec3 v){return vec4(v.x*F/uAsp,v.y*F,1.0101*v.z-.4,v.z);}`;
+const BLADE=NEAR+PROJ+`
+uniform float uT,uStorm,uSplit,uL[23];uniform vec3 uPt;
+vec3 ground(vec2 n){float z=mix(3.7,19.5,n.y),x=n.x*(z*uAsp/F*1.14+.5);return vec3(x,HN(vec2(x,z)),z);}
+vec3 blade(vec4 I,vec4 J,float t,out float g){
+  vec3 b=ground(I.xy);
+  g=smoothstep(I.z*.45,I.z*.45+.55,uL[int(I.w+.5)]);
+  float h=J.x*g;
+  float w=sin(uT*1.25+b.x*.55+b.z*.4)*.5+sin(uT*2.6+b.x*1.6+I.z*6.3)*.2;
+  vec4 q=clip(view(b));float d=q.x/q.w*.5+.5-uPt.x;
+  float push=uPt.z*exp(-d*d*60.);
+  float sd=uStorm*(1.-smoothstep(-.04,.04,q.x/q.w*.5+.5-uSplit));
+  float k=(I.z-.5)*.55+w*(.2+.25*sd)-sd*.35+push*.9;
+  return b+vec3(k*t*t*h,h*(t-.2*min(k*k,1.5)*t*t),0.);
+}`;
+const GVS=HEAD+BLADE+`
+layout(location=0) in vec2 aV;layout(location=1) in vec4 aI;layout(location=2) in vec4 aJ;
+out float vT,vZ,vHue,vS,vX;
+void main(){
+  float g;vec3 p=blade(aI,aJ,aV.y,g);
+  p.x+=aV.x*aJ.y*(1.-aV.y*aV.y*.96)*(.55+.09*p.z)*smoothstep(0.,.25,g);
+  gl_Position=g<.01?vec4(2.,2.,2.,1.):clip(view(p));
+  vT=aV.y;vZ=p.z;vHue=aJ.z;vX=gl_Position.x/gl_Position.w*.5+.5;
+  vS=uStorm*(1.-smoothstep(-.035,.035,vX-uSplit));
+}`;
+const GFS=HEAD+`
+in float vT,vZ,vHue,vS,vX;uniform float uDay,uFlash,uSunX,uLeft;out vec4 o;
+void main(){
+  vec3 a=vec3(.012,.05,.022),b=mix(vec3(.07,.24,.07),vec3(.17,.29,.06),vHue),t=mix(vec3(.36,.52,.13),vec3(.72,.6,.22),vHue*vHue);
+  vec3 c=mix(a,b,smoothstep(0.,.6,vT));
+  float back=exp(-pow((vX-uSunX)*1.9,2.));
+  c=mix(c,t,smoothstep(.35,1.,vT)*(.35+.65*back));
+  c*=mix(.62,1.12,uDay);c+=vec3(.55,.27,.06)*back*vT*vT*.42*uDay;
+  vec3 hz=mix(vec3(.42,.28,.33),vec3(.72,.55,.36),uDay);
+  c=mix(c,hz,smoothstep(8.,22.,vZ)*.32);
+  vec3 st=vec3(dot(c,vec3(.3,.5,.2)))*vec3(.36,.47,.5)+c*.12;
+  c=mix(c,st+uFlash*vec3(.1,.13,.17)*vT,vS);
+  c*=1.-uLeft*.45*(1.-smoothstep(.06,.7,vX));
+  o=vec4(pow(c,vec3(.85)),1.);
+}`;
+const FVS=HEAD+BLADE+`
+layout(location=0) in vec2 aV;layout(location=1) in vec4 aI;layout(location=2) in vec4 aJ;
+out vec2 vC;out float vK,vS,vZ,vR;
+void main(){
+  float g;vec3 p=blade(aI,aJ,1.,g);float op=smoothstep(.55,1.,g);
+  float r=(.07+.055*fract(aI.z*7.3))*op*(1.+p.z*.03);
+  p.xy+=aV*r*vec2(1.,.78);p.z-=.03;
+  gl_Position=op<.02?vec4(2.,2.,2.,1.):clip(view(p));
+  vC=aV;vK=aJ.z;vR=aI.z*6.28;vZ=p.z;
+  vS=uStorm*(1.-smoothstep(-.035,.035,gl_Position.x/gl_Position.w*.5+.5-uSplit));
+}`;
+const FFS=HEAD+`
+in vec2 vC;in float vK,vS,vZ,vR;uniform float uDay;out vec4 o;
+void main(){
+  float r=length(vC),a=atan(vC.y,vC.x)+vR;
+  float n=vK<.35?5.:vK<.6?8.:vK<.8?6.:11.;
+  float pt=.64+.33*pow(abs(cos(a*n*.5)),.65);
+  float al=1.-smoothstep(pt-.07,pt+.02,r);if(al<.06)discard;
+  vec3 A,B,C;
+  if(vK<.35){A=vec3(.95,.2,.12);B=vec3(.62,.04,.09);C=vec3(.09,.03,.08);}
+  else if(vK<.6){A=vec3(1.,.95,.86);B=vec3(.82,.76,.86);C=vec3(1.,.68,.1);}
+  else if(vK<.8){A=vec3(.56,.42,.98);B=vec3(.28,.16,.68);C=vec3(1.,.85,.4);}
+  else{A=vec3(1.,.74,.16);B=vec3(.93,.42,.06);C=vec3(.42,.17,.04);}
+  vec3 c=mix(B,A,smoothstep(.12,.85,r));
+  c*=.8+.2*cos(a*n)*smoothstep(.2,.6,r);c*=.84+.26*vC.y;
+  c=mix(c,C,1.-smoothstep(.17,.25,r));
+  c*=mix(.68,1.08,uDay);
+  c=mix(c,vec3(.7,.52,.38),smoothstep(9.,24.,vZ)*.3);
+  c=mix(c,vec3(dot(c,vec3(.3,.5,.2)))*vec3(.42,.5,.55)+c*.15,vS);
+  o=vec4(c,al);
+}`;
+const PVS=HEAD+NEAR+PROJ+`
+layout(location=0) in vec3 aH;layout(location=1) in vec4 aS;layout(location=2) in vec3 aL;
+uniform float uT,uForm,uTrace,uRA,uLA,uScl,uTilt,uSpin,uPx,uG[23];uniform vec3 uC;uniform vec2 uLook;
+out float vA,vK;out vec3 vC;
+void main(){
+  float c=cos(uSpin),s=sin(uSpin);vec3 h=vec3(c*aH.x-s*aH.y,s*aH.x+c*aH.y,aH.z);
+  float a=uTilt+uLook.y;c=cos(a);s=sin(a);h=vec3(h.x,h.y*c-h.z*s,h.y*s+h.z*c);
+  c=cos(uLook.x);s=sin(uLook.x);h=vec3(h.x*c+h.z*s,h.y,h.z*c-h.x*s);
+  h=h*uScl+uC;
+  vec3 sc=vec3((aS.x*2.-1.)*4.4*uAsp,aS.y*4.6-.5,6.);
+  float k=smoothstep(aS.z*.45,aS.z*.45+.55,uForm);
+  vec3 p=mix(sc,h,k);p.xy+=vec2(sin(aS.z*40.),cos(aS.z*40.))*k*(1.-k)*2.4;
+  float f=uTrace>.5?0.:clamp(uG[int(aS.w+.5)]*1.55-aS.z*.55,0.,1.);
+  float lz=mix(3.7,19.5,aL.y),lx=aL.x*(lz*uAsp/F*1.14+.5);
+  vec3 g=view(vec3(lx,HN(vec2(lx,lz))+aL.z,lz));
+  float q=f*f;p=mix(p,g,q);
+  p.x+=sin(uT*1.1+aS.z*50.)*.05*step(.999,f);
+  gl_Position=clip(p);gl_Position.z=0.;
+  float tw=.5+.5*sin(uT*(1.2+aS.x*3.)+aS.y*60.),sk=4.*f*(1.-f);
+  gl_PointSize=uPx*mix(2.6+2.6*tw*aS.y,4.6+1.6*tw,k)*(1.+4.6*sk)*mix(1.,1.25,f);
+  float hm=mix(.25+.5*tw*aS.y,.62+.38*tw,k)*uRA;
+  vA=uTrace>.5?hm*.2*k:mix(hm,(.14+.5*tw*tw)*uLA,smoothstep(.85,1.,f))*(1.+sk*.5);
+  vK=sk;
+  vC=mix(mix(vec3(1.,.9,.72),vec3(1.,.68,.34),aS.x),vec3(.5,1.,.82),smoothstep(.0,.5,f)*.8);
+}`;
+const PFS=HEAD+`
+in float vA,vK;in vec3 vC;out vec4 o;
+void main(){vec2 p=gl_PointCoord*2.-1.;p.x*=1.+vK*6.;float d=dot(p,p);
+  float a=exp(-d*5.)*(1.-smoothstep(.6,1.,d));o=vec4((vC*a+vec3(1.)*exp(-d*22.)*.5)*vA,1.);}`;
+const DVS=HEAD+`
+layout(location=0) in vec4 aD;uniform float uPx,uBx,uAsp,uA;out float vA;
+void main(){gl_Position=vec4(aD.xy*2.-1.,0.,1.);gl_PointSize=uPx*(2.5+aD.z*6.);
+  vA=uA*(.1+.9*exp(-abs(aD.x-uBx)*uAsp*6.5))*(.3+.7*aD.z);}`;
+const DFS=HEAD+`in float vA;out vec4 o;void main(){vec2 p=gl_PointCoord*2.-1.;float d=dot(p,p);o=vec4(vec3(1.,.8,.52)*exp(-d*4.)*(1.-smoothstep(.6,1.,d))*vA,1.);}`;
+
+function program(vs,fs){
+  const p=gl.createProgram();
+  for(const [t,s] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){
+    const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);
+    if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(h));
+    gl.attachShader(p,h);
+  }
+  gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))console.error(gl.getProgramInfoLog(p));
+  return {p,l:{}};
+}
+function set(P,o){
+  for(const n in o){
+    if(!(n in P.l))P.l[n]=gl.getUniformLocation(P.p,n);
+    const l=P.l[n],v=o[n];if(!l)continue;
+    if(typeof v==='number')gl.uniform1f(l,v);
+    else if(v instanceof Float32Array)n==='uP'?gl.uniform2fv(l,v):gl.uniform1fv(l,v);
+    else v.length===2?gl.uniform2f(l,...v):gl.uniform3f(l,...v);
+  }
+}
+const pScene=program(FULL,SCENE),pComp=program(FULL,COMP),pGrass=program(GVS,GFS),pFlower=program(FVS,FFS),pPts=program(PVS,PFS),pDust=program(DVS,DFS);
+gl.useProgram(pScene.p);gl.uniform1i(gl.getUniformLocation(pScene.p,'uN'),0);
+gl.useProgram(pComp.p);gl.uniform1i(gl.getUniformLocation(pComp.p,'uN'),0);gl.uniform1i(gl.getUniformLocation(pComp.p,'uS'),1);
+
+/* tiling 3D noise */
+(()=>{
+  const S=64,R=32,r=Float32Array.from({length:R**3},rnd),f=new Float32Array(S**3);
+  [[4,.54],[8,.28],[16,.18]].forEach(([p,w],o)=>{
+    const I=[],J=[],K=[];
+    for(let i=0;i<S;i++){const g=i*p/S,a=Math.floor(g),t=g-a;I[i]=a%p+o*5;J[i]=(a+1)%p+o*5;K[i]=t*t*(3-2*t)}
+    let n=0;
+    for(let z=0;z<S;z++)for(let y=0;y<S;y++){
+      const a=I[y]*R+I[z]*R*R,b=J[y]*R+I[z]*R*R,c=I[y]*R+J[z]*R*R,d=J[y]*R+J[z]*R*R,ky=K[y],kz=K[z];
+      for(let x=0;x<S;x++,n++){
+        const i=I[x],j=J[x],k=K[x],m=(q)=>r[i+q]+(r[j+q]-r[i+q])*k;
+        const u=m(a),v=m(b),s=m(c),t=m(d),e=u+(v-u)*ky,g=s+(t-s)*ky;f[n]+=w*(e+(g-e)*kz);
+      }
+    }
+  });
+  let lo=9,hi=-9;for(const v of f){if(v<lo)lo=v;if(v>hi)hi=v}
+  const d=Uint8Array.from(f,v=>(v-lo)/(hi-lo)*255);
+  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_3D,gl.createTexture());gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+  gl.texImage3D(gl.TEXTURE_3D,0,gl.R8,S,S,S,0,gl.RED,gl.UNSIGNED_BYTE,d);
+  gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  for(const w of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T,gl.TEXTURE_WRAP_R])gl.texParameteri(gl.TEXTURE_3D,w,gl.REPEAT);
+})();
+
+/* geometry */
+function vao(list){
+  const v=gl.createVertexArray();gl.bindVertexArray(v);const bufs=[];
+  list.forEach(([data,size,div,dyn],i)=>{const b=gl.createBuffer();bufs.push(b);gl.bindBuffer(gl.ARRAY_BUFFER,b);
+    gl.bufferData(gl.ARRAY_BUFFER,data,dyn?gl.DYNAMIC_DRAW:gl.STATIC_DRAW);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,size,gl.FLOAT,false,0,0);if(div)gl.vertexAttribDivisor(i,1)});
+  gl.bindVertexArray(null);return {v,bufs};
+}
+const empty=gl.createVertexArray();
+const NG=23,centers=[];
+for(let i=0;i<NG;i++){let best,bd=-1;for(let c=0;c<24;c++){const p=[rnd()*1.9-.95,rnd()];let d=9;for(const q of centers)d=Math.min(d,Math.hypot(p[0]-q[0],(p[1]-q[1])*1.6));if(d>bd){bd=d;best=p}}centers.push(best)}
+const nearest=(x,z)=>{let b=0,bd=9;centers.forEach((c,i)=>{const d=Math.hypot(x-c[0],(z-c[1])*1.6)+rnd()*.16;if(d<bd){bd=d;b=i}});return b};
+const small=Math.min(innerWidth,innerHeight)<620,NB=small?7000:15000,NF=small?320:760;
+const I=new Float32Array(NB*4),J=new Float32Array(NB*4);
+for(let i=0;i<NB;i++){
+  const x=rnd()*2-1,z=Math.pow(rnd(),1.45),fl=i<NF;
+  I.set([x,z,rnd(),nearest(x,z)],i*4);
+  J.set([fl?.62+rnd()*.5:.28+Math.pow(rnd(),1.6)*.66,fl?.011:.017+rnd()*.017,rnd(),0],i*4);
+}
+const strip=[];for(let i=0;i<=5;i++)strip.push(-1,i/5,1,i/5);
+const grass=vao([[new Float32Array(strip),2],[I,4,1],[J,4,1]]);
+const flower=vao([[new Float32Array([-1,-1,1,-1,-1,1,1,1]),2],[I.slice(0,NF*4),4,1],[J.slice(0,NF*4),4,1]]);
+
+/* 6,236 lights placed along a sixteen-fold star */
+const NP=6236;
+const points=(()=>{
+  const seg=[],P=(r,a)=>[r*Math.cos(a),r*Math.sin(a)],T=Math.PI*2;
+  const star=(r,s)=>{for(let k=0;k<16;k++)seg.push([P(r,k/16*T),P(r,(k+s)/16*T)])};
+  star(1,7);star(1,5);star(1,3);star(.42,5);
+  for(const r of [.45,1.04,1.34])for(let k=0;k<48;k++)seg.push([P(r,k/48*T),P(r,(k+1)/48*T)]);
+  for(let k=0;k<16;k++){const c=P(1.19,(k+.5)/16*T);for(let q=0;q<2;q++)for(let e=0;e<4;e++){
+    const a=(e/4+q/8+k/16)*T,b=((e+1)/4+q/8+k/16)*T,u=P(.115,a),v=P(.115,b);seg.push([[c[0]+u[0],c[1]+u[1]],[c[0]+v[0],c[1]+v[1]]])}}
+  const len=seg.map(([a,b])=>Math.hypot(a[0]-b[0],a[1]-b[1])),tot=len.reduce((a,b)=>a+b),grp=seg.map(()=>Math.floor(rnd()*NG));
+  const H=new Float32Array(NP*3),S=new Float32Array(NP*4),L=new Float32Array(NP*3);let s=0,acc=0;
+  for(let i=0;i<NP;i++){
+    const d=(i+.5)/NP*tot;while(s<seg.length-1&&d>acc+len[s]){acc+=len[s];s++}
+    const t=clamp((d-acc)/len[s]),[a,b]=seg[s],x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t,g=grp[s],c=centers[g];
+    H.set([x,y,.42*(1-(x*x+y*y))],i*3);S.set([rnd(),rnd(),rnd(),g],i*4);
+    const an=rnd()*T,ra=Math.sqrt(rnd())*.3;
+    L.set([clamp(c[0]+Math.cos(an)*ra,-1,1),clamp(c[1]+Math.sin(an)*ra*.7),.25+rnd()*.65],i*3);
+  }
+  return vao([[H,3],[S,4],[L,3]]);
+})();
+const ND=small?260:560,D=new Float32Array(ND*4),DV=new Float32Array(ND*2);
+for(let i=0;i<ND;i++)D.set([rnd(),rnd(),rnd()*rnd(),rnd()],i*4);
+const dust=vao([[D,4,0,true]]);
+
+/* render target, resolution adapts to the device */
+const tex=gl.createTexture(),fbo=gl.createFramebuffer();
+let W=0,Hh=0,sw=0,sh=0,dpr=1,budget=small?230000:430000,lastW=0,lastH=0;
+function size(){
+  lastW=innerWidth;lastH=innerHeight;dpr=Math.min(devicePixelRatio||1,1.75);
+  W=cv.width=Math.round(cv.clientWidth*dpr);Hh=cv.height=Math.round(cv.clientHeight*dpr);target2();buildKeys();setSplit();
+}
+function target2(){
+  const q=Math.min(.7,Math.sqrt(budget/(W*Hh)));sw=Math.max(2,Math.round(W*q));sh=Math.max(2,Math.round(Hh*q));
+  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,sw,sh,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+  for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0);
+}
+size();
+addEventListener('resize',()=>{if(innerWidth!==lastW||Math.abs(innerHeight-lastH)>120)size()});
+addEventListener('load',buildKeys);if(document.fonts)document.fonts.ready.then(buildKeys);
+
+/* ---------- main loop ---------- */
+const G=new Float32Array(NG),Lg=new Float32Array(NG),uP=new Float32Array(16);
+let cur=target(scrollY),last=performance.now()/1000,flash=0,bolt=.2,seedF=0,nextBolt=3,nextHero=.5,spin=0,slow=0,frames=0;
+const pa=$('#pa'),pb=$('#pb');
+pa.querySelectorAll('.k').forEach(e=>e.classList.add('in'));
+if(still)heroIn();
+
+function frame(ms){
+  const now=ms/1000,dt=clamp(now-last,.001,.05),raw=now-last;last=now;clock+=dt;
+  const T=still?12:clock,y=scrollY,vh=innerHeight;
+  if(++frames>40&&raw<.2){slow=slow*.96+raw*.04;if(frames%90===0&&slow>.026&&budget>80000){budget*=.68;target2()}}
+
+  const to=target(y),k=still?1:1-Math.exp(-dt*6);
+  for(const n in to)cur[n]+=(to[n]-cur[n])*k;
+  setYears(clamp(((y-stagesEl.offsetTop)/(stagesEl.offsetHeight-vh)-.05)/.85)*23);
+  let grow=0;
+  for(let i=0;i<NG;i++){
+    const on=years>=i+.6;
+    G[i]=clamp(G[i]+(on?dt/1.7:-dt/.9));
+    Lg[i]=clamp(Lg[i]+(G[i]>.8?dt/1.9:G[i]<.6?-dt/.8:0));grow+=Lg[i]/NG;
+  }
+
+  ptr.sx+=(ptr.x-ptr.sx)*(1-Math.exp(-dt*5));ptr.sy+=(ptr.y-ptr.sy)*(1-Math.exp(-dt*5));ptr.v*=Math.exp(-dt*2.2);
+  const lx=still?0:ptr.sx-.5,ly=still?0:ptr.sy-.5,cx=lx*.5,pitch=cur.pitch+ly*.02;
+
+  if(!still&&y<vh*.6&&clock>nextHero){
+    nextHero=clock+7;again(pa,'glow');
+    pulse(1.15,1.8,.35,()=>{pb.querySelectorAll('.k').forEach(e=>e.classList.add('in'));again(pb,'glow')});
+  }
+  uP.fill(0);let n=0;
+  for(let i=pulses.length-1;i>=0;i--){
+    const p=pulses[i],q=(clock-p.t)/p.dur;if(q<0)continue;
+    if(q>=1&&p.land){p.land();p.land=null}
+    const pos=q<1?q*q:1+(clock-p.t-p.dur)/1.1;
+    if(pos>2){pulses.splice(i,1);continue}
+    if(n<8&&!still){uP[n*2]=pos;uP[n*2+1]=p.size;n++}
+  }
+
+  if(cur.storm>.6&&!still){if(clock>nextBolt&&split>.12){flash=1;bolt=(.12+rnd()*.76)*split;seedF=rnd();nextBolt=clock+4+rnd()*4}}
+  flash*=Math.exp(-dt*4.5);
+
+  if(!heldOn&&inTruth()){truthTime+=dt;
+    if(crossed>=3||truthTime>9){heldOn=true;kin($('#held'),I18N[curLang].heldText,'words');again($('#held'),'in')}}
+
+  const asp=W/Hh,bx=beamX(),sun=(()=>{const v=[.25*asp,.02+.2*cur.day,1],m=Math.hypot(...v);return v.map(a=>a/m)})();
+  const sunX=.5+.5*(sun[0]/sun[2])*1.5/asp;
+
+  gl.disable(gl.BLEND);gl.disable(gl.DEPTH_TEST);gl.bindVertexArray(empty);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.viewport(0,0,sw,sh);gl.useProgram(pScene.p);
+  set(pScene,{uR:[sw,sh],uT:T,uAlt:cur.alt,uPitch:pitch,uDay:cur.day,uStorm:cur.storm,uSplit:split,uGrow:grow,uFlash:flash,uCov:cur.cov,uCx:cx,uSun:sun});
+  gl.drawArrays(gl.TRIANGLES,0,3);
+
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,W,Hh);gl.useProgram(pComp.p);
+  set(pComp,{uR:[W,Hh],uTx:[1/sw,1/sh],uT:T,uDay:cur.day,uStorm:cur.storm,uSplit:split,uFlash:flash,uBolt:bolt,uSeed:seedF,uBeam:cur.beam,uBx:bx,uLand:cur.land,uSc:[cur.sl,cur.sb,cur.st]});
+  if(!pComp.pl)pComp.pl=gl.getUniformLocation(pComp.p,'uP[0]');
+  gl.uniform2fv(pComp.pl,uP);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+
+  const cam={uAlt:cur.alt,uPitch:pitch,uAsp:asp,uCx:cx,uT:T};
+  if(cur.alt<12&&grow>.001){
+    gl.enable(gl.DEPTH_TEST);gl.clear(gl.DEPTH_BUFFER_BIT);
+    const g={...cam,uStorm:cur.storm,uSplit:split,uL:Lg,uPt:[ptr.sx,ptr.sy,still?0:ptr.v],uDay:cur.day,uFlash:flash,uSunX:sunX,uLeft:cur.sl};
+    gl.useProgram(pGrass.p);set(pGrass,g);gl.bindVertexArray(grass.v);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,12,NB);
+    gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);
+    gl.useProgram(pFlower.p);set(pFlower,g);gl.bindVertexArray(flower.v);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,NF);
+    gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);gl.disable(gl.DEPTH_TEST);
+  }
+
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
+  spin+=still?0:dt*.07;
+  const px=Hh/1000*(small?1.25:1.05);
+  gl.useProgram(pPts.p);gl.bindVertexArray(points.v);
+  const pu={...cam,uForm:cur.form,uRA:cur.ra,uLA:cur.la,uScl:cur.rs,uTilt:cur.tilt,uSpin:spin,uPx:px,uG:G,uC:[cur.rx*4*asp,cur.ry,6],uLook:[lx*.7,ly*.4]};
+  if(grow>.001||years>0){set(pPts,{...pu,uTrace:1});gl.drawArrays(gl.POINTS,0,NP)}
+  set(pPts,{...pu,uTrace:0});gl.drawArrays(gl.POINTS,0,NP);
+
+  if(cur.beam>.02){
+    for(let i=0;i<ND;i++){
+      const a=i*4,b=i*2,dx=D[a]-ptr.sx,dy=D[a+1]-ptr.sy,f=Math.exp(-(dx*dx*asp*asp+dy*dy)*26)*ptr.v;
+      DV[b]+=(f*2.6-dy*f*14-DV[b]*1.5)*dt;DV[b+1]+=(dx*f*18-DV[b+1]*1.5)*dt;
+      if(!still){D[a]+=(DV[b]+Math.sin(T*.4+i)*.006)*dt;D[a+1]+=(DV[b+1]-.012-.03*D[a+2])*dt}
+      if(D[a+1]<-.02){D[a+1]=1.02;D[a]=rnd()}
+      if(D[a]<-.02)D[a]=1.02;else if(D[a]>1.02)D[a]=-.02;
+    }
+    gl.useProgram(pDust.p);gl.bindVertexArray(dust.v);gl.bindBuffer(gl.ARRAY_BUFFER,dust.bufs[0]);gl.bufferSubData(gl.ARRAY_BUFFER,0,D);
+    set(pDust,{uPx:px,uBx:bx,uAsp:asp,uA:cur.beam*.9});gl.drawArrays(gl.POINTS,0,ND);
+  }
+  gl.bindVertexArray(null);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
