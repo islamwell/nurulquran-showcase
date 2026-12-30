@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Do you not see? Quran 35:27</title>
+<meta name="description" content="Rain, fruit and mountains: an interactive look at Quran 35:27.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;600;700&family=Roboto+Serif:opsz,wdth,wght@8..144,50..150,100..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a2433;
+  --serif:"Roboto Serif",Georgia,serif;
+  --pad:clamp(1.25rem,5vw,5rem);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(#c9d3d7,#9fb0b8);color:var(--ink);font:400 1.125rem/1.55 var(--serif);overflow-x:hidden}
+h1,h2,h3,p{margin:0;font-weight:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#gl{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;display:block;opacity:0;transition:opacity 1.4s}
+.gl-on #gl{opacity:1}
+main{position:relative;z-index:1}
+.sec{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#see .stage,#fruit .stage,#mount .stage{touch-action:pan-y}
+#fruit .stage,#mount .stage{user-select:none;-webkit-user-select:none}
+.w{display:inline-block;white-space:nowrap}
+
+/* see */
+#see{height:230vh}
+#see .stage{display:flex;flex-direction:column;justify-content:center;padding:var(--pad)}
+#see h1{color:#3a4c56;transition:color .8s}
+.gl-on #see h1{color:transparent}
+#see h1 .l1,#see h1 .l2{display:block;white-space:nowrap}
+#see .l1{font-size:clamp(3rem,9vw,9.5rem);font-weight:500;line-height:1;letter-spacing:-.02em}
+#see .l2{font-size:min(54vw,74vh);font-weight:600;line-height:.74;letter-spacing:-.03em;margin-left:-.03em}
+.chip{position:absolute;bottom:clamp(1.25rem,4vh,2.5rem);background:#edf2f3;color:#0f2733;padding:.45rem .9rem;font-size:1rem;line-height:1.4}
+.chip.a{left:var(--pad)}
+.chip.b{right:var(--pad)}
+
+/* rain */
+#rain{height:480vh}
+.beat{position:absolute;left:var(--pad);top:0;bottom:0;width:min(46rem,52vw);display:flex;flex-direction:column;justify-content:center;gap:1.75rem;color:var(--ink)}
+.beat p{max-width:33rem;font-size:clamp(1.1rem,1.5vw,1.35rem)}
+.b1{opacity:calc(1 - var(--ao,0));transform:translateY(calc(var(--ao,0)*-14vh))}
+.b1 p{opacity:var(--at,0)}
+.fall{font-size:clamp(2.5rem,6.2vw,6.6rem);font-weight:600;line-height:1.02;letter-spacing:-.025em}
+.fall .ch{display:inline-block;--k:clamp(0,calc(var(--a,0)*3.2 - var(--r)*2.2),1);
+  transform:translateY(calc((1 - var(--k))*-85vh)) scaleY(calc(1 + (1 - var(--k))*2.2));
+  opacity:calc(var(--k)*5)}
+.b2{opacity:calc(var(--b,0)*3)}
+.b2 p{opacity:var(--bt,0)}
+.turn{line-height:.95;letter-spacing:-.02em}
+.turn span{display:block;white-space:nowrap}
+.turn .s{font-size:clamp(2rem,4.6vw,4.8rem);font-weight:500}
+.turn .we{font-size:clamp(8rem,21vw,21rem);line-height:.86;margin-left:-.02em;
+  font-stretch:calc(50% + var(--b,0)*62%);font-weight:calc(200 + var(--b,0)*550)}
+
+/* fruit */
+#fruit{height:260vh}
+#fruit .stage{color:var(--ink);transition:color .7s;opacity:var(--fo,1)}
+.fcol{position:absolute;left:var(--pad);top:clamp(1.5rem,7vh,5rem);width:min(44rem,52vw)}
+.prox{font-size:clamp(2.6rem,6.6vw,7rem);line-height:.95;font-weight:600;letter-spacing:-.025em}
+.prox .row{display:block;white-space:nowrap}
+.fnote{margin-top:clamp(1.25rem,5vh,3.5rem);max-width:30rem}
+.fnote h3{font-size:clamp(1.6rem,2.6vw,2.4rem);font-weight:700;line-height:1.1;margin-bottom:.5rem}
+.fnote h3 .ch{display:inline-block;animation:rise .7s var(--ease) both;animation-delay:calc(var(--i)*28ms)}
+@keyframes rise{from{transform:translateY(1.1em) scaleY(.2);opacity:0}}
+.picks{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(1.25rem,5vh,3rem);display:flex;flex-wrap:wrap;gap:.35rem 1.9rem;align-items:baseline}
+.picks button{font-size:clamp(1.05rem,1.7vw,1.5rem);font-stretch:80%;font-weight:400;padding:.4rem 0;border-bottom:3px solid transparent;transition:font-stretch .5s var(--ease),font-weight .5s var(--ease),border-color .3s}
+.picks button:hover{font-stretch:100%}
+.picks button[aria-pressed=true]{font-stretch:125%;font-weight:700;border-color:currentColor}
+.picks span{margin-left:auto;font-size:1rem}
+
+/* mountains */
+#mount{height:620vh}
+.slab{position:absolute;left:var(--pad);bottom:clamp(1.25rem,5vh,3rem);width:min(33rem,calc(100% - 2*var(--pad)));padding:2.4rem 1.9rem 1.7rem;
+  clip-path:polygon(0 14px,7% 5px,16% 11px,27% 2px,39% 9px,52% 0,63% 10px,76% 4px,88% 13px,100% 6px,100% 100%,0 100%);
+  transform:translateY(130%);transition:transform .9s var(--ease),visibility 0s .9s;visibility:hidden}
+.slab.on{transform:none;visibility:visible;transition:transform .9s var(--ease) .15s}
+.slab h2{font-size:clamp(1.6rem,2.7vw,2.5rem);line-height:1.08;font-weight:700;letter-spacing:-.015em;margin-bottom:.7rem}
+.s0{background:#1d3446;color:#eef4f6}
+.s1{background:#f6f1e7;color:#2a251e}
+.s2{background:#8b2619;color:#fff0e7}
+.s3{background:#0e0e12;color:#edebf1}
+.tip{position:absolute;right:var(--pad);bottom:clamp(1.25rem,5vh,3rem);background:#edf2f3;color:#0f2733;padding:.45rem .9rem;font-size:1rem}
+#probe{position:fixed;z-index:5;left:0;top:0;background:#fff;color:#141414;padding:.5rem .85rem;font-size:1rem;pointer-events:none;opacity:0;transition:opacity .3s}
+#probe.on{opacity:1}
+#probe::before{content:"";position:absolute;left:-7px;top:-7px;width:14px;height:14px;border:3px solid #fff;border-radius:50%;background:#141414}
+
+/* strata */
+#strata{min-height:100vh;display:flex;flex-direction:column;background:#0d0d11;margin-top:-1px}
+.band{position:relative;flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;margin-top:-20px;padding:2.2rem var(--pad) 1.9rem;background-color:var(--c);color:var(--t);background-blend-mode:multiply;transition:flex-grow .8s var(--ease)}
+.band:first-child{margin-top:0}
+.band.on{flex-grow:5}
+.band h2 button{width:100%;font-size:clamp(1.7rem,4.3vw,4.4rem);line-height:1.05;letter-spacing:-.02em;font-weight:400;font-stretch:62%;transition:font-stretch .8s var(--ease),font-weight .8s var(--ease)}
+.band.on h2 button{font-stretch:112%;font-weight:750}
+.band .in{display:grid;grid-template-rows:0fr;transition:grid-template-rows .8s var(--ease)}
+.band.on .in{grid-template-rows:1fr}
+.band .in>p{overflow:hidden;min-height:0;max-width:42rem;font-size:clamp(1.1rem,1.6vw,1.4rem);opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.band.on .in>p{opacity:1;visibility:visible;transition-delay:.2s}
+.band .in>p::before{content:"";display:block;height:1rem}
+
+/* verse */
+#verse{min-height:125vh;padding:clamp(3rem,10vh,7rem) var(--pad);color:#fff;transition:color .8s}
+#verse::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(7,10,18,.8),rgba(7,10,18,.62) 70%,rgba(7,10,18,.3));transition:opacity .9s;pointer-events:none}
+#verse.day{color:var(--ink)}
+#verse.day::before{opacity:0}
+.vcol{position:relative;width:min(56rem,64vw)}
+.ar{font-family:"Amiri Quran","Amiri",serif;font-size:clamp(1.9rem,3.5vw,3.3rem);line-height:2.25;text-align:right;margin-bottom:2rem}
+.en{font-size:clamp(1.45rem,2.6vw,2.4rem);line-height:1.35;letter-spacing:-.01em}
+.ph{transition:opacity .5s,font-weight .5s var(--ease);opacity:.62;cursor:pointer}
+.ph.on{opacity:1}
+.en .ph.on{font-weight:700}
+.day .ph{opacity:.72}
+.day .ph.on{opacity:1}
+.vfoot{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;margin-top:2.5rem;font-size:1.05rem;align-items:baseline}
+.vfoot a{color:inherit;font-weight:700;text-underline-offset:.25em}
+
+/* no WebGL */
+.no-gl #rain{background:#8fb7c9}
+.no-gl #fruit{background:#ef8069}
+.no-gl #mount{background:linear-gradient(#8fb0cf 45%,#efe6d6 45% 58%,#a13a25 58% 80%,#17161a 80%)}
+.no-gl #verse{background:#1d3446}
+
+@media (max-width:760px){
+  .beat{right:var(--pad);width:auto;justify-content:flex-end;padding-bottom:7vh;gap:1rem}
+  .turn .we{font-size:38vw}
+  .fcol{width:auto;right:var(--pad);top:auto;bottom:10.5rem}
+  .prox{font-size:11.5vw}
+  .fnote{margin-top:1rem;min-height:9.2rem}
+  .picks{gap:.1rem 1.2rem}
+  .picks span{margin-left:0;width:100%}
+  .slab{bottom:4.6rem;padding:2rem 1.3rem 1.3rem}
+  .tip{left:var(--pad);right:auto;bottom:1.1rem}
+  .vcol{width:auto}
+  #verse{min-height:150vh}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-delay:0s!important}
+  .fall .ch{transform:none;opacity:1}
+}
+
+/* NurulQuran navigation, 4-language flag toggle, audio rings, WhatsApp share & footer */
+.nq-portal-back{position:fixed;top:1rem;left:var(--pad);z-index:10;display:inline-flex;align-items:center;gap:.35rem;padding:.42rem .88rem;border-radius:999px;background:rgba(10,36,51,.72);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#eef4f6;text-decoration:none;font:500 .82rem/1 system-ui,-apple-system,sans-serif;letter-spacing:.02em;transition:background .2s,border-color .2s,transform .2s}
+.nq-portal-back:hover{background:rgba(10,36,51,.9);border-color:rgba(255,255,255,.5);transform:translateY(-1px)}
+.nq-lang-flag-btn{position:fixed;top:1rem;right:var(--pad);z-index:10;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border-radius:50%;background:rgba(10,36,51,.72);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.22);transition:transform .2s ease,background .2s ease,border-color .2s ease;-webkit-tap-highlight-color:transparent}
+.nq-lang-flag-btn:hover{background:rgba(10,36,51,.92);border-color:rgba(255,255,255,.6);transform:scale(1.08)}
+.nq-lang-flag-btn:active{transform:scale(.94)}
+.nq-lang-flag-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.nq-lang-flag-btn .nq-flag-svg{width:26px;height:26px;border-radius:50%;overflow:hidden;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.22)}
+
+.nq-ayah-meta{display:inline-flex;align-items:center;gap:.38em;white-space:nowrap;vertical-align:middle;margin-inline-start:.35em}
+.btn-audio-ring{position:relative;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;min-width:28px;min-height:28px;border-radius:50%;border:none;background:rgba(10,36,51,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);cursor:pointer;padding:0;flex-shrink:0;vertical-align:middle;transition:transform .2s ease,background .2s ease;-webkit-tap-highlight-color:transparent}
+.btn-audio-ring:hover{transform:scale(1.1);background:rgba(10,36,51,.85)}
+.btn-audio-ring:active{transform:scale(.94)}
+.btn-audio-ring:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.audio-ring-svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none}
+.audio-ring-bg{fill:none;stroke:rgba(255,255,255,.32);stroke-width:3}
+.audio-ring-fill{fill:none;stroke:#e53935;stroke-width:3;stroke-linecap:round;stroke-dasharray:113.097;stroke-dashoffset:113.097;transition:stroke-dashoffset .15s linear,stroke .25s ease}
+.btn-audio-ring.is-playing .audio-ring-fill{stroke:#43a047}
+.audio-ring-icon{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;color:#e53935;transition:color .25s ease}
+.btn-audio-ring.is-playing .audio-ring-icon{color:#43a047}
+.audio-ring-icon .icon-play{display:block;margin-left:1px}
+.audio-ring-icon .icon-pause{display:none}
+.btn-audio-ring.is-playing .audio-ring-icon .icon-play{display:none}
+.btn-audio-ring.is-playing .audio-ring-icon .icon-pause{display:block}
+.chip.a{display:inline-flex;align-items:center;gap:.45rem}
+.vfoot-ref{display:inline-flex;align-items:center;gap:.4rem}
+
+/* WhatsApp Share Button */
+.whatsapp-share-btn{display:inline-flex;align-items:center;justify-content:center;gap:.75rem;padding:.95rem 2rem;border-radius:999px;background:#25D366;color:#052e16;font:700 clamp(1rem,.95rem + .3vw,1.15rem)/1.2 system-ui,-apple-system,sans-serif;letter-spacing:.02em;text-decoration:none;box-shadow:0 12px 32px rgba(37,211,102,.32);transition:transform .25s ease,background .25s ease,box-shadow .25s ease;cursor:pointer;border:none;margin-top:1.8rem}
+.whatsapp-share-btn:hover{background:#2fe671;transform:translateY(-3px) scale(1.03);box-shadow:0 16px 40px rgba(37,211,102,.45)}
+.whatsapp-share-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.whatsapp-share-btn svg{width:24px;height:24px;fill:currentColor;flex-shrink:0}
+
+/* Close Footer */
+#verse{display:flex;flex-direction:column;justify-content:space-between}
+.nq-close-footer{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1.5rem;margin-top:4rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.22);font:400 .84rem/1.4 system-ui,-apple-system,sans-serif;opacity:.88}
+#verse.day .nq-close-footer{border-top-color:rgba(10,36,51,.22)}
+.nq-close-footer small{font-size:inherit}
+.nq-version-tag{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.75rem;letter-spacing:.06em;opacity:.78}
+
+/* Language-specific sizing & Urdu RTL */
+html[lang="fr"] #see .l1{font-size:clamp(2.4rem,7vw,7.4rem)}
+html[lang="fr"] #see .l2{font-size:min(46vw,64vh)}
+html[lang="fr"] .turn .we{font-size:clamp(5.6rem,15vw,15rem)}
+html[lang="no"] #see .l1{font-size:clamp(2.5rem,7.4vw,7.8rem)}
+html[lang="no"] #see .l2{font-size:min(48vw,66vh)}
+html[lang="no"] .turn .we{font-size:clamp(6.8rem,18vw,18rem)}
+html[lang="ur"] body{font-family:"Noto Naskh Arabic","Amiri Quran",serif}
+html[lang="ur"] #see .l1{font-size:clamp(2.2rem,6.5vw,6.2rem);line-height:1.45;letter-spacing:0}
+html[lang="ur"] #see .l2{font-size:min(24vw,30vh);line-height:1.25;letter-spacing:0}
+html[lang="ur"] .fall{font-size:clamp(2rem,4.8vw,4.8rem);line-height:1.45;letter-spacing:0}
+html[lang="ur"] .turn .s{font-size:clamp(1.6rem,3.4vw,3.4rem);line-height:1.4;letter-spacing:0}
+html[lang="ur"] .turn .we{font-size:clamp(4rem,11vw,10.5rem);line-height:1.25;letter-spacing:0;font-weight:700}
+html[lang="ur"] .prox{font-size:clamp(2.1rem,4.8vw,4.8rem);line-height:1.35;letter-spacing:0}
+html[lang="ur"] .band h2 button{font-size:clamp(1.5rem,3.4vw,3.3rem);line-height:1.35;letter-spacing:0}
+html[lang="ur"] .beat,html[lang="ur"] .fcol,html[lang="ur"] .picks,html[lang="ur"] .slab,html[lang="ur"] .band,html[lang="ur"] .en,html[lang="ur"] .vfoot,html[lang="ur"] #probe,html[lang="ur"] .chip,html[lang="ur"] .tip,html[lang="ur"] .nq-close-footer{direction:rtl}
+html[lang="ur"] .picks span{margin-left:0;margin-right:auto}
+html[lang="ur"] .band h2 button{text-align:right}
+html[lang="ur"] .fnote h3 .ch{letter-spacing:0}
+
+@media (max-width:760px){
+  .nq-portal-back{top:.75rem;padding:.34rem .74rem;font-size:.76rem}
+  .nq-lang-flag-btn{top:.7rem;width:38px;height:38px}
+  .nq-lang-flag-btn .nq-flag-svg{width:23px;height:23px}
+  .nq-close-footer{flex-direction:column;align-items:flex-start;margin-top:2.5rem}
+  html[lang="ur"] .picks span{margin-right:0}
+}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="probe" role="status"></div>
+<a class="nq-portal-back" id="backLink" href="index.html" aria-label="Return to NurulQuran">← NurulQuran</a>
+<button type="button" class="nq-lang-flag-btn" id="langToggle" aria-label="English — click for Norsk" title="English — click for Norsk"></button>
+
+<main>
+<section id="see" class="sec">
+  <div class="stage">
+    <h1><span class="sr" id="seeSr">Do you not see</span><span aria-hidden="true"><span class="l1" data-letters id="seeL1">Do you not</span><span class="l2" data-letters id="seeL2">see</span></span></h1>
+    <p class="chip a"><span id="seeChipA">Quran 35:27</span><button type="button" class="btn-audio-ring nq-play-btn" data-ayahs="35:27" data-ref="35:27" aria-label="Listen to Quran 35:27 · Qari Nasser Al-Qatami" title="35:27 · Qari Nasser Al-Qatami" aria-pressed="false"><svg class="audio-ring-svg" viewBox="0 0 46 46" aria-hidden="true"><circle class="audio-ring-bg" cx="23" cy="23" r="18"/><circle class="audio-ring-fill" cx="23" cy="23" r="18"/></svg><span class="audio-ring-icon" aria-hidden="true"><svg class="icon-play" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"/></svg><svg class="icon-pause" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><rect x="5" y="4" width="4" height="16" rx="1"/><rect x="15" y="4" width="4" height="16" rx="1"/></svg></span></button></p>
+    <p class="chip b" id="seeChipB">Wipe the glass</p>
+  </div>
+</section>
+
+<section id="rain" class="sec">
+  <div class="stage">
+    <div class="beat b1">
+      <h2 class="fall" data-split id="rainH1">that Allah sends down rain from the sky,</h2>
+      <p id="rainP1">A raindrop has no color. It falls on sand, clay and stone alike.</p>
+    </div>
+    <div class="beat b2">
+      <h2 class="turn"><span class="s" id="rainS1">and</span><span class="we" id="rainWe">We</span><span class="s" id="rainS2">produce thereby</span></h2>
+      <p id="rainP2">The verse first speaks of Allah by name. When the water reaches the ground, it switches to “We.” Arabic uses this turn to wake the listener. What comes next deserves a closer look.</p>
+    </div>
+  </div>
+</section>
+
+<section id="fruit" class="sec">
+  <div class="stage">
+    <div class="fcol">
+      <h2 class="prox"><span class="sr" id="fruitSr">fruits of varying colors?</span><span aria-hidden="true"><span class="row" data-letters id="fruitL1">fruits of</span><span class="row" data-letters id="fruitL2">varying</span><span class="row" data-letters id="fruitL3">colors?</span></span></h2>
+      <div class="fnote" aria-live="polite"><h3 id="fname"></h3><p id="ftext"></p></div>
+    </div>
+    <div class="picks" id="picks" role="group" aria-label="Choose a fruit"></div>
+  </div>
+</section>
+
+<section id="mount" class="sec">
+  <div class="stage">
+    <div class="slab s0"><h2 id="m0h">And in the mountains are tracts,</h2><p id="m0p">The Arabic word means streaks or paths. Its root means to cut. Follow the bands through the rock.</p></div>
+    <div class="slab s1"><h2 id="m1h">white</h2><p id="m1p">Chalk, limestone, marble, salt. Set them side by side and no two whites match.</p></div>
+    <div class="slab s2"><h2 id="m2h">and red of varying shades</h2><p id="m2p">Iron in the rock meets air and water, then rusts. A little iron gives pink. More gives deep red.</p></div>
+    <div class="slab s3"><h2 id="m3h">and [some] extremely black.</h2><p id="m3p">The Arabic word shares its root with the word for crow. Arabic usually names the color, then adds the force. Here the force comes first.</p></div>
+    <p class="tip" id="mountTip">Drag to move the sun. Tap the rock.</p>
+  </div>
+</section>
+
+<section id="strata" aria-label="What the verse teaches">
+  <div class="band on" style="--c:#f4eee2;--t:#2a241c"><h2><button aria-expanded="true" id="st0h">One phrase, used twice</button></h2><div class="in"><p id="st0p">“Varying colors” describes the fruit. The same Arabic words then describe the mountain. Fruit is soft and lasts a week. Rock is hard and lasts for ages. One Maker colored both.</p></div></div>
+  <div class="band" style="--c:#e3a583;--t:#36130a"><h2><button aria-expanded="false" id="st1h">The water was clear</button></h2><div class="in"><p id="st1p">Clear rain goes down. Red, gold, green and purple come up. The color was not in the water. Allah brings it out.</p></div></div>
+  <div class="band" style="--c:#b8432b;--t:#fff3ec"><h2><button aria-expanded="false" id="st2h">Difference is the sign</button></h2><div class="in"><p id="st2p">The verse ranks no color above another. It points to the variety itself and asks if you have noticed.</p></div></div>
+  <div class="band" style="--c:#6d1b16;--t:#ffe9e0"><h2><button aria-expanded="false" id="st3h">You are next in the list</button></h2><div class="in"><p id="st3p">The next verse says people, animals and livestock come in different colors too. Your skin belongs to the same design as the fruit and the rock.</p></div></div>
+  <div class="band" style="--c:#131217;--t:#efedf3"><h2><button aria-expanded="false" id="st4h">Looking leads to awe</button></h2><div class="in"><p><span id="st4p">The next verse goes on: “Only those fear Allah, from among His servants, who have knowledge.” Here, that knowledge starts with rain, fruit and stone.</span> <span class="nq-ayah-meta"><span class="ref">35:28</span><button type="button" class="btn-audio-ring nq-play-btn" data-ayahs="35:28" data-ref="35:28" aria-label="Listen to Quran 35:28 · Qari Nasser Al-Qatami" title="35:28 · Qari Nasser Al-Qatami" aria-pressed="false"><svg class="audio-ring-svg" viewBox="0 0 46 46" aria-hidden="true"><circle class="audio-ring-bg" cx="23" cy="23" r="18"/><circle class="audio-ring-fill" cx="23" cy="23" r="18"/></svg><span class="audio-ring-icon" aria-hidden="true"><svg class="icon-play" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"/></svg><svg class="icon-pause" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><rect x="5" y="4" width="4" height="16" rx="1"/><rect x="15" y="4" width="4" height="16" rx="1"/></svg></span></button></span></p></div></div>
+</section>
+
+<section id="verse" class="sec">
+  <div class="vcol">
+    <p class="ar" lang="ar" dir="rtl"><span class="ph" data-i="0">أَلَمْ تَرَ</span> <span class="ph" data-i="1">أَنَّ ٱللَّهَ أَنزَلَ مِنَ ٱلسَّمَآءِ مَآءً</span> <span class="ph" data-i="2">فَأَخْرَجْنَا بِهِۦ ثَمَرَٰتٍ مُّخْتَلِفًا أَلْوَٰنُهَا ۚ</span> <span class="ph" data-i="3">وَمِنَ ٱلْجِبَالِ جُدَدٌۢ بِيضٌ وَحُمْرٌ مُّخْتَلِفٌ أَلْوَٰنُهَا</span> <span class="ph" data-i="4">وَغَرَابِيبُ سُودٌ</span></p>
+    <p class="en"><span class="ph" data-i="0" tabindex="0">Do you not see</span> <span class="ph" data-i="1" tabindex="0">that Allah sends down rain from the sky,</span> <span class="ph" data-i="2" tabindex="0">and We produce thereby fruits of varying colors?</span> <span class="ph" data-i="3" tabindex="0">And in the mountains are tracts, white and red of varying shades</span> <span class="ph" data-i="4" tabindex="0">and [some] extremely black.</span></p>
+    <div class="vfoot">
+      <span class="vfoot-ref"><span id="verseFoot">Quran 35:27. Touch a phrase to see it.</span><button type="button" class="btn-audio-ring nq-play-btn" data-ayahs="35:27" data-ref="35:27" aria-label="Listen to Quran 35:27 · Qari Nasser Al-Qatami" title="35:27 · Qari Nasser Al-Qatami" aria-pressed="false"><svg class="audio-ring-svg" viewBox="0 0 46 46" aria-hidden="true"><circle class="audio-ring-bg" cx="23" cy="23" r="18"/><circle class="audio-ring-fill" cx="23" cy="23" r="18"/></svg><span class="audio-ring-icon" aria-hidden="true"><svg class="icon-play" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"/></svg><svg class="icon-pause" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><rect x="5" y="4" width="4" height="16" rx="1"/><rect x="15" y="4" width="4" height="16" rx="1"/></svg></span></button></span>
+      <a href="#see" id="lookAgain">Look again</a>
+    </div>
+    <a class="whatsapp-share-btn" id="waShareBtn" href="https://api.whatsapp.com/send?text=%E2%80%9CDo%20you%20not%20see%20that%20Allah%20sends%20down%20rain%20from%20the%20sky%2C%20and%20We%20produce%20thereby%20fruits%20of%20varying%20colors%3F%E2%80%9D%20(Qur%27an%2035%3A27)%0Ahttps%3A%2F%2Fsigns.nurulquran.com%2Frainfruits.html" target="_blank" rel="noopener" aria-label="Share on WhatsApp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      <span id="waShareLabel">Share on WhatsApp</span>
+    </a>
+  </div>
+  <footer class="nq-close-footer">
+    <small id="closeSmall">Verses are given by meaning, in plain English.</small>
+    <span class="nq-version-tag">v1.0.93 (updated 2026-12-30 22:17)</span>
+  </footer>
+</section>
+</main>
+
+<script id="fsTer" type="x-shader">#version 300 es
+precision highp float;precision highp int;precision highp sampler2D;precision highp sampler2DArray;
+uniform vec2 uRes;uniform float uTime,uStorm,uRA,uRB,uRK,uGreen,uExp;uniform vec3 uCam,uLook,uSun;
+uniform sampler2D hT,nT,zT;uniform sampler2DArray sT;
+out vec4 o;
+const float L=16.,N=512.,HS=2.9;
+float H(vec2 p){
+  vec2 u=p*(N/L)-.5,i=floor(u),f=u-i;
+  ivec2 a=ivec2(i)&511,b=(a+1)&511;
+  float A=texelFetch(hT,a,0).r,B=texelFetch(hT,ivec2(b.x,a.y),0).r,C=texelFetch(hT,ivec2(a.x,b.y),0).r,D=texelFetch(hT,b,0).r;
+  return mix(mix(A,B,f.x),mix(C,D,f.x),f.y)*HS;
+}
+float vn(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return textureLod(zT,(i+f+.5)/256.,0.).r;}
+float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*vn(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.7;a*=.5;}return s;}
+float SE(){return smoothstep(0.,.5,uSun.y);}
+vec3 sunC(){return mix(vec3(1.,.47,.2),vec3(1.,.93,.82),SE());}
+vec3 haze(vec3 rd){
+  vec3 h=mix(vec3(.88,.42,.22),vec3(.50,.67,.85),SE());
+  h+=sunC()*.25*pow(max(dot(rd,uSun),0.),6.);
+  return mix(h,vec3(.47,.53,.57),uStorm);
+}
+vec3 sky(vec3 rd){
+  float y=max(rd.y,0.),se=SE();
+  vec3 zen=mix(vec3(.07,.09,.23),vec3(.045,.16,.45),se),hz=haze(rd),sc=sunC();
+  vec3 c=mix(mix(vec3(.88,.42,.22),vec3(.50,.67,.85),se),zen,1.-exp(-y*4.));
+  float sd=max(dot(rd,uSun),0.);
+  c+=sc*(.25*pow(sd,6.)+.5*pow(sd,80.)+9.*smoothstep(.9993,.9997,sd));
+  vec2 q=rd.xz/(y+.14)*1.25+uTime*.012;
+  float d=fbm(q),d2=fbm(q+uSun.xz*.22);
+  float m=smoothstep(.48,.76,d)*smoothstep(.01,.18,y);
+  vec3 cc=mix(hz*.7+.08,sc*1.2+.1,clamp(.55+(d-d2)*3.,0.,1.));
+  c=mix(c,cc,m*.75);
+  vec3 st=vec3(.33,.38,.43)*(.45+1.25*fbm(q*.8+uTime*.02));
+  st=mix(vec3(.47,.53,.57),st,smoothstep(0.,.3,y));
+  return mix(c,st,uStorm);
+}
+void main(){
+  vec2 q=(gl_FragCoord.xy*2.-uRes)/uRes.y;
+  vec3 f=normalize(uLook-uCam),r=normalize(cross(f,vec3(0,1,0))),u=cross(r,f);
+  vec3 ro=uCam,rd=normalize(q.x*r+q.y*u+1.65*f);
+  float t=.12,pt=t,tm=34.;
+  if(rd.y>0.)tm=min(tm,(HS+.02-ro.y)/rd.y);
+  for(int i=0;i<130;i++){
+    vec3 p=ro+rd*t;float h=p.y-H(p.xz);
+    if(h<.0012*t||t>tm)break;
+    pt=t;t+=max(h*.44,.004+.005*t);
+  }
+  vec3 col;float id=0.;
+  if(t<tm){
+    for(int i=0;i<5;i++){float m=(pt+t)*.5;vec3 p=ro+rd*m;if(p.y<H(p.xz))t=m;else pt=m;}
+    vec3 p=ro+rd*t;
+    float pix=t*2./(uRes.y*1.65);
+    vec4 g=textureLod(nT,p.xz/L,max(log2(pix/.031),0.));
+    vec2 nn=g.xy*2.-1.;
+    vec3 n0=vec3(nn.x,sqrt(max(1.-dot(nn,nn),.03)),nn.y);
+    vec2 du=vec2(p.x+p.y*.6,p.z-p.y*.7);
+    vec3 b1=textureLod(zT,du*24./256.,max(log2(pix*24.),0.)).rgb-.5,b2=textureLod(zT,du*67./256.,max(log2(pix*67.),0.)).rgb-.5;
+    vec3 n=normalize(n0+(b1*.42+b2*.4)*exp(-t*.16));
+    float s=p.y*.33+vn(p.xz*.55)*.17+vn(p.xz*2.1)*.04+b1.x*.014+p.x*.011;
+    float ls=max(log2(pix*.33*512.*1.3),0.);
+    float fr=clamp(t/13.,0.,1.)*.8+vn(p.xz*1.7)*.2,k=smoothstep(0.,.12,uRK*1.14-fr);
+    vec3 alb=pow(mix(textureLod(sT,vec3(s,.5,uRA),ls).rgb,textureLod(sT,vec3(s,.5,uRB),ls).rgb,k),vec3(2.2));
+    id=texelFetch(sT,ivec3(int(fract(s)*512.),0,int((k>.5?uRB:uRA)+.5)),0).a;
+    alb*=mix(1.06,.7,g.z)*(.8+.4*vn(du*13.));
+    float gr=smoothstep(.78,.93,n0.y)*smoothstep(.45,.75,g.z+vn(p.xz*5.)*.35)*uGreen;
+    alb=mix(alb,vec3(.085,.125,.03)*(.7+.7*vn(du*31.)),gr*.85);
+    if(gr>.5)id=1.;
+    alb*=mix(1.,.62,uStorm);
+    float nl=max(dot(n,uSun),0.),sh=1.;
+    if(nl>0.&&uStorm<.95){
+      float a=.03;
+      for(int i=0;i<26;i++){
+        vec3 w=p+n0*.012+uSun*a;float h=w.y-H(w.xz);
+        sh=min(sh,9.*h/a);
+        if(sh<0.||w.y>HS)break;
+        a+=clamp(h*.8,.04,.7);
+      }
+      sh=smoothstep(0.,1.,max(sh,0.));
+    }
+    vec3 am=mix(mix(vec3(.24,.20,.32),vec3(.24,.36,.56),SE()),vec3(.52,.58,.63),uStorm);
+    vec3 lin=sunC()*3.1*nl*sh*(1.-uStorm*.9);
+    lin+=am*(.55+.45*n.y)*g.w;
+    lin+=sunC()*.22*max(dot(n,normalize(vec3(-uSun.x,.15,-uSun.z))),0.)*g.w*(1.-uStorm);
+    col=alb*lin;
+    float sp=pow(max(dot(reflect(rd,n),uSun),0.),18.);
+    col+=sunC()*sp*.07*sh*(1.-uStorm)+uStorm*.05*pow(1.-max(dot(n,-rd),0.),3.);
+    float fa=1.-exp(-pow(t*mix(.042,.075,uStorm),1.65));
+    fa=max(fa,uStorm*.45*exp(-p.y*2.2)*smoothstep(1.,6.,t));
+    col=mix(col,haze(rd),fa);
+  }else col=sky(rd);
+  col*=uExp;
+  col=(col*(2.51*col+.03))/(col*(2.43*col+.59)+.14);
+  o=vec4(pow(clamp(col,0.,1.),vec3(1./2.2)),id);
+}
+</script>
+
+<script id="fsFru" type="x-shader">#version 300 es
+precision highp float;precision highp int;precision highp sampler2D;
+uniform vec2 uRes,uShift;uniform float uTime,uMorph,uZoom,uRain,uY,uRing;uniform int uKind;uniform mat3 uR;uniform vec3 uBg;uniform vec4 uG[22];
+uniform sampler2D zT;
+out vec4 o;
+const float FL=-1.34;
+const vec3 LK=normalize(vec3(-.55,.72,.62)),LR=normalize(vec3(.8,.35,-.6));
+const vec3 KU=normalize(cross(vec3(0,1,0),LK)),KV=cross(LK,KU);
+float gP;
+float vn(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return textureLod(zT,(i+f+.5)/256.,0.).r;}
+float n3(vec3 p){float z=floor(p.z),f=p.z-z;f=f*f*(3.-2.*f);return mix(vn(p.xy+z*37.),vn(p.xy+(z+1.)*37.),f);}
+vec3 h33(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.xxy+p.yxx)*p.zyx);}
+float h1(float n){return fract(sin(n*91.3458)*47453.5453);}
+vec2 rt(vec2 v,float a){float c=cos(a),s=sin(a);return vec2(c*v.x-s*v.y,s*v.x+c*v.y);}
+float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
+float ell(vec3 p,vec3 r){float a=length(p/r),b=length(p/(r*r))+1e-5;return a*(a-1.)/b;}
+float cap(vec3 p,vec3 a,vec3 b,float r){vec3 q=p-a,d=b-a;return length(q-d*clamp(dot(q,d)/dot(d,d),0.,1.))-r;}
+float fruit(vec3 p){
+  float d=1e3,c;gP=0.;
+  if(uKind==0){
+    float a=atan(p.z,p.x),r=length(p.xz),y=p.y-.86;
+    d=length(p*vec3(1.,1.05,1.))-.96-.02*cos(a*6.+.5)*smoothstep(1.,.2,abs(p.y));
+    float rr=.17+.2*y+.4*y*y,tp=.15+.27*pow(abs(cos(a*3.)),.7);
+    c=max(abs(r-rr)-.03,max(y-tp,-y-.1))*.7;
+    if(c<d+.01)gP=1.;
+    d=smin(d,c,.09);
+  }else if(uKind==1){
+    for(int i=0;i<3;i++){
+      vec3 q=p;q.xz=rt(q.xz,float(i)*2.094+.4);
+      q-=vec3(.43,-.12-.09*float(i),0.);
+      q.xy=rt(q.xy,-.33);
+      float a=atan(q.z,q.x);
+      c=ell(q,vec3(.36,.8,.36))+.011*sin(a*9.+q.y*3.+sin(q.y*7.))*smoothstep(.85,.2,abs(q.y));
+      if(c<d){d=c;gP=0.;}
+      c=ell(q-vec3(0.,.78,0.),vec3(.17,.09,.17));
+      if(c<d){d=c;gP=1.;}
+      c=cap(q,vec3(0.,.8,0.),vec3(-.06,1.18,0.),.035);
+      if(c<d){d=c;gP=1.;}
+    }
+  }else if(uKind==2){
+    vec3 q=p-vec3(-.46,-.3,.12);q.xy=rt(q.xy,-.25);
+    d=ell(q,vec3(.45,.6,.45));
+    q=p-vec3(.47,-.12,-.1);q.xy=rt(q.xy,.3);
+    d=min(d,ell(q,vec3(.47,.63,.47)));
+    c=min(cap(p,vec3(-.32,.24,.12),vec3(.02,.85,0.),.032),cap(p,vec3(.3,.42,-.1),vec3(.02,.85,0.),.032));
+    c=min(c,cap(p,vec3(.02,.85,0.),vec3(-.1,1.32,0.),.042));
+    if(c<d){d=c;gP=1.;}
+    q=p-vec3(.66,.98,.05);q.xy=rt(q.xy,-.3);q.yz=rt(q.yz,.5);q.y+=.22*q.x*q.x;
+    c=ell(q,vec3(.68,.028,.17))*.8;
+    q=p-vec3(-.62,1.05,.1);q.xy=rt(q.xy,.45);q.yz=rt(q.yz,.6);q.y+=.22*q.x*q.x;
+    c=min(c,ell(q,vec3(.62,.028,.16))*.8);
+    if(c<d){d=c;gP=2.;}
+  }else if(uKind==3){
+    for(int i=0;i<22;i++)d=min(d,length(p-uG[i].xyz)-uG[i].w);
+    c=min(cap(p,vec3(0.,.6,0.),vec3(.05,1.4,0.),.045),cap(p,vec3(.05,1.32,0.),vec3(.34,1.38,.05),.035));
+    if(c<d){d=c;gP=1.;}
+  }else{
+    float a=atan(p.z,p.x);
+    d=smin(length(p-vec3(0.,-.28,0.))-.84,length(p-vec3(0.,.66,0.))-.22,.95);
+    d-=.012*cos(a*15.)*smoothstep(-1.1,.3,p.y)*smoothstep(1.,.4,p.y);
+    c=cap(p,vec3(0.,.8,0.),vec3(.09,1.22,0.),.07);
+    if(c<d+.02)gP=1.;
+    d=smin(d,c,.12);
+  }
+  return d;
+}
+float map(vec3 w){
+  vec3 p=w-vec3(0.,uY,0.);
+  float d=0.;gP=0.;
+  if(uMorph<.999)d=length(p*vec3(1.,1.+.05*sin(uTime*3.1),1.))-.9-.03*sin(3.*p.y+uTime*3.)*sin(2.6*p.x+uTime*2.2);
+  if(uMorph>.001){float f=fruit(uR*p);d=mix(d,f,uMorph);}
+  return d;
+}
+vec3 nor(vec3 p){
+  vec3 n=vec3(0);
+  for(int i=0;i<4;i++){vec3 e=.5773*(2.*vec3(float(((i+3)>>1)&1),float((i>>1)&1),float(i&1))-1.);n+=e*map(p+e*.0025);}
+  return normalize(n);
+}
+vec3 env(vec3 d){
+  vec3 c=mix(uBg*.4,uBg*1.1+.12,smoothstep(-.45,.7,d.y));
+  float k=dot(d,LK);
+  if(k>.05){
+    vec2 a=abs(vec2(dot(d,KU),dot(d,KV))/k);
+    float m=smoothstep(.42,.37,a.x)*smoothstep(.56,.51,a.y)*smoothstep(.012,.032,a.x)*smoothstep(.012,.032,a.y);
+    c+=m*vec3(3.5,3.4,3.2);
+  }
+  c+=smoothstep(.8,.96,dot(d,LR))*vec3(1.,1.08,1.25);
+  return c;
+}
+vec3 water(vec3 p,vec3 n,vec3 rd){
+  float F=.02+.98*pow(1.-max(dot(n,-rd),0.),5.);
+  vec3 c=vec3(0),ct=vec3(0.,uY,0.);
+  for(int i=0;i<3;i++){
+    float e=1.30+.025*float(i);
+    vec3 r=refract(rd,n,1./e),x=p+r*2.*max(dot(-n,r),0.)*.92,m=normalize(x-ct),z=refract(r,-m,e);
+    if(dot(z,z)<.1)z=reflect(r,-m);
+    c[i]=env(z)[i];
+  }
+  return c*.93+env(reflect(rd,n))*F;
+}
+vec3 skin(vec3 p,vec3 n,vec3 rd){
+  vec3 q=uR*(p-vec3(0.,uY,0.)),nq=uR*n;
+  map(p);float part=gP;
+  vec3 al=vec3(.5);float gl=.5,ss=.3,a=atan(q.z,q.x),nz=n3(q*3.+9.);
+  if(uKind==0){
+    al=mix(vec3(.46,.010,.022),vec3(.70,.13,.06),smoothstep(.45,.9,n3(q*2.1+4.)+.28*abs(q.y)-.05));
+    al=mix(al,vec3(.72,.38,.15),smoothstep(.66,.82,n3(q*17.))*.4);
+    al*=.85+.3*n3(q*vec3(7.,2.,7.));
+    if(part>.5)al=mix(vec3(.55,.10,.05),vec3(.62,.32,.12),smoothstep(.9,1.25,q.y));
+    gl=.6;ss=.25;
+  }else if(uKind==1){
+    al=mix(vec3(.62,.23,.025),vec3(.27,.06,.008),smoothstep(.3,.75,nz));gl=.95;ss=.95;
+    if(part>.5){al=vec3(.50,.36,.17)*(.7+.5*nz);gl=.2;ss=.1;}
+  }else if(uKind==2){
+    al=mix(vec3(.15,.21,.02),vec3(.31,.34,.05),nz);
+    al=mix(al,vec3(.52,.55,.22),smoothstep(.72,.84,n3(q*21.))*.5);gl=.8;ss=.4;
+    if(part>1.5){al=mix(vec3(.30,.36,.26),vec3(.055,.12,.035),smoothstep(-.2,.3,nq.y))*(.8+.4*n3(q*9.));gl=.35;ss=.3;}
+    else if(part>.5){al=vec3(.22,.17,.07);gl=.2;}
+  }else if(uKind==3){
+    al=mix(vec3(.030,.018,.12),vec3(.12,.016,.10),nz);
+    al=mix(al,vec3(.27,.33,.52),.42*smoothstep(.35,.75,n3(q*4.3)));gl=.7;ss=.65;
+    if(part>.5){al=vec3(.25,.24,.08);gl=.2;ss=.1;}
+  }else{
+    al=mix(vec3(.10,.014,.085),vec3(.20,.03,.10),nz);
+    al=mix(al,vec3(.30,.34,.09),smoothstep(.15,1.05,q.y+.25*nz));
+    al=mix(al,vec3(.42,.22,.30),.5*smoothstep(.62,.8,vn(vec2(a*9.,q.y*2.4))));
+    al=mix(al,vec3(.40,.36,.50),.2*smoothstep(.4,.8,n3(q*2.6)));gl=.4;ss=.3;
+    if(part>.5)al=mix(al,vec3(.36,.34,.13),.7);
+  }
+  float bead=0.;vec3 bt=vec3(0);
+  for(int i=0;i<2;i++){
+    float s=i==0?4.6:10.5;vec3 g=q*s+float(i)*7.31,h=h33(floor(g)+40.),d=fract(g)-.5-(h-.5)*.4;
+    float r=(.12+.2*h.x)*step(.42,h.y);
+    vec3 tn=d-nq*dot(d,nq);float l=length(d);
+    if(l<r){float m=smoothstep(r,r*.88,l);bead=max(bead,m);bt=tn/r;nq=normalize(mix(nq,normalize(nq*sqrt(max(1.-dot(bt,bt),.04))+bt*1.1),m));}
+  }
+  vec3 m=nq*uR;
+  float nl=max(dot(m,LK),0.),sh=1.,t=.05;
+  for(int i=0;i<14;i++){float h=map(p+n*.02+LK*t);sh=min(sh,7.*h/t);t+=clamp(h,.04,.25);if(sh<.01||t>2.2)break;}
+  sh=smoothstep(0.,1.,max(sh,0.));
+  float ao=1.;for(int i=1;i<4;i++){float h=.09*float(i);ao-=(h-map(p+n*h))*.9/float(i);}ao=clamp(ao,.2,1.);
+  float th=smoothstep(0.,1.,clamp(map(p-n*.05+LK*.42)/.42+.35,0.,1.));
+  float back=pow(max(dot(rd,LR),0.),2.)*.7;
+  vec3 c=al*(vec3(2.9,2.75,2.5)*nl*sh+(uBg*.9+.2)*(.55+.45*m.y)*ao+vec3(.7,.75,.9)*max(dot(m,LR),0.)*ao);
+  c+=al*vec3(2.6,1.7,1.2)*ss*(th*.55+back)*ao;
+  vec3 tl=bt*uR;
+  c*=mix(1.,.55+1.5*smoothstep(-.2,.9,dot(-tl,LK)),bead);
+  float F=.04+.75*pow(1.-max(dot(m,-rd),0.),5.);
+  vec3 rf=env(reflect(rd,m)),sf=uBg*.7+.25;
+  float g=mix(gl,1.,bead);
+  c+=mix(sf,rf,g)*F*g*ao*mix(1.,1.5,bead);
+  float hs=pow(max(dot(normalize(LK-rd),m),0.),mix(30.,420.,g));
+  c+=hs*sh*mix(.12,1.6,g);
+  return c;
+}
+vec3 back(vec2 q){return uBg*(.86+.34*exp(-dot(q,q)*.3));}
+void main(){
+  vec2 s=(gl_FragCoord.xy*2.-uRes)/uRes.y,q=(s-uShift)/uZoom;
+  vec3 ro=vec3(0.,.35,5.4),rd=normalize(vec3(q.x,q.y-.06,-2.3)),col=vec3(0),thr=vec3(1),bk=back(q);
+  for(int b=0;b<2;b++){
+    float tf=rd.y<-.001?(FL-ro.y)/rd.y:1e5;
+    vec3 oc=ro-vec3(0.,uY+.08,0.);float B=dot(oc,rd),D=B*B-dot(oc,oc)+2.7;
+    bool hit=false;float t=0.;
+    if(D>0.){
+      float e=sqrt(D);t=max(-B-e,.01);float tx=min(-B+e,tf);
+      for(int i=0;i<84;i++){if(t>tx)break;float d=map(ro+rd*t);if(d<.0012*max(t,1.)){hit=true;break;}t+=d*.78;}
+    }
+    if(hit){
+      vec3 p=ro+rd*t,n=nor(p),c=vec3(0);float m=smoothstep(.12,.8,uMorph);
+      if(m<1.)c+=water(p,n,rd)*(1.-m);
+      if(m>0.)c+=skin(p,n,rd)*m;
+      col+=thr*c;thr=vec3(0);break;
+    }
+    if(b==0&&tf<60.){
+      vec3 p=ro+rd*tf;vec2 g=vec2(0);
+      for(int i=0;i<2;i++){
+        vec2 w=p.xz*(.9+.5*float(i))+float(i)*5.3,id=floor(w);vec3 h=h33(vec3(id+60.,float(i)+3.));
+        float tt=fract(uTime*(.45+.3*h.z)+h.x);vec2 d=fract(w)-.5-(h.xy-.5)*.4;float l=length(d);
+        g+=d/(l+.001)*sin((l-tt*.45)*46.)*exp(-pow((l-tt*.45)*11.,2.))*(1.-tt)*.16*uRain*smoothstep(.5,.35,l);
+      }
+      float l=length(p.xz);
+      if(uRing>0.&&uRing<1.){float w=l-uRing*4.6;g+=p.xz/(l+.01)*sin(w*13.)*exp(-w*w*5.)*(1.-uRing)*.5;}
+      g+=(vec2(vn(p.xz*2.3+uTime*.5),vn(p.xz*2.3+7.-uTime*.4))-.5)*.035;
+      vec3 n=normalize(vec3(g.x,1.,g.y));
+      float fw=exp(-max(tf-5.,0.)*.11),F=(.10+.75*pow(1.-max(dot(n,-rd),0.),4.))*fw;
+      float up=clamp((uY+2.6)/2.6,0.,1.),sd=exp(-dot(p.xz,p.xz)*1.1);
+      vec3 base=bk*(.80-.42*sd*up);
+      base+=(1.-uMorph)*up*exp(-dot(p.xz-vec2(.25,-.2),p.xz-vec2(.25,-.2))*7.)*vec3(.5);
+      base+=pow(max(dot(reflect(rd,n),LK),0.),60.)*1.2;
+      col+=mix(bk,base,fw)*(1.-F);thr*=F;
+      ro=p+vec3(0.,.01,0.);rd=reflect(rd,n);rd.y=abs(rd.y)+.001;continue;
+    }
+    col+=thr*(b==0?bk:mix(bk,env(rd),.35));thr=vec3(0);break;
+  }
+  float rn=0.;
+  for(int i=0;i<3;i++){
+    float f=float(i);vec2 w=s*vec2(15.+f*11.,.75+f*.3);w.x+=s.y*1.2;
+    float c=floor(w.x),h=h1(c+f*71.);w.y+=uTime*(2.4+h*1.3)+h*13.;float y=fract(w.y);
+    rn+=smoothstep(.07,0.,abs(fract(w.x)-.5))*smoothstep(0.,.05,y)*smoothstep(.34,.05,y)*step(.55,h)*(.5-.12*f);
+  }
+  col+=rn*uRain*(uBg*.5+.35);
+  col=1.-exp(-col*1.35);
+  o=vec4(pow(clamp(col,0.,1.),vec3(1./2.2)),1.);
+}
+</script>
+
+<script id="fsMix" type="x-shader">#version 300 es
+precision highp float;precision highp int;precision highp sampler2D;
+uniform sampler2D tTer,tFru,tWipe,tText;
+uniform vec2 uRes;uniform float uTime,uGlass,uFog,uTxt,uWord,uWordY,uK;uniform int uFrom,uTo;uniform vec3 uWordCol;
+out vec4 o;
+float h1(float n){return fract(sin(n*91.3458)*47453.5453);}
+vec3 h3(vec2 p){vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));q+=dot(q,q.yxz+33.33);return fract((q.xxy+q.yzz)*q.zyx);}
+vec4 slide(vec2 g,float sc,float t){
+  vec2 q=g*vec2(sc,sc*.28);float c=floor(q.x),hc=h1(c+sc);
+  q.y+=t*(.05+.09*hc)+hc*7.;
+  vec3 h=h3(vec2(c,floor(q.y))+sc+50.);vec2 f=vec2(fract(q.x)-.5,fract(q.y));
+  float yy=.45+.26*sin(t*.8*h.z+h.y*6.28+sin(t*1.7+h.x*9.)*.6),xx=(h.x-.5)*.5+.03*sin(q.y*21.+h.z*9.),R=.10+.11*h.z;
+  vec2 d=vec2(f.x-xx,(f.y-yy)/.28);d.y*=d.y>0.?.72:1.;
+  float on=step(.3,h.y),m=smoothstep(R,R*.78,length(d))*on;
+  float tr=smoothstep(R*.8,R*.35,abs(f.x-xx))*smoothstep(0.,.03,f.y-yy)*smoothstep(.98,.55,f.y)*on;
+  return vec4(d/R*m,max(m,tr),m);
+}
+vec3 bead(vec2 g,float sc,float t){
+  vec2 q=g*sc,id=floor(q);vec3 h=h3(id+90.);
+  vec2 d=fract(q)-.5-(h.xy-.5)*.55;float life=fract(t*.04+h.z),R=(.06+.2*h.z*h.x)*smoothstep(0.,.12,life)*smoothstep(1.,.85,life);
+  float m=smoothstep(R,R*.75,length(d))*step(.35,h.y);
+  return vec3(d/max(R,.01)*m,m);
+}
+float tx(vec2 u){return textureLod(tText,u,0.).r;}
+vec3 terr(vec2 uv){
+  if(uGlass<.001){
+    vec4 c=textureLod(tTer,uv,0.);
+    float k=tx(uv+vec2(0.,uWordY))*(1.-smoothstep(.05,.35,c.a))*uWord;
+    return mix(c.rgb,uWordCol,k*.95);
+  }
+  vec2 a=vec2(uRes.x/uRes.y,1.),g=uv*a;
+  vec4 A=slide(g,7.,uTime),B=slide(g+3.7,12.,uTime*1.2);
+  vec3 C=bead(g,26.,uTime),D=bead(g+1.3,52.,uTime);
+  vec2 off=A.xy+B.xy+C.xy*.8+D.xy*.6;float dm=max(max(A.w,B.w),max(C.z,D.z)),cl=max(max(A.z,B.z),max(C.z,D.z*.8));
+  float T=tx(uv)*uTxt;vec2 e=vec2(.0016,0.);
+  vec2 eg=vec2(tx(uv+e)-tx(uv-e),tx(uv+e.yx*a.x)-tx(uv-e.yx*a.x))*uTxt;
+  float fog=(1.-smoothstep(.12,.75,textureLod(tWipe,uv,0.).r))*uFog;
+  fog=mix(fog,uFog-fog,T);
+  fog*=1.-cl*.95;
+  vec2 u=clamp(uv-off*.11/a+eg*.012,0.,1.);
+  vec3 sharp=textureLod(tTer,u,0.).rgb;
+  vec2 rg=vec2(g.x*1.,g.y);float rn=0.;
+  for(int i=0;i<3;i++){float f=float(i);vec2 w=rg*vec2(34.+f*21.,1.5+f*.6);w.x+=rg.y*(3.+f);float c=floor(w.x),h=h1(c+f*71.);w.y+=uTime*(3.4+h*1.8)+h*13.;float y=fract(w.y);
+    rn+=smoothstep(.09,0.,abs(fract(w.x)-.5))*smoothstep(0.,.04,y)*smoothstep(.3,.04,y)*step(.5,h)*(.45-.1*f);}
+  sharp+=rn*.32*(1.-dm);
+  sharp*=1.+dm*(.25-.35*off.y*.6);
+  vec3 bl=vec3(0);
+  for(int i=0;i<5;i++){float r=float(i)*2.4;bl+=textureLod(tTer,clamp(uv+vec2(cos(r),sin(r))*.018*float(i)/a,0.,1.),5.).rgb;}
+  bl/=5.;
+  float gr=h1(dot(floor(gl_FragCoord.xy),vec2(1.,157.)));
+  vec3 mist=mix(bl,vec3(.80,.86,.89),.64)*(.97+.05*gr);
+  vec3 c=mix(sharp,mist,clamp(fog,0.,1.));
+  c+=max(dot(eg,vec2(-.5,.8)),0.)*.28;
+  c-=max(dot(eg,vec2(.5,-.8)),0.)*.10;
+  c+=smoothstep(.45,.9,dot(off,vec2(-.6,.75)))*dm*.35;
+  return c;
+}
+vec3 scene(int i,vec2 uv){return i==0?terr(uv):textureLod(tFru,uv,0.).rgb;}
+void main(){
+  vec2 uv=gl_FragCoord.xy/uRes,a=vec2(uRes.x/uRes.y,1.);vec3 c;
+  if(uK<=.001)c=scene(uFrom,uv);
+  else if(uK>=.999)c=scene(uTo,uv);
+  else{
+    vec2 p=(uv-.5)*a;float an=atan(p.y,p.x),l=length(p);
+    float R=uK*uK*(length(a)*.5+.14);
+    float w=(.05*sin(an*3.+uTime*2.)+.03*sin(an*5.-uTime*3.))*(1.-uK);
+    float d=l-R*(1.+w);vec2 n=p/(l+1e-4);
+    if(d<0.){
+      float rim=smoothstep(-.16,0.,d);rim*=rim*rim;
+      c=scene(uTo,clamp(uv-n/a*rim*.24,0.,1.));
+      c*=1.-.35*rim;c+=rim*smoothstep(.2,.95,dot(n,normalize(vec2(-.6,.8))))*.9;
+    }else{c=scene(uFrom,uv);c*=1.-.4*exp(-d*26.);}
+  }
+  vec2 v=uv-.5;c*=1.-dot(v,v)*.28;
+  c+=(h1(dot(gl_FragCoord.xy,vec2(1.,113.))+fract(uTime)*61.)-.5)*.022;
+  o=vec4(c,1.);
+}
+</script>
+
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
+const damp=(a,b,l,dt)=>a+(b-a)*(1-Math.exp(-l*dt)),lerp=(a,b,t)=>a+(b-a)*t;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let seed=3527;const rnd=()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),lin=h=>hex(h).map(v=>Math.pow(v/255,2.2));
+
+/* ---------- i18n (EN → NO → FR → UR) ---------- */
+const LANG_ORDER=['en','no','fr','ur'];
+const FLAG_SVGS={
+  en:`<svg class="nq-flag-svg" viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="#012169"/><path d="M0 0L60 60M60 0L0 60" stroke="#fff" stroke-width="10"/><path d="M0 0L60 60M60 0L0 60" stroke="#C8102E" stroke-width="5"/><path d="M30 0V60M0 30H60" stroke="#fff" stroke-width="16"/><path d="M30 0V60M0 30H60" stroke="#C8102E" stroke-width="9"/></svg>`,
+  no:`<svg class="nq-flag-svg" viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="#BA0C2F"/><path d="M22 0V60M0 30H60" stroke="#fff" stroke-width="15"/><path d="M22 0V60M0 30H60" stroke="#00205B" stroke-width="8"/></svg>`,
+  fr:`<svg class="nq-flag-svg" viewBox="0 0 60 60" aria-hidden="true"><rect width="20" height="60" fill="#002654"/><rect x="20" width="20" height="60" fill="#fff"/><rect x="40" width="20" height="60" fill="#CE1126"/></svg>`,
+  ur:`<svg class="nq-flag-svg" viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="#01411C"/><rect width="16" height="60" fill="#fff"/><circle cx="38" cy="30" r="13" fill="#fff"/><circle cx="42" cy="27" r="11" fill="#01411C"/><path d="M44 21l1.8 4.4 4.7.3-3.6 3 1.1 4.6-4-2.5-4 2.5 1.1-4.6-3.6-3 4.7-.3z" fill="#fff"/></svg>`
+};
+const I18N={
+  en:{
+    name:'English',toggleAria:'English — click for Norsk',
+    docTitle:'Do you not see? Quran 35:27',backLabel:'Return to NurulQuran',
+    seeSr:'Do you not see',seeL1:'Do you not',seeL2:'see',
+    seeChipA:'Quran 35:27',seeChipB:'Wipe the glass',
+    rainH1:'that Allah sends down rain from the sky,',
+    rainP1:'A raindrop has no color. It falls on sand, clay and stone alike.',
+    rainS1:'and',rainWe:'We',rainS2:'produce thereby',
+    rainP2:'The verse first speaks of Allah by name. When the water reaches the ground, it switches to “We.” Arabic uses this turn to wake the listener. What comes next deserves a closer look.',
+    fruitSr:'fruits of varying colors?',fruitL1:'fruits of',fruitL2:'varying',fruitL3:'colors?',
+    fruitGroupAria:'Choose a fruit',fruitHint:'Drag to turn it. The Quran names all five.',
+    fruits:[
+      {n:'Pomegranate',t:'Red skin, ruby seeds. Each fruit holds hundreds of them, and each seed sits in its own pouch of juice.'},
+      {n:'Date',t:'It starts green, turns yellow or red, then amber, then brown. It grows in heat and tastes like syrup.'},
+      {n:'Olive',t:'Green when young. Leave it on the branch and it turns purple, then black.'},
+      {n:'Grape',t:'Dark skin, clear juice. The pale dust on it is wax that keeps the water in.'},
+      {n:'Fig',t:'Purple outside, pink inside. Its flowers bloom within the fruit, hidden from view.'}
+    ],
+    m:[
+      ['And in the mountains are tracts,','The Arabic word means streaks or paths. Its root means to cut. Follow the bands through the rock.'],
+      ['white','Chalk, limestone, marble, salt. Set them side by side and no two whites match.'],
+      ['and red of varying shades','Iron in the rock meets air and water, then rusts. A little iron gives pink. More gives deep red.'],
+      ['and [some] extremely black.','The Arabic word shares its root with the word for crow. Arabic usually names the color, then adds the force. Here the force comes first.']
+    ],
+    mountTip:'Drag to move the sun. Tap the rock.',
+    mountWords:{white:'white',red:'red',black:'black'},
+    probe:['Sky. The water came from here.','White. Chalk, limestone or salt.','Red. Iron that has rusted.','Black. Basalt or other dark rock.','Green. Plants, fed by the rain.'],
+    strataAria:'What the verse teaches',
+    strata:[
+      ['One phrase, used twice','“Varying colors” describes the fruit. The same Arabic words then describe the mountain. Fruit is soft and lasts a week. Rock is hard and lasts for ages. One Maker colored both.'],
+      ['The water was clear','Clear rain goes down. Red, gold, green and purple come up. The color was not in the water. Allah brings it out.'],
+      ['Difference is the sign','The verse ranks no color above another. It points to the variety itself and asks if you have noticed.'],
+      ['You are next in the list','The next verse says people, animals and livestock come in different colors too. Your skin belongs to the same design as the fruit and the rock.'],
+      ['Looking leads to awe','The next verse goes on: “Only those fear Allah, from among His servants, who have knowledge.” Here, that knowledge starts with rain, fruit and stone.']
+    ],
+    phrases:['Do you not see','that Allah sends down rain from the sky,','and We produce thereby fruits of varying colors?','And in the mountains are tracts, white and red of varying shades','and [some] extremely black.'],
+    verseFoot:'Quran 35:27. Touch a phrase to see it.',lookAgain:'Look again',
+    waLabel:'Share on WhatsApp',
+    waText:"“Do you not see that Allah sends down rain from the sky, and We produce thereby fruits of varying colors?” (Qur'an 35:27)\nhttps://signs.nurulquran.com/rainfruits.html",
+    closeSmall:'Verses are given by meaning, in plain English.',
+    listenPrefix:'Listen to Quran',reciter:'Qari Nasser Al-Qatami'
+  },
+  no:{
+    name:'Norsk',toggleAria:'Norsk — klikk for Français',
+    docTitle:'Kan du ikke se? Koranen 35:27',backLabel:'Tilbake til NurulQuran',
+    seeSr:'Kan du ikke se',seeL1:'Kan du ikke',seeL2:'se',
+    seeChipA:'Koranen 35:27',seeChipB:'Tørk av glasset',
+    rainH1:'at Allah sender ned regn fra himmelen,',
+    rainP1:'En regndråpe har ingen farge. Den faller likt på sand, leire og stein.',
+    rainS1:'og',rainWe:'Vi',rainS2:'frembringer med det',
+    rainP2:'Verset nevner først Allah ved navn. Når vannet når jorden, skifter det til «Vi». Arabisk bruker dette skiftet for å vekke lytteren. Det som følger fortjener et nærmere blikk.',
+    fruitSr:'frukter i ulike farger?',fruitL1:'frukter i',fruitL2:'ulike',fruitL3:'farger?',
+    fruitGroupAria:'Velg en frukt',fruitHint:'Dra for å snu den. Koranen nevner alle fem.',
+    fruits:[
+      {n:'Granateple',t:'Rødt skall, rubinrøde frø. Hver frukt rommer hundrevis av dem, og hvert frø ligger i sin egen lille lomme med saft.'},
+      {n:'Daddel',t:'Den begynner grønn, blir gul eller rød, deretter ravfarget, så brun. Den vokser i varme og smaker som sirup.'},
+      {n:'Oliven',t:'Grønn som ung. Lar du den henge på grenen, blir den lilla og deretter svart.'},
+      {n:'Drue',t:'Mørkt skall, klar saft. Det lyse støvet på den er voks som holder vannet inne.'},
+      {n:'Fiken',t:'Lilla utenpå, rosa inni. Blomstene vokser inne i selve frukten, skjult for øyet.'}
+    ],
+    m:[
+      ['Og i fjellene er det lag og striper,','Det arabiske ordet betyr striper eller stier. Roten betyr å skjære. Følg båndene gjennom fjellet.'],
+      ['hvite','Kritt, kalkstein, marmor, salt. Legg dem ved siden av hverandre — ingen to hvite er like.'],
+      ['og røde i ulike nyanser','Jern i fjellet møter luft og vann, og ruster. Litt jern gir rosa. Mer gir dyp rød.'],
+      ['og noen dypt svarte.','Det arabiske ordet deler rot med ordet for kråke. Arabisk nevner vanligvis fargen først og legger til styrken. Her kommer styrken først.']
+    ],
+    mountTip:'Dra for å flytte solen. Trykk på fjellet.',
+    mountWords:{white:'hvite',red:'røde',black:'svarte'},
+    probe:['Himmel. Vannet kom herfra.','Hvitt. Kritt, kalkstein eller salt.','Rødt. Jern som har rustet.','Svart. Basalt eller annen mørk stein.','Grønt. Planter, næret av regnet.'],
+    strataAria:'Hva verset lærer oss',
+    strata:[
+      ['Én frase, brukt to ganger','«Ulike farger» beskriver frukten. De samme arabiske ordene beskriver så fjellet. Frukt er myk og varer en uke. Fjell er hardt og varer i aldre. Én Skaper fargela begge.'],
+      ['Vannet var klart','Klart regn faller ned. Rødt, gull, grønt og lilla kommer opp. Fargen lå ikke i vannet. Allah bringer den frem.'],
+      ['Forskjell er tegnet','Verset rangerer ingen farge over en annen. Det peker på selve mangfoldet og spør om du har lagt merke til det.'],
+      ['Du er nestemann på listen','Neste vers sier at mennesker, dyr og husdyr også kommer i ulike farger. Huden din tilhører det samme designet som frukten og fjellet.'],
+      ['Å se fører til ærefrykt','Neste vers fortsetter: «Det er bare de som har kunnskap blant Hans tjenere, som frykter Allah.» Her begynner den kunnskapen med regn, frukt og stein.']
+    ],
+    phrases:['Kan du ikke se','at Allah sender ned regn fra himmelen,','og Vi frembringer med det frukter i ulike farger?','Og i fjellene er det striper, hvite og røde i ulike nyanser','og noen dypt svarte.'],
+    verseFoot:'Koranen 35:27. Trykk på en frase for å se den.',lookAgain:'Se igjen',
+    waLabel:'Del på WhatsApp',
+    waText:'«Kan du ikke se at Allah sender ned regn fra himmelen, og Vi frembringer med det frukter i ulike farger?» (Koranen 35:27)\nhttps://signs.nurulquran.com/rainfruits.html?lang=no',
+    closeSmall:'Versene er gjengitt etter betydning, på enkelt norsk.',
+    listenPrefix:'Lytt til Koranen',reciter:'Qari Nasser Al-Qatami'
+  },
+  fr:{
+    name:'Français',toggleAria:'Français — cliquer pour اردو',
+    docTitle:"N'as-tu pas vu ? Coran 35:27",backLabel:'Retour à NurulQuran',
+    seeSr:"N'as-tu pas vu",seeL1:"N'as-tu pas",seeL2:'vu',
+    seeChipA:'Coran 35:27',seeChipB:'Essuie la vitre',
+    rainH1:"qu'Allah fait descendre du ciel une eau,",
+    rainP1:"Une goutte de pluie n'a pas de couleur. Elle tombe pareillement sur le sable, l'argile et la pierre.",
+    rainS1:'et',rainWe:'Nous',rainS2:'en faisons sortir',
+    rainP2:"Le verset nomme d'abord Allah. Lorsque l'eau atteint la terre, il passe à « Nous ». L'arabe emploie ce tournant pour éveiller l'écoute. La suite mérite qu'on s'y arrête.",
+    fruitSr:'des fruits aux couleurs variées ?',fruitL1:'des fruits',fruitL2:'aux couleurs',fruitL3:'variées ?',
+    fruitGroupAria:'Choisis un fruit',fruitHint:'Fais-le tourner. Le Coran cite les cinq.',
+    fruits:[
+      {n:'Grenade',t:"Peau rouge, graines rubis. Chaque fruit en renferme des centaines, chacune blottie dans sa propre poche de jus."},
+      {n:'Datte',t:"Elle commence verte, devient jaune ou rouge, puis ambrée, puis brune. Elle pousse dans la chaleur et a le goût du sirop."},
+      {n:'Olive',t:"Verte quand elle est jeune. Laisse-la sur la branche : elle devient violette, puis noire."},
+      {n:'Raisin',t:"Peau sombre, jus clair. La fine poussière à sa surface est une cire qui retient l'eau."},
+      {n:'Figue',t:"Violette dehors, rose dedans. Ses fleurs éclosent à l'intérieur du fruit, cachées aux regards."}
+    ],
+    m:[
+      ['Et dans les montagnes il y a des strates,','Le mot arabe signifie des bandes ou des sentiers. Sa racine évoque la coupe. Suis les veines à travers la roche.'],
+      ['blanches','Craie, calcaire, marbre, sel. Pose-les côte à côte : aucun blanc ne ressemble à un autre.'],
+      ['et rouges aux teintes variées','Le fer dans la roche rencontre l’air et l’eau, puis rouille. Un peu de fer donne du rose ; davantage donne un rouge profond.'],
+      ['et certaines d’un noir intense.','Le mot arabe partage sa racine avec le corbeau. L’arabe nomme d’habitude la couleur puis ajoute la force ; ici, la force vient en premier.']
+    ],
+    mountTip:'Glisse pour déplacer le soleil. Touche la roche.',
+    mountWords:{white:'blancs',red:'rouges',black:'noirs'},
+    probe:['Le ciel. L’eau est venue d’ici.','Blanc. Craie, calcaire ou sel.','Rouge. Du fer qui a rouillé.','Noir. Basalte ou roche sombre.','Vert. Des plantes nourries par la pluie.'],
+    strataAria:'Ce que le verset enseigne',
+    strata:[
+      ['Une expression, utilisée deux fois','« Aux couleurs variées » décrit le fruit. Les mêmes mots arabes décrivent ensuite la montagne. Le fruit est tendre et dure une semaine ; la roche est dure et traverse les siècles. Un seul Créateur a coloré les deux.'],
+      ["L'eau était claire","Une pluie limpide descend. Le rouge, l'or, le vert et le violet jaillissent. La couleur n'était pas dans l'eau : Allah la fait surgir."],
+      ['La différence est le signe','Le verset ne place aucune couleur au-dessus d’une autre. Il désigne la diversité elle-même et te demande si tu l’as remarquée.'],
+      ['Tu es le suivant sur la liste','Le verset suivant dit que les humains, les bêtes et les troupeaux ont aussi des couleurs différentes. Ta peau appartient au même dessein que le fruit et la roche.'],
+      ["Observer mène à la crainte révérencielle","Le verset suivant poursuit : « Parmi Ses serviteurs, seuls les savants craignent Allah. » Ici, cette connaissance commence par la pluie, le fruit et la pierre."]
+    ],
+    phrases:["N'as-tu pas vu","qu'Allah fait descendre du ciel une eau,","et Nous en faisons sortir des fruits aux couleurs variées ?","Et dans les montagnes il y a des strates blanches et rouges aux teintes variées","et d'autres d'un noir intense."],
+    verseFoot:'Coran 35:27. Touche un passage pour le voir.',lookAgain:'Revoir',
+    waLabel:'Partager sur WhatsApp',
+    waText:"« N'as-tu pas vu qu'Allah fait descendre du ciel une eau, et Nous en faisons sortir des fruits aux couleurs variées ? » (Coran 35:27)\nhttps://signs.nurulquran.com/rainfruits.html?lang=fr",
+    closeSmall:'Versets rendus selon leur sens, en français simple.',
+    listenPrefix:'Écouter le Coran',reciter:'Qari Nasser Al-Qatami'
+  },
+  ur:{
+    name:'اردو',toggleAria:'اردو — انگریزی کے لیے کلک کریں',
+    docTitle:'کیا تم نہیں دیکھتے؟ قرآن 35:27',backLabel:'نورالقرآن پر واپس جائیں',
+    seeSr:'کیا تم نہیں دیکھتے',seeL1:'کیا تم نہیں',seeL2:'دیکھتے',
+    seeChipA:'قرآن 35:27',seeChipB:'شیشہ صاف کریں',
+    rainH1:'کہ اللہ نے آسمان سے پانی اتارا،',
+    rainP1:'بارش کے قطرے کا کوئی رنگ نہیں ہوتا۔ وہ ریت، مٹی اور پتھر پر یکساں گرتا ہے۔',
+    rainS1:'پھر',rainWe:'ہم',rainS2:'اس سے نکالتے ہیں',
+    rainP2:'آیت کے شروع میں اللہ کا ذکر نام لے کر ہوا ہے۔ جب پانی زمین تک پہنچتا ہے تو کلام «ہم» کی طرف پلٹتا ہے۔ عربی زبان یہ التفات سننے والے کو متوجہ کرنے کے لیے استعمال کرتی ہے۔',
+    fruitSr:'مختلف رنگوں والے پھل؟',fruitL1:'پھل،',fruitL2:'مختلف',fruitL3:'رنگوں کے؟',
+    fruitGroupAria:'ایک پھل منتخب کریں',fruitHint:'گھمانے کے لیے کھینچیں۔ قرآن ان پانچوں کا ذکر کرتا ہے۔',
+    fruits:[
+      {n:'انار',t:'سرخ چھلکا، یاقوتی دانے۔ ہر پھل میں سینکڑوں دانے ہوتے ہیں، اور ہر دانہ رس کی اپنی تھیلی میں بند ہوتا ہے۔'},
+      {n:'کھجور',t:'یہ سبز شروع ہوتی ہے، پھر زرد یا سرخ، پھر عنبری اور آخر میں بھوری ہو جاتی ہے۔ گرمی میں اگتی ہے اور شیرے جیسی میٹھی ہوتی ہے۔'},
+      {n:'زیتون',t:'کچا ہو تو سبز۔ شاخ پر لگا رہنے دیں تو جامنی اور پھر سیاہ ہو جاتا ہے۔'},
+      {n:'انگور',t:'گہرا چھلکا، شفاف رس۔ اس پر ہلکی سی گرد موم کی تہہ ہے جو پانی کو اندر محفوظ رکھتی ہے۔'},
+      {n:'انجیر',t:'باہر سے جامنی، اندر سے گلابی۔ اس کے پھول پھل کے اندر ہی کھلتے ہیں، نظر سے پوشیدہ۔'}
+    ],
+    m:[
+      ['اور پہاڑوں میں راستے اور دھاریاں ہیں،','عربی لفظ کا مطلب دھاریاں یا پگڈنڈیاں ہیں۔ اس کا مادہ کاٹنے کے معنی میں ہے۔ چٹان میں پھیلی ہوئی پٹیوں کو دیکھیں۔'],
+      ['سفید','چاک، چونا پتھر، سنگ مرمر، نمک۔ سب کو ساتھ رکھ کر دیکھیں تو کوئی دو سفید ایک جیسے نہیں۔'],
+      ['اور مختلف رنگوں کی سرخ','چٹان کا لوہا ہوا اور پانی سے مل کر زنگ آلود ہوتا ہے۔ کم لوہا گلابی رنگ دیتا ہے، زیادہ لوہا گہرا سرخ۔'],
+      ['اور کچھ نہایت سیاہ۔','عربی لفظ کا مادہ کوے کے نام سے جڑا ہے۔ عام طور پر عربی پہلے رنگ کا نام لیتی ہے پھر شدت بیان کرتی ہے، مگر یہاں شدت پہلے آئی ہے۔']
+    ],
+    mountTip:'سورج کو گھمانے کے لیے کھینچیں۔ چٹان کو چھوئیں۔',
+    mountWords:{white:'سفید',red:'سرخ',black:'سیاہ'},
+    probe:['آسمان۔ پانی یہیں سے اترا تھا۔','سفید۔ چاک، چونا پتھر یا نمک۔','سرخ۔ زنگ آلود لوہا۔','سیاہ۔ بیسالٹ یا گہری چٹان۔','سبز۔ بارش سے سیراب پودے۔'],
+    strataAria:'یہ آیت کیا سکھاتی ہے',
+    strata:[
+      ['ایک جملہ، دو بار استعمال ہوا','«مختلف رنگوں والے» پھل کے لیے آیا، اور وہی عربی الفاظ پھر پہاڑ کے لیے آئے۔ پھل نرم ہے اور ایک ہفتہ رہتا ہے، پتھر سخت ہے اور صدیوں باقی رہتا ہے۔ دونوں کو ایک ہی خالق نے رنگ دیا۔'],
+      ['پانی شفاف تھا','بے رنگ بارش برستی ہے اور سرخ، سنہرے، سبز اور جامنی رنگ ابھرتے ہیں۔ رنگ پانی میں نہ تھا؛ اللہ اسے زمین سے نکالتا ہے۔'],
+      ['تنوع ہی نشانی ہے','آیت کسی رنگ کو دوسرے پر برتری نہیں دیتی۔ وہ خود اس تنوع کی طرف اشارہ کر کے پوچھتی ہے کہ کیا تم نے غور کیا؟'],
+      ['اس فہرست میں تم اگلے ہو','اگلی آیت کہتی ہے کہ انسان، جانور اور مویشی بھی مختلف رنگوں کے ہیں۔ تمہاری جلد بھی اسی تخلیق کا حصہ ہے جس میں پھل اور پہاڑ ہیں۔'],
+      ['دیکھنا خشیت کی طرف لے جاتا ہے','اگلی آیت کہتی ہے: «بے شک اللہ سے اس کے بندوں میں وہی ڈرتے ہیں جو علم والے ہیں۔» یہاں یہ علم بارش، پھل اور پتھر سے شروع ہوتا ہے۔']
+    ],
+    phrases:['کیا تم نہیں دیکھتے','کہ اللہ نے آسمان سے پانی اتارا،','پھر ہم نے اس سے مختلف رنگوں کے پھل نکالے؟','اور پہاڑوں میں سفید اور مختلف رنگوں کی سرخ دھاریاں ہیں','اور کچھ نہایت سیاہ۔'],
+    verseFoot:'قرآن 35:27۔ دیکھنے کے لیے کسی حصے کو چھوئیں۔',lookAgain:'دوبارہ دیکھیں',
+    waLabel:'واٹس ایپ پر شیئر کریں',
+    waText:'«کیا تم نہیں دیکھتے کہ اللہ نے آسمان سے پانی اتارا، پھر ہم نے اس سے مختلف رنگوں کے پھل نکالے؟» (قرآن 35:27)\nhttps://signs.nurulquran.com/rainfruits.html?lang=ur',
+    closeSmall:'آیات کا مفہوم آسان اردو میں دیا گیا ہے۔',
+    listenPrefix:'قرآن سنیں',reciter:'قاری ناصر القطامی'
+  }
+};
+const LANG_KEY='nq-rainfruits-lang';
+const urlLang=new URLSearchParams(location.search).get('lang');
+let curLang=LANG_ORDER.includes(urlLang)?urlLang:(LANG_ORDER.includes(localStorage.getItem(LANG_KEY))?localStorage.getItem(LANG_KEY):'en');
+
+/* ---------- text splitting (script-safe for Urdu) ---------- */
+function splitLettersEl(e,text){
+  if(curLang==='ur'){
+    e.innerHTML=text.split(/\s+/).filter(Boolean).map(w=>`<span class="ch">${w}</span>`).join(' ');
+  }else{
+    e.innerHTML=[...text].map(c=>`<span class="ch">${c}</span>`).join('');
+  }
+}
+function splitRainEl(e,text){
+  const safe=text;
+  if(curLang==='ur'){
+    e.innerHTML=`<span class="sr">${safe}</span><span aria-hidden="true">${safe.split(/\s+/).filter(Boolean).map(w=>`<span class="w"><span class="ch" style="--r:${Math.random().toFixed(3)}">${w}</span></span>`).join(' ')}</span>`;
+  }else{
+    e.innerHTML=`<span class="sr">${safe}</span><span aria-hidden="true">${safe.split(' ').map(w=>`<span class="w">${[...w].map(c=>`<span class="ch" style="--r:${Math.random().toFixed(3)}">${c}</span>`).join('')}</span>`).join(' ')}</span>`;
+  }
+}
+$$('[data-letters]').forEach(e=>splitLettersEl(e,e.textContent));
+$$('[data-split]').forEach(e=>splitRainEl(e,e.textContent));
+
+/* ---------- fruit data and picker ---------- */
+const RAIN={bg:'#8fb7c9',ink:'#0a2433'};
+const F=[
+ {n:'Pomegranate',bg:'#ef8069',ink:'#380508',t:''},
+ {n:'Date',bg:'#f3b73f',ink:'#361b00',t:''},
+ {n:'Olive',bg:'#c6d573',ink:'#1c2704',t:''},
+ {n:'Grape',bg:'#9fb6ea',ink:'#0b1340',t:''},
+ {n:'Fig',bg:'#e5a6c4',ink:'#350826',t:''}];
+const picks=$('#picks');
+const S={want:0,kind:0,morph:0,y:3.2};
+function rebuildPicks(){
+  const L=I18N[curLang];
+  F.forEach((f,i)=>{f.n=L.fruits[i].n;f.t=L.fruits[i].t;});
+  picks.setAttribute('aria-label',L.fruitGroupAria);
+  picks.innerHTML='';
+  F.forEach((f,i)=>{const b=document.createElement('button');b.type='button';b.textContent=f.n;b.onclick=()=>pick(i);picks.append(b);});
+  picks.insertAdjacentHTML('beforeend',`<span>${L.fruitHint}</span>`);
+}
+function pick(i){
+  S.want=i;
+  [...picks.querySelectorAll('button')].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+  const nm=F[i].n;
+  const parts=curLang==='ur'?nm.split(/\s+/).filter(Boolean):[...nm];
+  $('#fname').innerHTML=`<span class="sr">${nm}</span><span aria-hidden="true">${parts.map((c,k)=>`<span class="ch" style="--i:${k}">${c}</span>`).join(curLang==='ur'?' ':'')}</span>`;
+  $('#ftext').textContent=F[i].t;
+}
+rebuildPicks();
+pick(0);
+
+/* ---------- audio players (Qari Nasser Al-Qatami) ---------- */
+const CIRC=113.097;
+let activeAudio=null,activeAudioBtn=null,audioQueue=[],audioIdx=0;
+function stopAudio(resetBtn=true){
+  if(activeAudio){
+    activeAudio.pause();
+    activeAudio.ontimeupdate=null;
+    activeAudio.onended=null;
+    activeAudio.onerror=null;
+    activeAudio=null;
+  }
+  if(resetBtn&&activeAudioBtn){
+    activeAudioBtn.classList.remove('is-playing');
+    activeAudioBtn.setAttribute('aria-pressed','false');
+    const rf=activeAudioBtn.querySelector('.audio-ring-fill');
+    if(rf)rf.style.strokeDashoffset=CIRC;
+    activeAudioBtn=null;
+  }
+}
+function ayahUrl(spec){
+  const [s,a]=spec.split(':').map(n=>String(n).trim().padStart(3,'0'));
+  return `https://everyayah.com/data/Nasser_Alqatami_128kbps/${s}${a}.mp3`;
+}
+function playQueueAt(btn,idx){
+  audioIdx=idx;
+  const rf=btn.querySelector('.audio-ring-fill');
+  const total=audioQueue.length;
+  if(activeAudio){
+    activeAudio.pause();
+    activeAudio.ontimeupdate=null;
+    activeAudio.onended=null;
+    activeAudio.onerror=null;
+  }
+  const a=new Audio(ayahUrl(audioQueue[idx]));
+  a.volume=0.85;
+  activeAudio=a;
+  activeAudioBtn=btn;
+  btn.classList.add('is-playing');
+  btn.setAttribute('aria-pressed','true');
+  a.ontimeupdate=()=>{
+    if(rf&&activeAudio===a){
+      const part=a.duration?a.currentTime/a.duration:0;
+      rf.style.strokeDashoffset=CIRC*(1-(idx+part)/total);
+    }
+  };
+  a.onended=()=>{
+    if(activeAudio!==a)return;
+    if(idx+1<total)playQueueAt(btn,idx+1);
+    else stopAudio(true);
+  };
+  a.onerror=()=>{if(activeAudio===a)stopAudio(true);};
+  a.play().catch(()=>{if(activeAudio===a)stopAudio(true);});
+}
+function updateAudioLabels(){
+  const L=I18N[curLang];
+  $$('.btn-audio-ring').forEach(btn=>{
+    const ref=btn.dataset.ref||'';
+    btn.setAttribute('aria-label',`${L.listenPrefix} ${ref} · ${L.reciter}`);
+    btn.setAttribute('title',`${ref} · ${L.reciter}`);
+  });
+}
+$$('.btn-audio-ring').forEach(btn=>{
+  btn.addEventListener('click',e=>{
+    e.stopPropagation();
+    if(activeAudioBtn===btn&&activeAudio){
+      if(activeAudio.paused){
+        activeAudio.play().then(()=>{
+          btn.classList.add('is-playing');
+          btn.setAttribute('aria-pressed','true');
+        }).catch(()=>stopAudio(true));
+      }else{
+        activeAudio.pause();
+        btn.classList.remove('is-playing');
+        btn.setAttribute('aria-pressed','false');
+      }
+      return;
+    }
+    stopAudio(true);
+    const list=(btn.dataset.ayahs||'').split(',').map(s=>s.trim()).filter(Boolean);
+    if(!list.length)return;
+    audioQueue=list;
+    playQueueAt(btn,0);
+  });
+});
+
+/* ---------- strata bands ---------- */
+const bands=$$('.band');
+(()=>{
+  const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),d=x.createImageData(256,256);
+  for(let i=0;i<65536;i++){const y=i>>8,v=226+rnd()*29-(Math.sin(y*.42+Math.sin((i&255)*.0491)*1.3)>.72?13:0);d.data.set([v,v,v,255],i*4)}
+  x.putImageData(d,0,0);const url=`url(${c.toDataURL()})`;
+  bands.forEach((b,i)=>{
+    b.style.backgroundImage=url;b.style.zIndex=i+1;
+    if(i){let p='';for(let k=0;k<=44;k++)p+=`${(k/44*100).toFixed(2)}% ${(2+rnd()*9+7*Math.sin(k*.5+i*2)**2).toFixed(1)}px,`;b.style.clipPath=`polygon(${p}100% 100%,0 100%)`}
+    const open=()=>bands.forEach(o=>{const on=o===b;o.classList.toggle('on',on);o.querySelector('button').setAttribute('aria-expanded',on)});
+    b.addEventListener('click',open);
+    b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')open()});
+    b.querySelector('button').addEventListener('focus',open);
+  });
+})();
+
+/* ---------- verse phrases ---------- */
+const V={i:0,from:0,to:0,k:1,last:-1e9,next:0};
+const phs=$$('.ph');
+function phrase(i,user){
+  V.i=i;if(user)V.last=performance.now();
+  phs.forEach(p=>p.classList.toggle('on',+p.dataset.i===i));
+  $('#verse').classList.toggle('day',!root.classList.contains('no-gl')&&(i===1||i===2));
+  if(i===2)pick((S.want+1)%5);
+}
+phs.forEach(p=>{const f=()=>{if(V.i!==+p.dataset.i)phrase(+p.dataset.i,1);else V.last=performance.now()};p.addEventListener('pointerenter',f);p.addEventListener('click',f);p.addEventListener('focus',f)});
+phrase(0);
+
+/* ---------- layout ---------- */
+const ids=['see','rain','fruit','mount','strata','verse'],B={};
+let vw=innerWidth,vh=innerHeight;
+function measure(){vw=innerWidth;vh=innerHeight;ids.forEach(i=>{const e=$('#'+i),r=e.getBoundingClientRect();B[i]={t:r.top+scrollY,h:r.height}})}
+const prog=i=>(scrollY-B[i].t)/Math.max(1,B[i].h-vh);
+measure();addEventListener('resize',measure);addEventListener('load',measure);
+new ResizeObserver(measure).observe($('main'));
+const zoneAt=y=>{let z='see';for(const i of ids)if(y>B[i].t-vh*.5)z=i;return z};
+const slabs=$$('.slab'),rainStage=$('#rain .stage'),fruitStage=$('#fruit .stage');
+let station=0,zone='see',ink='';
+function domFrame(){
+  zone=zoneAt(scrollY);
+  const r=prog('rain'),st=rainStage.style;
+  st.setProperty('--a',ss(-.1,.2,r).toFixed(4));st.setProperty('--at',ss(.17,.24,r).toFixed(3));st.setProperty('--ao',ss(.4,.5,r).toFixed(3));
+  st.setProperty('--b',ss(.55,.74,r).toFixed(4));st.setProperty('--bt',ss(.68,.76,r).toFixed(3));
+  const f=prog('fruit');fruitStage.style.setProperty('--fo',(1-ss(.66,.82,f)).toFixed(3));fruitStage.style.pointerEvents=f>.8?'none':'';
+  const m=prog('mount');station=m<.2?0:m<.45?1:m<.72?2:3;
+  slabs.forEach((s,i)=>s.classList.toggle('on',i===station&&m>-.08));
+  const k=(zone==='see'||zone==='rain'&&r<.54||zone==='verse'&&V.i===1)?RAIN.ink:F[S.want].ink;
+  if(k!==ink){ink=k;root.style.setProperty('--ink',k)}
+}
+
+/* ---------- pointer ---------- */
+const mouse={x:-1,y:-1,t:-1e9,moved:false};let drag=null;
+const R={yaw:.4,pitch:.12,vy:0,vp:0},SunU={az:0,el:0};
+addEventListener('pointerdown',e=>{if(e.target.closest('button,a'))return;drag={x:e.clientX,y:e.clientY,m:0};mouse.x=e.clientX;mouse.y=e.clientY});
+addEventListener('pointermove',e=>{
+  if(zone==='see'&&W.x&&mouse.x>=0)stroke(mouse.x,mouse.y,e.clientX,e.clientY);
+  mouse.x=e.clientX;mouse.y=e.clientY;mouse.t=performance.now();mouse.moved=true;
+  if(!drag)return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;drag.m+=Math.abs(dx)+Math.abs(dy);
+  if(zone==='mount'){SunU.az+=dx*.006;SunU.el=clamp(SunU.el-dy*.003,-.6,.7)}
+  else if(zone!=='see'){R.vy+=dx*.05;R.vp+=dy*.03}
+},{passive:true});
+addEventListener('pointerup',e=>{if(drag&&drag.m<7&&zone==='mount')probe(e.clientX,e.clientY);drag=null;if(e.pointerType!=='mouse')mouse.x=-1});
+addEventListener('pointercancel',()=>{drag=null;mouse.x=-1});
+
+let prox=$$('.prox .ch');
+function proxFrame(now){
+  if(zone!=='fruit'||RM)return;
+  const live=now-mouse.t<2500&&mouse.x>=0;
+  const c=live?prox.map(e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]}):0;
+  prox.forEach((e,i)=>{
+    const v=live?Math.exp(-((c[i][0]-mouse.x)**2+(c[i][1]-mouse.y)**2)/(vw*vw*.018)):.5+.5*Math.sin(now*.0016-i*.42);
+    e._v=damp(e._v??.4,v,7,.016);
+    e.style.fontStretch=(68+e._v*62).toFixed(1)+'%';e.style.fontWeight=Math.round(320+e._v*480);
+  });
+}
+
+/* ---------- WebGL ---------- */
+const cv=$('#gl'),gl=cv.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'});
+const N=512,M=511,L=16,HS=2.9,T={};
+const W={c:document.createElement('canvas'),x:null},X={c:document.createElement('canvas'),x:null,mode:'',s:1};
+const VS=`#version 300 es
+void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(p*2.-1.,0.,1.);}`;
+let probeTimer=0;
+function noGL(){root.classList.add('no-gl');$('#verse').classList.remove('day');(function loop(){domFrame();proxFrame(performance.now());requestAnimationFrame(loop)})()}
+
+const PT=gl&&gl.getExtension('KHR_parallel_shader_compile');
+function program(id){
+  const p=gl.createProgram(),sh=[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,$(id).textContent.trim()]].map(([t,s])=>{const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);gl.attachShader(p,h);return h});
+  gl.linkProgram(p);return{p,sh,u:{}};
+}
+async function finish(o){
+  while(PT&&!gl.getProgramParameter(o.p,PT.COMPLETION_STATUS_KHR))await sleep(16);
+  if(!gl.getProgramParameter(o.p,gl.LINK_STATUS))throw new Error(o.sh.map(s=>gl.getShaderInfoLog(s)).join('\n')||gl.getProgramInfoLog(o.p));
+  const n=gl.getProgramParameter(o.p,gl.ACTIVE_UNIFORMS);
+  for(let i=0;i<n;i++){const a=gl.getActiveUniform(o.p,i);o.u[a.name.replace('[0]','')]={l:gl.getUniformLocation(o.p,a.name),t:a.type}}
+}
+function set(o,v){
+  gl.useProgram(o.p);
+  for(const k in v){const u=o.u[k];if(!u)continue;const x=v[k];
+    switch(u.t){
+      case gl.FLOAT:gl.uniform1f(u.l,x);break;
+      case gl.FLOAT_VEC2:gl.uniform2fv(u.l,x);break;
+      case gl.FLOAT_VEC3:gl.uniform3fv(u.l,x);break;
+      case gl.FLOAT_VEC4:gl.uniform4fv(u.l,x);break;
+      case gl.FLOAT_MAT3:gl.uniformMatrix3fv(u.l,false,x);break;
+      default:gl.uniform1i(u.l,x);
+    }}
+}
+const UNIT={hT:0,nT:1,sT:2,zT:3,tTer:4,tFru:5,tWipe:6,tText:7};
+function tex(unit,target=gl.TEXTURE_2D,min=gl.LINEAR,mag=gl.LINEAR,wrap=gl.CLAMP_TO_EDGE){
+  const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(target,t);
+  gl.texParameteri(target,gl.TEXTURE_MIN_FILTER,min);gl.texParameteri(target,gl.TEXTURE_MAG_FILTER,mag);
+  gl.texParameteri(target,gl.TEXTURE_WRAP_S,wrap);gl.texParameteri(target,gl.TEXTURE_WRAP_T,target===gl.TEXTURE_2D?wrap:gl.CLAMP_TO_EDGE);return t;
+}
+function upload(unit,c){gl.activeTexture(gl.TEXTURE0+unit);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false)}
+
+/* Terrain: noise mountains, then simulated rain carves them. */
+function* buildTerrain(){
+  const pm=new Uint8Array(256).map((_,i)=>i);for(let i=255;i>0;i--){const j=rnd()*(i+1)|0,t=pm[i];pm[i]=pm[j];pm[j]=t}
+  const gx=new Float32Array(256),gy=new Float32Array(256);for(let i=0;i<256;i++){const a=rnd()*6.2832;gx[i]=Math.cos(a);gy[i]=Math.sin(a)}
+  const fd=t=>t*t*t*(t*(t*6-15)+10);
+  const pn=(x,y,per,o)=>{
+    const x0=Math.floor(x),y0=Math.floor(y),fx=x-x0,fy=y-y0,a=((x0%per)+per)%per,b=(a+1)%per,c=((y0%per)+per)%per,d=(c+1)%per;
+    const h=(i,j)=>pm[(pm[(i+o*17)&255]+j)&255],u=fd(fx),v=fd(fy),A=h(a,c),Bb=h(b,c),C=h(a,d),D=h(b,d);
+    return lerp(lerp(gx[A]*fx+gy[A]*fy,gx[Bb]*(fx-1)+gy[Bb]*fy,u),lerp(gx[C]*fx+gy[C]*(fy-1),gx[D]*(fx-1)+gy[D]*(fy-1),u),v)*1.45;
+  };
+  const h=new Float32Array(N*N),fl=new Float32Array(N*N);let lo=1e9,hi=-1e9;
+  for(let j=0;j<N;j++){
+    for(let i=0;i<N;i++){
+      let x=i/N,y=j/N;const wx=pn(x*4,y*4,4,30)*.035,wy=pn(x*4,y*4,4,31)*.035;x+=wx;y+=wy;
+      let s=0,a=.5,f=4,w=1;
+      for(let o=0;o<6;o++){let n=Math.max(0,1-Math.abs(pn(x*f,y*f,f,o))*1.55);n*=n;s+=n*a*w;w=clamp(n*1.5);a*=.5;f*=2}
+      const b=pn(x*2,y*2,2,20)*.5+.5,v=s*(.35+.95*b)+pn(x*3,y*3,3,21)*.12;
+      h[j*N+i]=v;if(v<lo)lo=v;if(v>hi)hi=v;
+    }
+    if(!(j&7))yield;
+  }
+  for(let i=0;i<h.length;i++)h[i]=Math.pow((h[i]-lo)/(hi-lo),1.12);
+  const br=[];let bs=0;for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++){const w=2.6-Math.hypot(x,y);if(w>0){br.push([x,y,w]);bs+=w}}br.forEach(b=>b[2]/=bs);
+  for(let n=0;n<110000;n++){
+    let x=rnd()*N,y=rnd()*N,dx=0,dy=0,v=1,w=1,sd=0;
+    for(let l=0;l<32;l++){
+      const ix=x|0,iy=y|0,fx=x-ix,fy=y-iy,x1=(ix+1)&M,y1=((iy+1)&M)*N,y0=iy*N;
+      const a=h[y0+ix],b=h[y0+x1],c=h[y1+ix],d=h[y1+x1];
+      const gxx=(b-a)*(1-fy)+(d-c)*fy,gyy=(c-a)*(1-fx)+(d-b)*fx,ho=(a*(1-fx)+b*fx)*(1-fy)+(c*(1-fx)+d*fx)*fy;
+      dx=dx*.06-gxx*.94;dy=dy*.06-gyy*.94;const q=Math.hypot(dx,dy);if(q<1e-9)break;dx/=q;dy/=q;
+      x=(x+dx+N)%N;y=(y+dy+N)%N;fl[y0+ix]+=w;
+      const jx=x|0,jy=y|0,ex=x-jx,ey=y-jy,k1=(jx+1)&M,r1=((jy+1)&M)*N,r0=jy*N;
+      const hn=(h[r0+jx]*(1-ex)+h[r0+k1]*ex)*(1-ey)+(h[r1+jx]*(1-ex)+h[r1+k1]*ex)*ey,dh=hn-ho,cp=Math.max(-dh*v*w*5,.003);
+      if(sd>cp||dh>0){
+        const de=dh>0?Math.min(dh,sd):(sd-cp)*.3;sd-=de;
+        h[y0+ix]+=de*(1-fx)*(1-fy);h[y0+x1]+=de*fx*(1-fy);h[y1+ix]+=de*(1-fx)*fy;h[y1+x1]+=de*fx*fy;
+      }else{
+        const e=Math.min((cp-sd)*.3,-dh);
+        for(let k=0;k<br.length;k++){const o=br[k];h[((iy+o[1])&M)*N+((ix+o[0])&M)]-=e*o[2]}
+        sd+=e;
+      }
+      v=Math.sqrt(Math.max(0,v*v-dh*4));w*=.985;
+    }
+    if(!(n&511))yield;
+  }
+  const g=new Float32Array(N*N);lo=1e9;hi=-1e9;
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+    const u=((j-1)&M)*N,d=((j+1)&M)*N,c=j*N,l=(i-1)&M,r=(i+1)&M,v=h[c+i]*.6+(h[u+i]+h[d+i]+h[c+l]+h[c+r])*.1;
+    g[c+i]=v;if(v<lo)lo=v;if(v>hi)hi=v;
+  }
+  for(let i=0;i<g.length;i++)g[i]=(g[i]-lo)/(hi-lo);
+  yield;
+  const t1=new Float32Array(N*N),bl=new Float32Array(N*N),rad=9,rw=1/(2*rad+1);
+  for(let j=0;j<N;j++){let s=0;for(let k=-rad;k<=rad;k++)s+=g[j*N+(k&M)];for(let i=0;i<N;i++){t1[j*N+i]=s*rw;s+=g[j*N+((i+rad+1)&M)]-g[j*N+((i-rad)&M)]}}
+  for(let i=0;i<N;i++){let s=0;for(let k=-rad;k<=rad;k++)s+=t1[(k&M)*N+i];for(let j=0;j<N;j++){bl[j*N+i]=s*rw;s+=t1[((j+rad+1)&M)*N+i]-t1[((j-rad)&M)*N+i]}}
+  yield;
+  const nd=new Uint8Array(N*N*4),q=HS*N/(2*L);
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+    const c=j*N+i,nx=-(g[j*N+((i+1)&M)]-g[j*N+((i-1)&M)])*q,nz=-(g[((j+1)&M)*N+i]-g[((j-1)&M)*N+i])*q,l=1/Math.hypot(nx,1,nz);
+    nd[c*4]=(nx*l*.5+.5)*255;nd[c*4+1]=(nz*l*.5+.5)*255;
+    nd[c*4+2]=clamp((Math.log(1+fl[c])-2.3)/2.6)*255;nd[c*4+3]=clamp(.74+(g[c]-bl[c])*6.5,.25,1)*255;
+  }
+  T.h=g;T.n=nd;
+}
+async function run(gen){let t=performance.now();for(;;){if(gen.next().done)return;if(performance.now()-t>12){await sleep(0);t=performance.now()}}}
+const Hc=(x,z)=>{const u=x*N/L-.5,v=z*N/L-.5,i=Math.floor(u),j=Math.floor(v),f=u-i,g=v-j,h=T.h,a=i&M,b=(i+1)&M,c=(j&M)*N,d=((j+1)&M)*N;return((h[c+a]*(1-f)+h[c+b]*f)*(1-g)+(h[d+a]*(1-f)+h[d+b]*f)*g)*HS};
+
+function strata(){
+  const P={W:['#f4efe3','#e7dcc7','#d8d2c9','#fffaf0','#cdc1ae','#ece1d3','#ead8bc'],R:['#a8331f','#c4502e','#7f1f18','#d9805a','#b8452f','#93301f','#e2a27e','#6a1a16','#c96a3e'],B:['#17161a','#0e0e12','#232228','#1b191d','#2c2b31','#111216']};
+  const ID={W:102,R:153,B:204},rows=['WWRRRWRRBRRWWRRBBRRWRB','W','R','B','WRRWR'],d=new Uint8Array(512*5*4);
+  rows.forEach((pat,r)=>{
+    let x=0,n=0,last='';
+    while(x<512){
+      const c=pat[n++%pat.length];let k;do k=P[c][rnd()*P[c].length|0];while(k===last);last=k;
+      const col=hex(k),th=7+(rnd()*rnd()*40|0);
+      for(let i=0;i<th&&x<512;i++,x++){const v=(1+(rnd()-.5)*.11)*(i===0?.82:1),o=(r*512+x)*4;for(let q=0;q<3;q++)d[o+q]=clamp(col[q]*v,0,255);d[o+3]=ID[c]}
+    }
+  });
+  return d;
+}
+
+/* Find a camera path with open ground close by and peaks on the horizon. */
+let CAM={x:0,z:0,yaw:0};
+const camY=(x,z)=>{let m=Hc(x,z);for(let a=0;a<8;a++)m=Math.max(m,Hc(x+Math.cos(a*.785)*.45,z+Math.sin(a*.785)*.45));return Math.max(m+.5,1.7)};
+function pathAt(c,s){const f=[Math.sin(c.yaw),Math.cos(c.yaw)],r=[-f[1],f[0]];const x=c.x+r[0]*(s-.5)*3.4+f[0]*s*.7,z=c.z+r[1]*(s-.5)*3.4+f[1]*s*.7;return{x,z,y:camY(x,z),yaw:c.yaw+(s-.5)*.32}}
+function scout(){
+  let best=-1e9;
+  for(let n=0;n<420;n++){
+    const c={x:rnd()*L,z:rnd()*L,yaw:rnd()*6.283};let sc=0;
+    for(let s=0;s<=1;s+=.25){
+      const p=pathAt(c,s),f=[Math.sin(p.yaw),Math.cos(p.yaw)],r=[-f[1],f[0]];sc-=Math.abs(p.y-1.95)*1.6;
+      for(let d=.6;d<2.6;d+=.5)for(const q of[-.5,0,.5]){const a=(Hc(p.x+f[0]*d+r[0]*q*d,p.z+f[1]*d+r[1]*q*d)-p.y)/d;if(a>-.12)sc-=(a+.12)*3}
+      let mx=-1;for(let d=3;d<9;d+=.75)for(const q of[-.7,-.35,0,.35,.7]){const a=(Hc(p.x+f[0]*d+r[0]*q*d,p.z+f[1]*d+r[1]*q*d)-p.y)/d;mx=Math.max(mx,a);if(a>.05&&a<.2)sc+=.05}
+      sc-=Math.abs(mx-.17)*8;
+    }
+    if(sc>best){best=sc;CAM=c}
+  }
+}
+
+/* ---------- glass: wipe mask and letters ---------- */
+let brush;
+function initGlass(){
+  W.c.width=480;W.c.height=Math.max(120,Math.round(480*vh/vw));W.x=W.c.getContext('2d');W.x.fillStyle='#000';W.x.fillRect(0,0,W.c.width,W.c.height);
+  const r=Math.max(26,W.c.height*.085)|0;brush=document.createElement('canvas');brush.width=brush.height=r*2;
+  const b=brush.getContext('2d'),g=b.createRadialGradient(r,r,0,r,r,r);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.6,'rgba(255,255,255,.6)');g.addColorStop(1,'rgba(255,255,255,0)');b.fillStyle=g;b.fillRect(0,0,r*2,r*2);
+}
+function stroke(x0,y0,x1,y1){
+  const k=W.c.width/cv.clientWidth,ky=W.c.height/cv.clientHeight,r=brush.width/2,d=Math.hypot((x1-x0)*k,(y1-y0)*ky),n=Math.max(1,Math.ceil(d/(r*.25)));
+  for(let i=0;i<=n;i++){const t=i/n;W.x.drawImage(brush,lerp(x0,x1,t)*k-r,lerp(y0,y1,t)*ky-r)}
+}
+let letters=[],drips=[],heroT=0;
+function heroFont(fs,wt){
+  return curLang==='ur'?`${wt} ${fs}px "Noto Naskh Arabic","Amiri Quran",serif`:`${wt} ${fs}px "Roboto Serif",Georgia,serif`;
+}
+function layoutText(){
+  const cw=cv.clientWidth,ch=cv.clientHeight;X.s=Math.min(1600,cw*Math.min(devicePixelRatio||1,2))/cw;
+  X.c.width=Math.round(cw*X.s);X.c.height=Math.round(ch*X.s);X.x=X.c.getContext('2d');
+  const top=$('#see .stage').getBoundingClientRect().top;letters=[];drips=[];
+  $$('#see h1 .ch').forEach(e=>{
+    const r=e.getBoundingClientRect(),st=getComputedStyle(e),fs=parseFloat(st.fontSize),font=heroFont(fs,st.fontWeight);
+    X.x.font=font;const m=X.x.measureText('x'),as=curLang==='ur'?fs*.86:(m.fontBoundingBoxAscent??fs*.93);
+    letters.push({c:e.textContent,x:r.left,y:r.top-top+as,w:r.width,fs,font});
+  });
+  paintHero(99);
+  let done=new Set();
+  letters.forEach(l=>{
+    if(done.has(l.y))return;done.add(l.y);
+    const y=Math.round((l.y-l.fs*.02)*X.s);if(y<0||y>=X.c.height)return;
+    const row=X.x.getImageData(0,y,X.c.width,1).data,inkX=[];for(let i=0;i<X.c.width;i+=2)if(row[i*4]>200)inkX.push(i/X.s);
+    const n=l.fs>200?7:5;for(let i=0;i<n&&inkX.length;i++)drips.push({x:inkX[rnd()*inkX.length|0],y:l.y-l.fs*.02,w:2+rnd()*Math.min(7,l.fs*.02),n:(.05+rnd()*.22)*ch,d:2+rnd()*4,s:3+rnd()*5});
+  });
+  X.mode='';
+}
+function paintHero(t){
+  const x=X.x;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.fillStyle='#000';x.fillRect(0,0,X.c.width,X.c.height);x.setTransform(X.s,0,0,X.s,0,0);x.fillStyle=x.strokeStyle='#fff';x.textAlign=curLang==='ur'?'right':'left';x.direction=curLang==='ur'?'rtl':'ltr';x.lineCap='round';
+  letters.forEach((l,i)=>{const k=ss(0,1,(t-.3-i*.12)/.75);if(k<=0)return;x.globalAlpha=k;x.font=l.font;x.fillText(l.c,curLang==='ur'?l.x+l.w:l.x,l.y-(1-k)*l.fs*.12)});
+  x.globalAlpha=1;x.direction='ltr';x.textAlign='left';
+  drips.forEach(d=>{const k=clamp((t-d.d)/d.s);if(k<=0)return;const e=1-(1-k)**2.4,y=d.y+d.n*e;x.lineWidth=d.w*.7;x.beginPath();x.moveTo(d.x,d.y);x.lineTo(d.x,y);x.stroke();x.beginPath();x.arc(d.x,y,d.w*.75,0,7);x.fill()});
+}
+function paintWord(w){
+  const x=X.x,cw=X.c.width/X.s,ch=X.c.height/X.s;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.fillStyle='#000';x.fillRect(0,0,X.c.width,X.c.height);if(!w)return;
+  x.setTransform(X.s,0,0,X.s,0,0);x.direction=curLang==='ur'?'rtl':'ltr';
+  const fam=curLang==='ur'?'"Noto Naskh Arabic","Amiri Quran",serif':'"Roboto Serif",Georgia,serif';
+  x.font=`750 100px ${fam}`;const fs=Math.min(cw*.9/Math.max(1,x.measureText(w).width)*100,ch*(curLang==='ur'?.38:.52));
+  x.font=`750 ${fs}px ${fam}`;x.textAlign='center';x.fillStyle='#fff';x.fillText(w,cw/2,Math.max(ch*.445,fs*.8+12));x.textAlign='left';x.direction='ltr';
+}
+
+/* ---------- probe ---------- */
+function probe(px,py){
+  if(!G.ter)return;
+  const x=clamp(px/cv.clientWidth)*G.w|0,y=clamp(1-py/cv.clientHeight,0,.999)*G.h|0,b=new Uint8Array(4);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,G.ter.f);gl.readPixels(x,y,1,1,gl.RGBA,gl.UNSIGNED_BYTE,b);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+  const a=b[3],e=$('#probe'),P=I18N[curLang].probe;
+  e.textContent=a<60?P[0]:a<128?P[1]:a<180?P[2]:a<230?P[3]:P[4];
+  e.style.transform=`translate(${Math.min(px,vw-e.offsetWidth-12)}px,${Math.min(py,vh-60)}px)`;e.classList.add('on');
+  clearTimeout(probeTimer);probeTimer=setTimeout(()=>e.classList.remove('on'),2600);
+}
+
+/* ---------- render ---------- */
+const G={q:matchMedia('(pointer:coarse)').matches?.55:.78,w:0,h:0};
+function target(unit,o){
+  o=o||{t:tex(unit,gl.TEXTURE_2D,gl.LINEAR_MIPMAP_LINEAR),f:gl.createFramebuffer()};
+  gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,o.t);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,G.w,G.h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.generateMipmap(gl.TEXTURE_2D);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,o.f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,o.t,0);gl.bindFramebuffer(gl.FRAMEBUFFER,null);return o;
+}
+function size(){
+  const d=Math.min(devicePixelRatio||1,1.5);cv.width=Math.round(cv.clientWidth*d);cv.height=Math.round(cv.clientHeight*d);
+  G.w=Math.max(2,Math.round(cv.width*G.q));G.h=Math.max(2,Math.round(cv.height*G.q));
+  G.ter=target(UNIT.tTer,G.ter);G.fru=target(UNIT.tFru,G.fru);
+}
+const A={storm:1,az:1.2,el:.5,exp:1,cs:.1,y:2,row:0,ra:0,rb:0,rk:1,word:'',ws:0,bg:lin(RAIN.bg),sh:[0,0],zm:1,glass:1};
+const WCOL={white:[1,1,1],red:[.60,.045,.03],black:[.02,.02,.03]};
+let pT,pF,pM,last=0,time=0,acc=0,cnt=0,ringT=2,grapes;
+
+function frame(now){
+  requestAnimationFrame(frame);
+  const raw=(now-last)/1000;last=now;const dt=Math.min(raw,.05);time+=dt*(RM?.12:1);
+  domFrame();proxFrame(now);
+  const y=scrollY;
+  if(y>=B.strata.t&&y+vh<=B.strata.t+B.strata.h){cnt=acc=0;return}
+  if(raw<.2){acc+=raw;if(++cnt>=45){const a=acc/cnt;if(a>.0235&&G.q>.34){G.q=Math.max(.34,G.q*.84);size()}acc=cnt=0}}
+
+  const inV=y>B.strata.t,pS=prog('see'),pR=prog('rain'),pFr=prog('fruit'),pMt=prog('mount');
+  let from=0,to=0,k=0;
+  if(inV){
+    if(!RM&&now-V.last>8000&&now>V.next&&zone==='verse'){V.next=now+4600;phrase((V.i+1)%5)}
+    const want=(V.i===1||V.i===2)?1:0;
+    if(V.k>=1&&V.to!==want){V.from=V.to;V.to=want;V.k=0}
+    V.k=Math.min(1,V.k+dt/1.15);from=V.from;to=V.to;k=ss(0,1,V.k);if(V.k>=1){from=to;k=0}
+  }else if(y<B.rain.t){from=0;to=1;k=ss(.5,1,pS)}
+  else if(y<B.mount.t){from=1;to=0;k=ss(.7,1,pFr)}
+  const needT=from===0&&k<.999||to===0&&k>.001||(k===0&&from===0),needF=from===1&&k<.999||to===1&&k>.001||(k===0&&from===1);
+
+  /* targets */
+  const hero=y<B.rain.t&&!inV;
+  let tg;
+  if(hero)tg={st:1,az:1.2,el:.5,row:0,ex:.95,cs:.06+pS*.12};
+  else if(inV)tg=V.i===0?{st:1,az:1.2,el:.5,row:0,ex:.8,cs:.3}:V.i===4?{st:.45,az:1.2,el:.3,row:3,ex:.85,cs:.75}:{st:0,az:1.15,el:.17,row:4,ex:.85,cs:.55};
+  else tg=[{st:0,az:1.25,el:.42,row:0},{st:0,az:1.75,el:.82,row:1},{st:0,az:1.35,el:.17,row:2},{st:.42,az:1,el:.5,row:3}][station];
+  if(tg.cs===undefined)tg.cs=clamp(pMt);
+  if(tg.row!==A.row){A.row=tg.row;if(!inV)A.rs=1}
+  if(A.rk>=1&&A.rb!==A.row){A.ra=A.rb;A.rb=A.row;A.rk=0}
+  A.rk=Math.min(1,A.rk+dt/1.5);
+  if(A.rs){SunU.az=damp(SunU.az,0,6,dt);SunU.el=damp(SunU.el,0,6,dt);if(Math.abs(SunU.az)+Math.abs(SunU.el)<.01||drag)A.rs=0}
+  A.storm=damp(A.storm,tg.st,2.6,dt);A.az=damp(A.az,tg.az+(inV||hero?0:SunU.az),4,dt);A.el=damp(A.el,clamp(tg.el+(inV||hero?0:SunU.el),.03,1.35),4,dt);
+  A.exp=damp(A.exp,tg.ex||1.05,3,dt);A.cs=damp(A.cs,tg.cs,3.2,dt);
+
+  /* words that rise behind the peaks */
+  const wantW=hero?'hero':(!inV&&y>B.fruit.t?['','white','red','black'][station]:'');
+  if(X.mode!==wantW){
+    if(X.mode==='hero'||X.mode===''||A.ws<=.01||wantW==='hero'){X.mode=wantW;A.ws=0;if(wantW==='hero')heroT=Math.max(heroT,0);else{paintWord(wantW?I18N[curLang].mountWords[wantW]:'');upload(UNIT.tText,X.c)}X.dirty=true}
+    else A.ws=Math.max(0,A.ws-dt/.45);
+  }else if(wantW&&wantW!=='hero'&&pMt>-.02)A.ws=Math.min(1,A.ws+dt/1.5);
+  if(X.mode==='hero'){
+    const was=heroT;heroT+=RM?9:dt;
+    if(was<12||X.dirty){paintHero(heroT);upload(UNIT.tText,X.c);X.dirty=false}
+    if(was>2.5&&was<4.3&&!RM){
+      const f=u=>[lerp(.56,.97,u)*vw,(.66-.3*Math.sin(u*3.1)+.05*Math.sin(u*17))*vh],a=f((was-2.5)/1.8),b=f((heroT-2.5)/1.8);stroke(a[0],a[1],b[0],b[1]);
+    }
+    if((frame.n=(frame.n||0)+1)%7===0){W.x.globalAlpha=.022;W.x.fillStyle='#000';W.x.fillRect(0,0,W.c.width,W.c.height);W.x.globalAlpha=1}
+    upload(UNIT.tWipe,W.c);
+  }
+
+  /* drop and fruit */
+  let bgT;
+  if(!inV&&y<B.fruit.t-vh*.5&&pR<.985){
+    const e=t=>1-(1-t)**3;
+    S.y=pR<.2?lerp(3.4,0,e(clamp((pR+.08)/.28))):pR<.42?0:pR<.54?-2.75*clamp((pR-.42)/.12)**2:lerp(-2.75,0,e(clamp((pR-.54)/.18)));
+    S.morph=pR<.54?0:1;if(pR<.54)S.kind=S.want;bgT=pR<.52?RAIN.bg:F[S.want].bg;
+    ringT=clamp((pR-.47)/.24);
+  }else{
+    S.y=damp(S.y,0,5,dt);ringT=Math.min(2,ringT+dt*.8);
+    const mT=inV&&V.i===1?0:1;
+    if(S.kind!==S.want){S.morph=Math.max(0,S.morph-dt/.42);if(S.morph<=0){S.kind=S.want;ringT=0}}
+    else S.morph=clamp(S.morph+(mT?dt/.7:-dt/.5));
+    bgT=mT?F[S.want].bg:RAIN.bg;
+  }
+  const bl=lin(bgT);A.bg=A.bg.map((v,i)=>damp(v,bl[i],4.2,dt));
+  R.vy*=Math.exp(-3*dt);R.vp*=Math.exp(-4*dt);R.yaw+=(R.vy*.35+.22*(RM?0:1))*dt;R.pitch=damp(clamp(R.pitch+R.vp*.3*dt,-.8,.8),.14,.8,dt);
+  const port=vw/vh<.95,as=vw/vh;
+  const sh=inV?(port?[0,-.55]:[as*.56,-.05]):port?[0,.4]:[as*.42,.03],zm=inV?(port?.6:.95):port?.66:1.22;
+  A.sh=[damp(A.sh[0],sh[0],4,dt),damp(A.sh[1],sh[1],4,dt)];A.zm=damp(A.zm,zm,4,dt);
+
+  gl.viewport(0,0,G.w,G.h);
+  const glass=hero||(inV&&V.i===0&&V.to===0);
+  if(needT){
+    const p=pathAt(CAM,A.cs+Math.sin(time*.13)*.03);A.y=damp(A.y,p.y,2.2,dt);
+    const f=[Math.sin(p.yaw),Math.cos(p.yaw)],r=[-f[1],f[0]],ce=Math.cos(A.el),ca=Math.cos(A.az),sa=Math.sin(A.az);
+    set(pT,{uRes:[G.w,G.h],uTime:time,uStorm:A.storm,uRA:A.ra,uRB:A.rb,uRK:ss(0,1,A.rk),uGreen:.9,uExp:A.exp,
+      uCam:[p.x,A.y,p.z],uLook:[p.x+f[0],A.y-.045,p.z+f[1]],uSun:[ce*(f[0]*ca+r[0]*sa),Math.sin(A.el),ce*(f[1]*ca+r[1]*sa)]});
+    gl.bindFramebuffer(gl.FRAMEBUFFER,G.ter.f);gl.drawArrays(gl.TRIANGLES,0,3);
+    if(glass){gl.activeTexture(gl.TEXTURE0+UNIT.tTer);gl.generateMipmap(gl.TEXTURE_2D)}
+  }
+  if(needF){
+    const cy=Math.cos(R.yaw),sy=Math.sin(R.yaw),cp=Math.cos(R.pitch),sp=Math.sin(R.pitch);
+    set(pF,{uRes:[G.w,G.h],uShift:A.sh,uZoom:A.zm,uTime:time,uMorph:ss(0,1,S.morph),uKind:S.kind,uY:S.y,uRing:ringT,uRain:1,uBg:A.bg,uG:grapes,
+      uR:[cy,sy*sp,-sy*cp,0,cp,sp,sy,-cy*sp,cy*cp]});
+    gl.bindFramebuffer(gl.FRAMEBUFFER,G.fru.f);gl.drawArrays(gl.TRIANGLES,0,3);
+  }
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);
+  const rise=1-(1-A.ws)**3;
+  set(pM,{uRes:[cv.width,cv.height],uTime:time,uGlass:glass?1:0,uFog:hero?1-ss(.35,.95,pS)*.55:.16,uTxt:X.mode==='hero'?1:0,
+    uWord:X.mode&&X.mode!=='hero'?1:0,uWordY:(1-rise)*.55,uWordCol:WCOL[X.mode]||[1,1,1],uFrom:from,uTo:to,uK:k});
+  gl.drawArrays(gl.TRIANGLES,0,3);
+}
+
+async function start(){
+  if(!gl)return noGL();
+  let pre=true;(function loop(){if(!pre)return;domFrame();requestAnimationFrame(loop)})();
+  try{
+    pT=program('#fsTer');pF=program('#fsFru');pM=program('#fsMix');
+    await Promise.all([run(buildTerrain()),Promise.race([Promise.all([document.fonts.load('600 80px "Roboto Serif"'),document.fonts.load('750 80px "Roboto Serif"')]),sleep(3500)]).catch(()=>{})]);
+    for(const p of[pT,pF,pM]){await finish(p);set(p,UNIT)}
+    gl.disable(gl.BLEND);gl.disable(gl.DEPTH_TEST);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+    tex(0,gl.TEXTURE_2D,gl.NEAREST,gl.NEAREST,gl.REPEAT);gl.texImage2D(gl.TEXTURE_2D,0,gl.R32F,N,N,0,gl.RED,gl.FLOAT,T.h);
+    tex(1,gl.TEXTURE_2D,gl.LINEAR_MIPMAP_LINEAR,gl.LINEAR,gl.REPEAT);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,N,N,0,gl.RGBA,gl.UNSIGNED_BYTE,T.n);gl.generateMipmap(gl.TEXTURE_2D);
+    tex(2,gl.TEXTURE_2D_ARRAY,gl.LINEAR_MIPMAP_LINEAR,gl.LINEAR,gl.REPEAT);gl.texImage3D(gl.TEXTURE_2D_ARRAY,0,gl.RGBA8,512,1,5,0,gl.RGBA,gl.UNSIGNED_BYTE,strata());gl.generateMipmap(gl.TEXTURE_2D_ARRAY);
+    const z=new Uint8Array(262144);for(let i=0;i<z.length;i++)z[i]=rnd()*256;
+    tex(3,gl.TEXTURE_2D,gl.LINEAR_MIPMAP_LINEAR,gl.LINEAR,gl.REPEAT);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,256,256,0,gl.RGBA,gl.UNSIGNED_BYTE,z);gl.generateMipmap(gl.TEXTURE_2D);
+    tex(6);tex(7);
+    const g=[];[[.66,5,.46],[.22,6,.62],[-.24,5,.5],[-.66,3,.29],[-1.02,1,0]].forEach(([y,n,r],l)=>{for(let i=0;i<n;i++){const a=i/n*6.283+l*.55;g.push(Math.cos(a)*r+(rnd()-.5)*.05,y+(rnd()-.5)*.1,Math.sin(a)*r+(rnd()-.5)*.05,.31+rnd()*.035)}});
+    g.push(0,.42,0,.42,0,-.08,0,.42);grapes=new Float32Array(g);
+    scout();measure();size();initGlass();layoutText();
+    let ow=cv.clientWidth,oh=cv.clientHeight,rt=0;
+    addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(cv.clientWidth===ow&&Math.abs(cv.clientHeight-oh)<120)return;ow=cv.clientWidth;oh=cv.clientHeight;measure();size();initGlass();layoutText();heroT=Math.max(heroT,11)},160)});
+    cv.addEventListener('webglcontextlost',e=>{e.preventDefault();location.reload()});
+    A.y=pathAt(CAM,.06).y;pre=false;root.classList.add('gl-on');last=performance.now();requestAnimationFrame(frame);
+  }catch(err){console.error(err);pre=false;noGL()}
+}
+/* ---------- language cycler (EN → NO → FR → UR) ---------- */
+const langBtn=$('#langToggle');
+function setLanguage(lang,persist=true){
+  if(!I18N[lang])lang='en';
+  curLang=lang;
+  if(persist)try{localStorage.setItem(LANG_KEY,lang);}catch(_){}
+  const L=I18N[lang];
+  root.lang=lang;
+  document.title=L.docTitle;
+  const backLink=$('#backLink');
+  if(backLink)backLink.setAttribute('aria-label',L.backLabel);
+  if(langBtn){
+    langBtn.innerHTML=FLAG_SVGS[lang];
+    langBtn.setAttribute('aria-label',L.toggleAria);
+    langBtn.setAttribute('title',L.toggleAria);
+  }
+  $('#seeSr').textContent=L.seeSr;
+  splitLettersEl($('#seeL1'),L.seeL1);
+  splitLettersEl($('#seeL2'),L.seeL2);
+  $('#seeChipA').textContent=L.seeChipA;
+  $('#seeChipB').textContent=L.seeChipB;
+  splitRainEl($('#rainH1'),L.rainH1);
+  $('#rainP1').textContent=L.rainP1;
+  $('#rainS1').textContent=L.rainS1;
+  $('#rainWe').textContent=L.rainWe;
+  $('#rainS2').textContent=L.rainS2;
+  $('#rainP2').textContent=L.rainP2;
+  $('#fruitSr').textContent=L.fruitSr;
+  splitLettersEl($('#fruitL1'),L.fruitL1);
+  splitLettersEl($('#fruitL2'),L.fruitL2);
+  splitLettersEl($('#fruitL3'),L.fruitL3);
+  prox=$$('.prox .ch');
+  rebuildPicks();
+  pick(S.want);
+  L.m.forEach(([h,p],i)=>{$('#m'+i+'h').textContent=h;$('#m'+i+'p').textContent=p;});
+  $('#mountTip').textContent=L.mountTip;
+  $('#strata').setAttribute('aria-label',L.strataAria);
+  L.strata.forEach(([h,p],i)=>{$('#st'+i+'h').textContent=h;$('#st'+i+'p').textContent=p;});
+  $$('.en .ph').forEach((el,i)=>{if(L.phrases[i]!==undefined)el.textContent=L.phrases[i];});
+  $('#verseFoot').textContent=L.verseFoot;
+  $('#lookAgain').textContent=L.lookAgain;
+  $('#closeSmall').textContent=L.closeSmall;
+  const wa=$('#waShareBtn'),waLbl=$('#waShareLabel');
+  if(wa){
+    wa.href=`https://api.whatsapp.com/send?text=${encodeURIComponent(L.waText)}`;
+    wa.setAttribute('aria-label',L.waLabel);
+  }
+  if(waLbl)waLbl.textContent=L.waLabel;
+  updateAudioLabels();
+  measure();
+  if(X.x){
+    const prevMode=X.mode;
+    layoutText();
+    X.mode=prevMode;
+    if(prevMode==='hero'){paintHero(Math.max(heroT,9));upload(UNIT.tText,X.c);X.dirty=false;}
+    else if(prevMode&&L.mountWords[prevMode]){paintWord(L.mountWords[prevMode]);upload(UNIT.tText,X.c);X.dirty=true;}
+  }
+}
+langBtn.addEventListener('click',()=>{
+  const next=LANG_ORDER[(LANG_ORDER.indexOf(curLang)+1)%LANG_ORDER.length];
+  setLanguage(next,true);
+});
+setLanguage(curLang,false);
+
+start();
+})();
+</script>
+</body>
+</html>
